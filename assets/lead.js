@@ -1,0 +1,27 @@
+/* Keeps the source tag (?src=...) of the first page view and adds it to each lead link.
+   Without JavaScript, the links keep src=site. No cookies. No tracking. */
+(function () {
+  'use strict';
+  var KEY = 'leadSrc';
+  var src = '';
+  try {
+    var fromUrl = new URLSearchParams(window.location.search).get('src') || '';
+    fromUrl = fromUrl.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 20);
+    if (fromUrl) {
+      src = fromUrl;
+      try { window.sessionStorage.setItem(KEY, src); } catch (e1) {}
+    } else {
+      try { src = window.sessionStorage.getItem(KEY) || ''; } catch (e2) {}
+    }
+  } catch (e) {}
+  if (!src) { src = 'site'; }
+
+  var links = document.querySelectorAll('a[data-lead]');
+  for (var i = 0; i < links.length; i++) {
+    try {
+      var url = new URL(links[i].getAttribute('href'));
+      url.searchParams.set('src', src);
+      links[i].setAttribute('href', url.toString());
+    } catch (e3) {}
+  }
+})();

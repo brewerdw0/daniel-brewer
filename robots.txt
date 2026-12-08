@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://brewerdw0.github.io/daniel-brewer/sitemap.xml
