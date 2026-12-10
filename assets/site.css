@@ -228,10 +228,23 @@ a:hover { color: var(--text); }
   .bento li:nth-child(3) { grid-column: span 2; }
   .bento li:nth-child(4), .bento li:nth-child(5), .bento li:nth-child(6) { grid-column: span 2; }
   .bento .card { min-height: 0; }
-  .areas-grid { grid-template-columns: repeat(4, 1fr); }
-  .areas-grid .card { min-height: 28rem; }
+  .areas-grid { grid-template-columns: repeat(3, 1fr); }
+  .areas-grid .card { min-height: 20rem; }
   .split { grid-template-columns: 5fr 7fr; }
   .value-band { grid-template-columns: 1fr 1fr; gap: 5rem; }
   .cards:not(.bento):not(.areas-grid) { grid-template-columns: repeat(3, 1fr); }
 }
 .hero-full .kicker { text-shadow: 0 1px 12px rgb(0 0 0 / .6); }
+
+/* Subtle Austin skyline behind the page, drifting slower than the scroll */
+.austin-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.austin-bg img { width: 100%; height: 130%; object-fit: cover; object-position: center 60%; opacity: .055; filter: grayscale(1) sepia(.35); }
+.hero-full { isolation: isolate; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .austin-bg img { animation: drift linear both; animation-timeline: scroll(root); }
+    @keyframes drift { from { transform: translateY(0); } to { transform: translateY(-20%); } }
+    .hero-media { animation: hero-par linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+    @keyframes hero-par { from { transform: translateY(0); } to { transform: translateY(18%); } }
+  }
+}
