@@ -1,5 +1,6 @@
 /* Keeps the source tag (?src=...) of the first page view and adds it to each lead link.
-   Without JavaScript, the links keep src=site. No cookies. No tracking. */
+   Without JavaScript, the links keep src=site. Uses session storage only.
+   Visit counting is in analytics.js. */
 (function () {
   'use strict';
   var KEY = 'leadSrc';
