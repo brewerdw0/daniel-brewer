@@ -16,9 +16,9 @@
 <meta property="og:description" content="Send the address and get a written home value range from recent sold homes within one business day. Call or text 512-790-0676. Keller Williams Realty.">
 <meta property="og:image" content="https://brewerhouses.com/assets/img/skyline-cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..500&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<link rel="preload" href="../assets/fonts/inter-latin-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/fraunces-latin-0.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts.css">
 <meta name="theme-color" content="#141210">
 <meta name="p:domain_verify" content="d29d9723c64c4cb7be94d42c05ac239f">
 <link rel="stylesheet" href="../assets/site.css">
@@ -54,7 +54,9 @@
   <h1>Request a home value range</h1>
   <div class="rule" aria-hidden="true"></div>
   <p class="lede">Daniel sends you a written value range for your home, based on recent sold homes. You receive it within one business day of your request.</p>
-  <p class="btn-row"><a class="btn" data-lead href="https://script.google.com/macros/s/AKfycbx8cXafuYKPsoH83aRL3fpsP_isMKMX7i8XVT4cJR1W8i_tzeghwRSu_gthaiKWGtnU8Q/exec?src=site&amp;offer=worth">Request a home value range</a> <a class="btn btn-quiet" href="sms:+15127900676">Text 512-790-0676</a></p>
+  <div class="lead-box" id="request" data-lead-form data-address data-offer="worth" data-goal="sell" data-subject="Home value range" data-question="Condition notes and your timing (optional)" data-button="Request my value range">
+    <p class="btn-row"><a class="btn" data-lead href="https://script.google.com/macros/s/AKfycbx8cXafuYKPsoH83aRL3fpsP_isMKMX7i8XVT4cJR1W8i_tzeghwRSu_gthaiKWGtnU8Q/exec?src=site&amp;offer=worth">Request a home value range</a> <a class="btn btn-quiet" href="sms:+15127900676">Text 512-790-0676</a></p>
+  </div>
 
   <h2>What Daniel sends</h2>
   <ul class="checks">
@@ -85,7 +87,7 @@
   <div class="wrap">
     <p class="kicker">Next step</p>
     <p class="cta-line reveal">Send the address and Daniel will send your range in writing.</p>
-    <p class="btn-row"><a class="btn" data-lead href="https://script.google.com/macros/s/AKfycbx8cXafuYKPsoH83aRL3fpsP_isMKMX7i8XVT4cJR1W8i_tzeghwRSu_gthaiKWGtnU8Q/exec?src=site&amp;offer=worth">Request a home value range</a> <a class="btn btn-quiet" href="tel:+15127900676">Call or text 512-790-0676</a></p>
+    <p class="btn-row"><a class="btn" href="#request">Request a home value range</a> <a class="btn btn-quiet" href="tel:+15127900676">Call or text 512-790-0676</a></p>
   </div>
 </section>
 </main>
@@ -142,5 +144,6 @@
   <a class="primary" data-lead href="https://script.google.com/macros/s/AKfycbx8cXafuYKPsoH83aRL3fpsP_isMKMX7i8XVT4cJR1W8i_tzeghwRSu_gthaiKWGtnU8Q/exec?src=site&amp;offer=worth">Home value</a>
 </nav>
 <script src="../assets/lead.js" defer></script>
+<script src="../assets/form.js" defer></script>
 </body>
 </html>
