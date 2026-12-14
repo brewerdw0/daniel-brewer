@@ -13,8 +13,8 @@
 <meta property="og:image" content="https://brewerhouses.com/listings/3615-willow-springs/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b1f39">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;112,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="../../assets/fonts/inter-latin-1.woff2" as="font" type="font/woff2" crossorigin>
+<link href="../../assets/fonts-willow-a.css" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1522);--ink:light-dark(#111827,#eef2f7);--soft:light-dark(#4b5563,#a9b4c3);--navy:#102a4c;--navy-d:#0b1f39;--tint:light-dark(#eef2f8,#13243b);--card:light-dark(#ffffff,#132238);--line:light-dark(#d6dde6,#26384f);--acc:#f28c1b;--acc-ink:light-dark(#b45f06,#f5a94f)}
 :root[data-theme=light]{color-scheme:light}
@@ -152,6 +152,19 @@ footer p{margin:0 0 6px}
 .trec a{display:block;margin-bottom:8px;font-weight:600}
 footer .fine{color:#a9b8cc}
 
+.wform{max-width:34rem;margin:0 auto 22px;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:22px;scroll-margin-top:90px}
+.final .wform p{margin:0;max-width:none;font-size:inherit}
+.lead-form{display:grid;gap:14px;position:relative}
+.lf-field{display:grid;gap:6px}
+.lf-field label{font-weight:600;font-size:14px}
+.lead-form input[type=text],.lead-form input[type=email],.lead-form input[type=tel],.lead-form textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--soft);border-radius:6px;background:var(--bg);color:var(--ink);font:400 16px/1.4 Inter,sans-serif}
+.lf-consent{display:grid;grid-template-columns:auto 1fr;gap:10px;font-size:13px!important;line-height:1.5;color:var(--soft)}
+.lf-consent input{width:20px;height:20px;margin:2px 0 0}
+.lf-trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lead-form .btn{justify-self:start;cursor:pointer}
+.lf-status{font-size:15px!important;min-height:1.4em}
+.lf-error{color:light-dark(#b3261e,#ffb4a9)}
+.lf-done-h{font-weight:700;font-size:20px!important;margin:0 0 6px!important}
 .bar{display:none}
 @media(max-width:900px){
   .hero .wrap,.tour .wrap,.two{grid-template-columns:1fr}
@@ -320,8 +333,9 @@ footer .fine{color:#a9b8cc}
   <div class="wrap">
     <h2>Want the price and the floor plan?</h2>
     <p>Send a short request and Daniel will reply with the full package.</p>
+    <div class="wform" id="request" data-lead-form data-offer="willow" data-goal="commercial" data-subject="3615 Willow Springs Rd: pricing and details" data-question="Your business and how you would use the space (optional)" data-button="Send my request"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfoum3NRtM8Hpr7AfIAPyVGHbDaYczyZ25RSm6Hb41ypm2JGQ/viewform">Open the request form</a></div>
     <div class="btns">
-      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfoum3NRtM8Hpr7AfIAPyVGHbDaYczyZ25RSm6Hb41ypm2JGQ/viewform">Open the request form</a>
+      <a class="btn out" href="https://docs.google.com/forms/d/e/1FAIpQLSfoum3NRtM8Hpr7AfIAPyVGHbDaYczyZ25RSm6Hb41ypm2JGQ/viewform">Use the full request form</a>
       <a class="btn out" href="tel:+15127900676">Call or text 512-790-0676</a>
     </div>
   </div>
@@ -357,5 +371,6 @@ footer .fine{color:#a9b8cc}
 </footer>
 
 <nav class="bar" aria-label="Quick contact"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfoum3NRtM8Hpr7AfIAPyVGHbDaYczyZ25RSm6Hb41ypm2JGQ/viewform">Get pricing</a><a class="btn ghost" href="sms:+15127900676?&body=Hi%20Daniel%2C%20please%20send%20me%20the%20price%20for%203615%20Willow%20Springs%20Rd.">Text</a><a class="btn ghost" href="tel:+15127900676">Call</a></nav>
+<script src="../../assets/form.js" defer></script>
 </body>
 </html>
