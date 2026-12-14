@@ -1,5 +1,5 @@
 /* Google Analytics 4 (property brewerhouses.com, ID G-KGM379RLNE).
-   Counts page views, and counts taps on Call, Text and Home value / question links as leads.
+   Counts page views, and counts taps on Call, Text, Email and Home value / question links, and sent on-page forms, as leads.
    Records no names, phone numbers, or form contents. */
 (function () {
   'use strict';
@@ -24,6 +24,7 @@
     var method = '';
     if (href.indexOf('tel:') === 0) { method = 'call'; }
     else if (href.indexOf('sms:') === 0) { method = 'text'; }
+    else if (href.indexOf('mailto:') === 0) { method = 'email'; }
     else if (a.hasAttribute('data-lead')) {
       method = /offer=worth/.test(href) ? 'home_value' : 'question';
     }
