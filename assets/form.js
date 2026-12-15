@@ -71,10 +71,14 @@
       status.className = 'lf-status lf-error';
       status.appendChild(document.createTextNode(text));
     }
-    function fallback() {
+    /* maybeSaved: the lead page answered, but the answer could not be read.
+       The request can already be saved, so do not tell the person it failed. */
+    function fallback(maybeSaved) {
       status.textContent = '';
       status.className = 'lf-status lf-error';
-      status.appendChild(document.createTextNode('The form did not send. Please '));
+      status.appendChild(document.createTextNode(maybeSaved
+        ? 'Your request may not have arrived. To be sure, please '
+        : 'The form did not send. Please '));
       status.appendChild(el('a', { href: 'mailto:brewerdw0@kw.com?subject=' + encodeURIComponent(subject) }, 'email Daniel'));
       status.appendChild(document.createTextNode(', text '));
       status.appendChild(el('a', { href: 'sms:+15127900676' }, '512-790-0676'));
@@ -104,12 +108,23 @@
       status.className = 'lf-status';
       status.textContent = 'Sending...';
 
+      /* Stop waiting after 20 seconds, so the form never stays on "Sending...". */
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var reached = false; /* true once the lead page answered, or we stopped waiting for it */
+      var timer = setTimeout(function () { reached = true; if (ctrl) { ctrl.abort(); } }, 20000);
+
       fetch(EXEC, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(data),
-        redirect: 'follow'
-      }).then(function (r) { return r.json(); }).then(function (res) {
+        redirect: 'follow',
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (r) {
+        reached = true;
+        if (!r.ok) { throw new Error('http ' + r.status); }
+        return r.json();
+      }).then(function (res) {
+        clearTimeout(timer);
         if (res && res.ok) {
           var done = el('div', { 'class': 'lf-done', role: 'status' });
           done.appendChild(el('p', { 'class': 'lf-done-h' }, 'Thank you, ' + f + '. Your request is with Daniel.'));
@@ -122,8 +137,9 @@
           fail((res && res.error) ? String(res.error).replace(/^Error:\s*/, '') : 'The form did not send.');
         }
       }).catch(function () {
+        clearTimeout(timer);
         button.disabled = false;
-        fallback();
+        fallback(reached);
       });
     });
   });

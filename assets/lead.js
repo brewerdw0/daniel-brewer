@@ -25,4 +25,11 @@
       links[i].setAttribute('href', url.toString());
     } catch (e3) {}
   }
+
+  /* The 404 page has a <base> tag, so "#main" would go to the home page.
+     Point the skip link at this page instead. */
+  if (document.querySelector('base')) {
+    var skip = document.querySelector('a.skip');
+    if (skip) { skip.setAttribute('href', window.location.pathname + window.location.search + '#main'); }
+  }
 })();
