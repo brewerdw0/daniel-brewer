@@ -62,7 +62,7 @@
     status.appendChild(document.createTextNode(maybeSaved
       ? 'Your request may not have arrived. To be sure, please '
       : 'The form did not send. Please '));
-    var t = document.createElement('a'); t.href = 'sms:+15127900676'; t.textContent = 'text 512-790-0676';
+    var t = document.createElement('a'); t.href = 'tel:+17372840666'; t.textContent = 'call 737-284-0666';
     var m = document.createElement('a'); m.href = 'mailto:brewerdw0@kw.com?subject=' + encodeURIComponent('Home value range'); m.textContent = 'email Daniel';
     status.appendChild(t); status.appendChild(document.createTextNode(' or ')); status.appendChild(m);
     status.appendChild(document.createTextNode('.'));
@@ -115,7 +115,7 @@
     box.className = 'hv-done'; box.setAttribute('role', 'status');
     var h = document.createElement('h2'); h.textContent = 'Thank you, ' + name + '.';
     var a = document.createElement('p'); a.textContent = 'Daniel has your address. He will send your written value range within one business day.';
-    var b = document.createElement('p'); b.textContent = preview ? 'Preview only: nothing was sent.' : 'Questions before then? Text 512-790-0676.';
+    var b = document.createElement('p'); b.textContent = preview ? 'Preview only: nothing was sent.' : 'Questions before then? Call 737-284-0666.';
     box.appendChild(h); box.appendChild(a); box.appendChild(b);
     form.replaceWith(box);
     card.querySelector('.hv-progress span').style.width = '100%';

@@ -191,7 +191,7 @@ a:hover { color: var(--text); }
 /* Sticky mobile action bar */
 .mobile-bar {
   position: fixed; left: .75rem; right: .75rem; bottom: max(.75rem, env(safe-area-inset-bottom)); z-index: 45;
-  display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: .4rem; padding: .4rem;
+  display: grid; grid-template-columns: 1fr 1.4fr; gap: .4rem; padding: .4rem;
   background: rgb(20 18 16 / .9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: 999px;
   box-shadow: 0 12px 32px -12px rgb(20 18 16 / .5);
 }

@@ -81,7 +81,7 @@
         : 'The form did not send. Please '));
       status.appendChild(el('a', { href: 'mailto:brewerdw0@kw.com?subject=' + encodeURIComponent(subject) }, 'email Daniel'));
       status.appendChild(document.createTextNode(', text '));
-      status.appendChild(el('a', { href: 'sms:+15127900676' }, '512-790-0676'));
+      status.appendChild(el('a', { href: 'tel:+17372840666' }, '737-284-0666'));
       status.appendChild(document.createTextNode(', or '));
       status.appendChild(el('a', { href: EXEC + '?src=' + encodeURIComponent(src()) + '&offer=' + encodeURIComponent(offer), rel: 'noopener' }, 'use the full form'));
       status.appendChild(document.createTextNode('.'));
@@ -128,7 +128,7 @@
         if (res && res.ok) {
           var done = el('div', { 'class': 'lf-done', role: 'status' });
           done.appendChild(el('p', { 'class': 'lf-done-h' }, 'Thank you, ' + f + '. Your request is with Daniel.'));
-          done.appendChild(el('p', {}, 'He will reply to you directly. You can also text 512-790-0676.'));
+          done.appendChild(el('p', {}, 'He will reply to you directly. You can also call 737-284-0666.'));
           box.textContent = '';
           box.appendChild(done);
           if (window.gtag) { window.gtag('event', 'generate_lead', { method: 'form', link_location: 'page_form', page_path: location.pathname }); }
