@@ -650,7 +650,7 @@ function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;const t=(no
 
 try{resize();build();makePins();camUpdate();requestAnimationFrame(t=>{last=t;$("load").classList.add("gone");frame(t)})}
 catch(err){console.error(err);$("load").textContent="Could not start WebGL: "+err.message}
-if(/embed|clean/.test(BODY_FLAGS))setMode(2); // embedded version opens in Terrain, matching its cover image
+if(/embed|clean|site/.test(BODY_FLAGS))setMode(2); // website and embedded versions open in Terrain
 if(/site/.test(BODY_FLAGS)){const ex=$("ex");ex.value=2;ex.oninput({target:ex})} // website page: closer to true scale (slider down to 1x)
 
 </script>
