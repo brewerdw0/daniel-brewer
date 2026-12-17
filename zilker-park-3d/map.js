@@ -450,8 +450,10 @@ if(/site/.test(BODY_FLAGS)){const ex=$("ex");ex.value=2;ex.oninput({target:ex})}
 /* ============================================================
    Find Daniel Poe: a seek-and-find game on the Zilker map.
    Daniel Poe (@danielpoephoto, @dannyp323) is drawn as an original,
-   faceless little photographer: teal vest, flat cap, big yellow camera.
-   He hides among a crowd of park-goers. Teal vest AND yellow camera = him.
+   little photographer in his usual look (from his public Instagram): red
+   flannel over a white tee, sandy tousled hair, short beard, big yellow camera.
+   Red flannel AND yellow camera = him. The found card shows an original cartoon
+   portrait (drawn here, not his photo) and links to his Instagram and site.
    Appended after app.js; uses its globals (S, project, ground, sc, g2 ...).
    ============================================================ */
 const POE=(()=>{
@@ -481,7 +483,12 @@ const css=`
 #poeWin h3{font:500 26px/1.1 var(--serif,Georgia,serif);margin:12px 0 2px}
 #poeWin .st{font:12px/1.5 var(--mono,Menlo,monospace);color:#555}
 #poeWin .stars{font-size:22px;letter-spacing:4px;color:#e0a800;margin:4px 0}
-#poeWin .cred{font:11px/1.4 var(--mono,Menlo,monospace);color:#777;margin-top:6px}
+#poeWin .who{display:flex;gap:12px;align-items:center;text-align:left;margin-top:10px;padding-top:10px;border-top:1px dashed #d6d0c2}
+#poeWin canvas#poeFace{width:76px;height:76px;aspect-ratio:1;flex:none;background:none;border-radius:50%}
+#poeWin .cred{font:11px/1.4 var(--mono,Menlo,monospace);color:#555}
+#poeWin .links{display:flex;flex-direction:column;gap:3px;margin-top:4px}
+#poeWin .links a{font:12px/1.35 var(--mono,Menlo,monospace);color:#9a1c22;text-decoration:none;border-bottom:1px solid transparent;width:max-content}
+#poeWin .links a:hover,#poeWin .links a:focus-visible{border-bottom-color:#9a1c22;outline:none}
 #poeWin .btns{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
 #poeWin button{font:11px var(--mono,Menlo,monospace);letter-spacing:.1em;text-transform:uppercase;padding:8px 12px;border:1px solid #222;background:#fff;color:#111;border-radius:2px;cursor:pointer}
 #poeWin button.pri{background:#111;color:#ffd65a}
@@ -495,13 +502,13 @@ const st=document.createElement("style");st.textContent=css;document.head.append
 const el=(h)=>{const d=document.createElement("div");d.innerHTML=h.trim();return d.firstChild};
 const btn=el(`<button class="tbtn" id="poeBtn" title="Find Daniel Poe (P)">📷 Find Poe</button>`);$("controls").insertBefore(btn,$("tour").nextSibling);
 const hud=el(`<div id="poeHud"><div class="row"><span id="poeTag">Daily hunt</span><span id="poeTime">0:00</span></div><div class="clue" id="poeClue" role="status" aria-live="polite"></div>
-  <div class="btns"><button id="poeFest" title="Fall music festival weekend: a packed lawn, stages, phone flashes and golf carts. Harder.">🎸 Music Fest</button><button id="poeHint">Another clue</button><button id="poeQuit">Give up</button></div><div class="tip">Teal vest <b>and</b> yellow camera = him. Drag to move, scroll to zoom, right-drag to turn. Watch for his flash.</div></div>`);
+  <div class="btns"><button id="poeFest" title="Fall music festival weekend: a packed lawn, stages, phone flashes and golf carts. Harder.">🎸 Music Fest</button><button id="poeHint">Another clue</button><button id="poeQuit">Give up</button></div><div class="tip">Red flannel <b>and</b> yellow camera = him. Drag to move, scroll to zoom, right-drag to turn. Watch for his flash.</div></div>`);
 document.body.appendChild(hud);
 const toast=el(`<div id="poeToast" role="status" aria-live="assertive"></div>`);document.body.appendChild(toast);
 const flash=el(`<div id="poeFlash"></div>`);document.body.appendChild(flash);
 const arrow=el(`<div id="poeArrow"><i></i><b></b></div>`);document.body.appendChild(arrow);
 const win=el(`<div id="poeWin" role="dialog" aria-modal="true" aria-labelledby="poeH"><div class="pol"><canvas id="poeShot" width="480" height="320"></canvas><h3 id="poeH">Found him!</h3><div class="stars" id="poeStars"></div>
-  <div class="st" id="poeStat"></div><div id="poeCount" class="st"></div><div class="cred" id="poeCred">Daniel Poe · @danielpoephoto · @dannyp323</div>
+  <div class="st" id="poeStat"></div><div id="poeCount" class="st"></div><div class="who"><canvas id="poeFace" width="200" height="200" role="img" aria-label="Cartoon of Daniel Poe"></canvas><div><div class="cred" id="poeCred">Daniel Poe · photographer</div><div class="links"><a href="https://www.instagram.com/dannyp323/" target="_blank" rel="noopener">Instagram @dannyp323</a><a href="https://www.instagram.com/danielpoephoto/" target="_blank" rel="noopener">Portraits @danielpoephoto</a><a href="https://www.danielpoephoto.com/" target="_blank" rel="noopener">danielpoephoto.com</a></div></div></div>
   <div class="btns"><button class="pri" id="poeAgain">Play again</button><button id="poeShare">Share</button><button id="poeClose">Explore</button></div></div></div>`);
 document.body.appendChild(win);
 
@@ -526,7 +533,7 @@ const SPOTS=[
 ];
 function dry(p){if(!isWater(p[0],p[1]))return p;for(let r=0.003;r<0.06;r+=0.003)for(let a=0;a<6.28;a+=0.4){const q=[p[0]+Math.cos(a)*r,p[1]+Math.sin(a)*r];if(hAt(q[0],q[1])!=null&&!isWater(q[0],q[1]))return q}return p}
 function highNear(p,R){let b=p,bh=-1e9;for(let i=-12;i<=12;i++)for(let j=-12;j<=12;j++){const q=[p[0]+i*R/12,p[1]+j*R/12],h=hAt(q[0],q[1]);if(h!=null&&!isWater(q[0],q[1])&&h>bh){bh=h;b=q}}return b}
-const RIDDLES=[["Seasons change their coats. This water never changes its mind.", "Born under stone and kept at sixty-eight. He drifts where nobody needs a heater.", "A red ring with no finger in it, over three acres of limestone floor."], ["Two waters shake hands, and the city watches the ceremony.", "A creek ends its sentence here, and the lake picks up the next line.", "Aim at sunrise and the towers pose back. The point he's on has a name."], ["Named for a bird, yet it never leaves the ground.", "It runs beside the creek, then thinks better of it and turns around.", "Listen for the little whistle. He has the window seat."], ["His tripod is the wind. Come while the sun is up.", "Tethered and aloft, he shoots the grass from the top down.", "Follow a string up from the widest grass. He hangs on the end of it."], ["Tall, dressed in bulbs, and pointless until the sun clocks out.", "A tower that sleeps all day. Wake it with darkness.", "Spin beneath it and look up. He's at the foot of the light."], ["Grass for seats, a hill for a balcony. Tonight's show runs only in white lines on blue.", "Summer songs cost nothing here. Study the plans, not the scenery.", "Center stage, and the whole house is a slope."], ["The ground draws rings around itself. Learn to read them.", "Where the lines crowd closest, the creek is far below.", "Above the water's chatter, on the edge the lines keep warning you about."], ["Earth climbs in steps, and fish glide under bowing crossings.", "A green staircase. Arches bow over water where orange fish loiter.", "Between the koi and the curve of a bridge, he waits for the light."], ["Everyone here stands still. One of them is pretending.", "Bronze doesn't blink and stone doesn't breathe. He does both, quietly.", "Among the cast and the carved, his camera keeps its flash to itself."], ["One of four siblings: the one that sank.", "Stone walls hold a garden below the ground.", "The quietest of the springs: sunken, walled and shaded."], ["A river on a leash, and he's walking it.", "Not quite a lake, not quite free. He sits low and paddles.", "The Colorado took a breath and stopped here. Look for the paddle."], ["Second chances for wings, second copies of bones.", "Round eyes that were rescued, and a pit where you dig for casts.", "Where the owls live on purpose, close to the road that never stops humming."], ["Hide a needle in a haystack, then make the hay wear sneakers.", "The widest grass draws the most feet. He's one of them.", "A teal vest in a sea of shirts, where the festivals stand."], ["The big pool's quiet neighbor keeps a tenant almost nobody sees.", "Behind the bathhouse, a small spring with an endangered resident.", "Find the salamander's address. He's at the door."], ["Old stones stacked in a line. He's on the fence about the lawn.", "No mortar jokes, please. He sits where rock frames the grass.", "A wall built long ago makes a fine bench beside the festival ground."]];SPOTS.forEach((s,i)=>s.clues=RIDDLES[i]);
+const RIDDLES=[["Seasons change their coats. This water never changes its mind.", "Born under stone and kept at sixty-eight. He drifts where nobody needs a heater.", "A red ring with no finger in it, over three acres of limestone floor."], ["Two waters shake hands, and the city watches the ceremony.", "A creek ends its sentence here, and the lake picks up the next line.", "Aim at sunrise and the towers pose back. The point he's on has a name."], ["Named for a bird, yet it never leaves the ground.", "It runs beside the creek, then thinks better of it and turns around.", "Listen for the little whistle. He has the window seat."], ["His tripod is the wind. Come while the sun is up.", "Tethered and aloft, he shoots the grass from the top down.", "Follow a string up from the widest grass. He hangs on the end of it."], ["Tall, dressed in bulbs, and pointless until the sun clocks out.", "A tower that sleeps all day. Wake it with darkness.", "Spin beneath it and look up. He's at the foot of the light."], ["Grass for seats, a hill for a balcony. Tonight's show runs only in white lines on blue.", "Summer songs cost nothing here. Study the plans, not the scenery.", "Center stage, and the whole house is a slope."], ["The ground draws rings around itself. Learn to read them.", "Where the lines crowd closest, the creek is far below.", "Above the water's chatter, on the edge the lines keep warning you about."], ["Earth climbs in steps, and fish glide under bowing crossings.", "A green staircase. Arches bow over water where orange fish loiter.", "Between the koi and the curve of a bridge, he waits for the light."], ["Everyone here stands still. One of them is pretending.", "Bronze doesn't blink and stone doesn't breathe. He does both, quietly.", "Among the cast and the carved, his camera keeps its flash to itself."], ["One of four siblings: the one that sank.", "Stone walls hold a garden below the ground.", "The quietest of the springs: sunken, walled and shaded."], ["A river on a leash, and he's walking it.", "Not quite a lake, not quite free. He sits low and paddles.", "The Colorado took a breath and stopped here. Look for the paddle."], ["Second chances for wings, second copies of bones.", "Round eyes that were rescued, and a pit where you dig for casts.", "Where the owls live on purpose, close to the road that never stops humming."], ["Hide a needle in a haystack, then make the hay wear sneakers.", "The widest grass draws the most feet. He's one of them.", "A red flannel in a sea of shirts, where the festivals stand."], ["The big pool's quiet neighbor keeps a tenant almost nobody sees.", "Behind the bathhouse, a small spring with an endangered resident.", "Find the salamander's address. He's at the door."], ["Old stones stacked in a line. He's on the fence about the lawn.", "No mortar jokes, please. He sits where rock frames the grass.", "A wall built long ago makes a fine bench beside the festival ground."]];SPOTS.forEach((s,i)=>s.clues=RIDDLES[i]);
 const FIRST_RIDDLE=393,NEXT_RIDDLE=90; /* no clues or hints before 6:33 */
 SPOTS.forEach(s=>{if(s.ride||s.kite||s.pose)return;const f=s.at;let c=null;s.at=t=>c||(c=dry(f(t)))});
 function kiteAt(i,t){const k=KITES[i],gx=k.x,gz=k.z;return [gx+0.04+Math.sin(t*0.4+k.ph)*0.01,gz-0.03+Math.cos(t*0.3+k.ph)*0.008]}
@@ -541,7 +548,7 @@ const SHIRTS=["#e74c3c","#3498db","#9b59b6","#e67e22","#ecf0f1","#2c3e50","#f1c4
 function makeCrowd(spot,seedN){let sd=seedN;const r=()=>{sd=(sd*16807)%2147483647;return (sd-1)/2147483646};crowd=[];
   const hubs=[LAWN,LMP.pool,LMP.garden,LMP.louneff,LMP.theater,TREE_POS,LMP.umlauf,LMP.nature,LMP.oldmill,LMP.eliza,LMP.rockwall];
   const add=(cx,cz,n,rad)=>{for(let i=0;i<n;i++){for(let k=0;k<8;k++){const x=cx+(r()-0.5)*rad*2,z=cz+(r()-0.5)*rad*2;if(hAt(x,z)==null||isWater(x,z))continue;
-    const q=r(),fe=G.fest,herring=q<(fe?0.16:0.14),shooter=q>=(fe?0.16:0.14)&&q<(fe?0.3:0.24),dog=!fe&&q>0.93;crowd.push({x,z,dog,shirt:herring?"#14b8a6":SHIRTS[Math.floor(r()*SHIRTS.length)],cam:shooter,bag:!herring&&!shooter&&r()<0.2,hat:r()<0.4,ph:r()*6,walk:r()<0.45});break}}};
+    const q=r(),fe=G.fest,herring=q<(fe?0.16:0.14),shooter=q>=(fe?0.16:0.14)&&q<(fe?0.3:0.24),dog=!fe&&q>0.93;crowd.push({x,z,dog,shirt:herring?"#b5262b":SHIRTS[Math.floor(r()*SHIRTS.length)],cam:shooter,bag:!herring&&!shooter&&r()<0.2,hat:r()<0.4,ph:r()*6,walk:r()<0.45});break}}};
   hubs.forEach(h=>add(h[0],h[1],28,0.06));add(LAWN[0],LAWN[1],150,0.12);
   for(let g=0;g<14;g++){const h=hubs[Math.floor(r()*hubs.length)];add(h[0]+(r()-0.5)*0.2,h[1]+(r()-0.5)*0.2,7,0.008)} /* little groups */
   if(G.fest){festPeople(r,add);makeCarts(r)}
@@ -564,9 +571,10 @@ function figure0(x,y,sz,o,ctx){/* o: shirt, cam, bag, hat, alpha, pose */
     g.beginPath();g.moveTo(-u*0.22,-u*0.2);g.lineTo(-u*0.28-sw,u*0.75);g.moveTo(u*0.22,-u*0.2);g.lineTo(u*0.28+sw,u*0.75);g.stroke()}
   const by=sit?-u*0.4:-u*1.05;
   g.fillStyle=o.shirt;g.beginPath();g.roundRect(-u*0.5,by,u*1.0,u*1.05,u*0.25);g.fill();
-  if(o.vest){g.fillStyle="#0f766e";g.fillRect(-u*0.5,by+u*0.1,u*0.28,u*0.9);g.fillRect(u*0.22,by+u*0.1,u*0.28,u*0.9)}
+  if(o.vest){g.fillStyle="#b5262b";g.fillRect(-u*0.52,by+u*0.05,u*0.3,u*0.98);g.fillRect(u*0.22,by+u*0.05,u*0.3,u*0.98);if(u>=4){g.fillStyle="rgba(30,8,10,.55)";for(let k=0;k<3;k++){g.fillRect(-u*0.52,by+u*(0.2+k*0.3),u*0.3,u*0.07);g.fillRect(u*0.22,by+u*(0.2+k*0.3),u*0.3,u*0.07)}g.fillRect(-u*0.4,by+u*0.05,u*0.06,u*0.98);g.fillRect(u*0.34,by+u*0.05,u*0.06,u*0.98)}}
   g.fillStyle="#d9b38c";g.beginPath();g.arc(0,by-u*0.38,u*0.36,0,7);g.fill();
-  if(o.hat||o.vest){g.fillStyle=o.vest?"#1f2937":"#555";g.fillRect(-u*0.38,by-u*0.78,u*0.76,u*0.3);g.fillRect(o.vest?-u*0.15:-u*0.5,by-u*0.52,u*0.85,u*0.12)}
+  if(o.vest){g.fillStyle="#9c7444";g.beginPath();g.arc(0,by-u*0.24,u*0.3,0.15*Math.PI,0.85*Math.PI);g.fill();g.fillStyle="#cda56a";g.beginPath();g.arc(-u*0.18,by-u*0.68,u*0.2,0,7);g.arc(u*0.04,by-u*0.76,u*0.22,0,7);g.arc(u*0.24,by-u*0.64,u*0.18,0,7);g.fill()}
+  else if(o.hat){g.fillStyle="#555";g.fillRect(-u*0.38,by-u*0.78,u*0.76,u*0.3);g.fillRect(-u*0.5,by-u*0.52,u*0.85,u*0.12)}
   if(o.badge){g.strokeStyle="#c0392b";g.lineWidth=Math.max(0.6,u*0.07);g.beginPath();g.moveTo(-u*0.2,by+u*0.05);g.lineTo(0,by+u*0.45);g.lineTo(u*0.2,by+u*0.05);g.stroke();g.fillStyle="#fff";g.fillRect(-u*0.17,by+u*0.42,u*0.34,u*0.26);g.fillStyle="#c0392b";g.fillRect(-u*0.17,by+u*0.42,u*0.34,u*0.08)}
   if(o.bag){g.fillStyle="#f5c542";g.fillRect(u*0.45,by+u*0.4,u*0.45,u*0.45)}
   if(o.cam){g.fillStyle="#ffd21f";g.strokeStyle="#111";g.lineWidth=Math.max(0.8,u*0.1);g.beginPath();g.roundRect(-u*0.55,by+u*0.2,u*1.1,u*0.62,u*0.12);g.fill();g.stroke();
@@ -584,7 +592,7 @@ const FEST={route:[],len:0,stops:[],carts:[],stages:[],lastT:null};
 function routeAt(u){const L=FEST.L,R=FEST.route,tot=FEST.len;u=((u%tot)+tot)%tot;let i=1;while(i<L.length-1&&L[i]<u)i++;const k=(u-L[i-1])/((L[i]-L[i-1])||1);return [R[i-1][0]+(R[i][0]-R[i-1][0])*k,R[i-1][1]+(R[i][1]-R[i-1][1])*k]}
 function makeCarts(r){FEST.carts=[];const n=8,poeI=Math.floor(r()*n);
   for(let i=0;i<n;i++){const poe=i===poeI,dir=r()<0.5?1:-1;
-    const drv=poe?{poe:1}:(()=>{const q=r();return {shirt:q<0.45?"#14b8a6":q<0.7?"#f1c40f":"#e8e1d4",hat:r()<0.7,cam:q>=0.7&&r()<0.6}})();
+    const drv=poe?{poe:1}:(()=>{const q=r();return {shirt:q<0.45?"#b5262b":q<0.7?"#f1c40f":"#e8e1d4",hat:r()<0.7,cam:q>=0.7&&r()<0.6}})();
     const pass=[];const k=Math.floor(r()*3);for(let j=0;j<k;j++)pass.push({shirt:SHIRTS[Math.floor(r()*SHIRTS.length)],hat:r()<0.4,cam:!poe&&r()<0.3});
     FEST.carts.push({u:r()*FEST.len,dir,v:0.006+r()*0.004,poe,drv,pass,stop:-1,wait:0,next:null})}
   FEST.lastT=null}
@@ -685,11 +693,35 @@ function found(){G.found=true;G.shotPending=true;S.anim=null;try{NAV.state.vel=[
   if(G.daily)LS.set("poeDaily"+dayNum(),pts);const fk="poeFinds"+dayNum();G.finds=(+LS.get(fk)||0)+1;LS.set(fk,G.finds);arrow.classList.remove("show");
   shutter();flash.style.transition="none";flash.style.opacity=CALM?0:0.95;requestAnimationFrame(()=>{flash.style.transition="opacity .6s";flash.style.opacity=0});
   G.shotPending=true;if(typeof gtag==="function")try{gtag("event","poe_found",{spot:G.spot.n,seconds:Math.round(secs)})}catch(e){}}
+function drawFace(){const c=$("poeFace");if(!c||c.dataset.done)return;c.dataset.done=1;const x=c.getContext("2d"),R=100;x.save();
+  x.beginPath();x.arc(R,R,R,0,7);x.clip();x.fillStyle="#f1e6cf";x.fillRect(0,0,200,200);
+  /* shoulders: red flannel open over a white tee */
+  x.fillStyle="#b5262b";x.beginPath();x.moveTo(10,200);x.quadraticCurveTo(22,150,70,140);x.lineTo(130,140);x.quadraticCurveTo(178,150,190,200);x.fill();
+  x.save();x.clip();x.fillStyle="rgba(35,8,10,.5)";for(let i=0;i<8;i++){x.fillRect(0,146+i*14,200,4);x.fillRect(14+i*26,130,5,80)}x.fillStyle="rgba(255,255,255,.08)";for(let i=0;i<8;i++)x.fillRect(6+i*26,130,9,80);x.restore();
+  x.fillStyle="#fbfbf8";x.beginPath();x.moveTo(74,141);x.lineTo(126,141);x.lineTo(116,200);x.lineTo(84,200);x.fill();
+  x.strokeStyle="#7d1418";x.lineWidth=3;x.beginPath();x.moveTo(74,141);x.lineTo(88,200);x.moveTo(126,141);x.lineTo(112,200);x.stroke();
+  /* camera strap */
+  x.strokeStyle="#222";x.lineWidth=5;x.beginPath();x.moveTo(70,142);x.lineTo(124,200);x.stroke();
+  /* neck and head */
+  x.fillStyle="#e2b98f";x.fillRect(86,118,28,26);x.beginPath();x.ellipse(100,92,34,40,0,0,7);x.fill();
+  x.beginPath();x.ellipse(66,96,6,9,0,0,7);x.ellipse(134,96,6,9,0,0,7);x.fill();
+  /* short beard */
+  x.fillStyle="#a37b4c";x.beginPath();x.moveTo(67,92);x.quadraticCurveTo(68,132,100,134);x.quadraticCurveTo(132,132,133,92);x.quadraticCurveTo(128,108,116,110);x.quadraticCurveTo(100,104,84,110);x.quadraticCurveTo(72,108,67,92);x.fill();
+  x.fillStyle="#e2b98f";x.beginPath();x.ellipse(100,114,9,4,0,0,7);x.fill();x.strokeStyle="#7a4b36";x.lineWidth=2;x.beginPath();x.moveTo(93,115);x.quadraticCurveTo(100,119,107,115);x.stroke();
+  /* eyes, brows, nose */
+  x.fillStyle="#2a2018";x.beginPath();x.ellipse(87,90,3.4,4,0,0,7);x.ellipse(113,90,3.4,4,0,0,7);x.fill();
+  x.strokeStyle="#8a6235";x.lineWidth=3.5;x.lineCap="round";x.beginPath();x.moveTo(79,80);x.quadraticCurveTo(87,76,95,79);x.moveTo(105,79);x.quadraticCurveTo(113,76,121,80);x.stroke();
+  x.strokeStyle="#c29470";x.lineWidth=2.2;x.beginPath();x.moveTo(101,92);x.quadraticCurveTo(97,103,102,104);x.stroke();
+  /* sandy, tousled hair swept up and back */
+  x.fillStyle="#c79f62";[[70,66,20],[86,54,22],[104,50,24],[122,58,20],[134,74,14],[66,80,11]].forEach(([a,b,r])=>{x.beginPath();x.arc(a,b,r,0,7);x.fill()});
+  x.fillStyle="#e3c48c";[[84,48,9],[106,44,10],[124,54,7]].forEach(([a,b,r])=>{x.beginPath();x.ellipse(a,b,r*1.4,r*0.6,-0.4,0,7);x.fill()});
+  x.strokeStyle="#9c7444";x.lineWidth=2;x.beginPath();x.moveTo(78,66);x.quadraticCurveTo(92,58,98,68);x.moveTo(102,62);x.quadraticCurveTo(116,54,124,66);x.stroke();
+  x.restore();x.strokeStyle="#1f2937";x.lineWidth=6;x.beginPath();x.arc(R,R,R-3,0,7);x.stroke()}
 function snap(){const c=$("poeShot"),x=c.getContext("2d"),k=dpr;const w=Math.min(W,Hh)*0.5,h=w*2/3;const sx=clamp(G.sx-w/2,0,W-w),sy=clamp(G.sy-h*0.6,0,Hh-h);
   x.fillStyle="#cfe0ea";x.fillRect(0,0,480,320);try{x.drawImage(cv,sx*k,sy*k,w*k,h*k,0,0,480,320);x.drawImage(ov,sx*k,sy*k,w*k,h*k,0,0,480,320)}catch(e){}
   const px=(G.sx-sx)/w*480,py=(G.sy-sy)/h*320;x.strokeStyle="#ffd21f";x.lineWidth=3;x.beginPath();x.arc(px,py-6,22,0,7);x.stroke();
   x.fillStyle="rgba(0,0,0,.55)";x.fillRect(0,290,480,30);x.fillStyle="#fff";x.font="13px Menlo,monospace";x.fillText("ZILKER PARK · "+G.spot.n.toUpperCase(),12,310);if(G.fest){x.fillStyle="#ffd21f";x.font="bold 13px Menlo,monospace";x.fillText("FEST MODE ×1.3",360,310)}
-  $("poeCred").textContent=G.fest?"Daniel Poe · festival crew photographer · @danielpoephoto · @dannyp323":"Daniel Poe · @danielpoephoto · @dannyp323";
+  $("poeCred").textContent=G.fest?"Daniel Poe · festival crew photographer":"Daniel Poe · photographer · Dallas, Austin, Tyler";drawFace();
   $("poeH").textContent=G.secs<20?"Eagle eye!":G.secs<45?"Found him!":"Got him!";$("poeStars").textContent="★".repeat(G.stars)+"☆".repeat(3-G.stars);
   $("poeStat").innerHTML=`${G.spot.n}<br>${fmt(G.secs)} · ${G.clue?G.clue+" riddle"+(G.clue>1?"s":""):"no riddles"} · ${G.miss} miss${G.miss===1?"":"es"}${G.blind?" · "+G.blind+" blind tap"+(G.blind>1?"s":""):""} · <b>${G.pts} pts</b><br>Best: ${G.best} pts`;
   $("poeCount").textContent=`Finds today: ${G.finds} · film roll ${"▮".repeat(Math.min(G.finds,7))}${"▯".repeat(Math.max(0,7-G.finds))}`;
@@ -703,15 +735,15 @@ function tryTap(mx,my){if(!G.on||G.found)return false;const nw=performance.now()
   if(nw-(G.lastMiss||0)<400)return true;G.lastMiss=nw;
   if(!hit){G.blind=(G.blind||0)+1;say("Nobody there. +1 s");return true}
   G.miss++;
-  if(hit.cart){const c=hit.cart;say(c.drv.cam?"Driver has a camera, but no teal vest. +3 s":c.pass.some(p=>p.cam)?"A passenger with a camera. Poe drives. +3 s":c.drv.shirt==="#14b8a6"?"Teal shirt, no camera. Wrong cart. +3 s":"Wrong cart. +3 s");return true}
-  const near=hit.c;say(near.dog?"Good dog. Not Poe. +3 s":near.shirt==="#14b8a6"?"Teal, but no camera. +3 s":near.cam?"Another photographer. No teal vest. +3 s":near.bag?"That's a yellow bag. +3 s":"Not him. +3 s");return true}
+  if(hit.cart){const c=hit.cart;say(c.drv.cam?"Driver has a camera, but no red flannel. +3 s":c.pass.some(p=>p.cam)?"A passenger with a camera. Poe drives. +3 s":c.drv.shirt==="#b5262b"?"Red shirt, no camera. Wrong cart. +3 s":"Wrong cart. +3 s");return true}
+  const near=hit.c;say(near.dog?"Good dog. Not Poe. +3 s":near.shirt==="#b5262b"?"Red, but no camera. +3 s":near.cam?"Another photographer. No red flannel. +3 s":near.bag?"That's a yellow bag. +3 s":"Not him. +3 s");return true}
 let down=null,nPtr=0;cv.addEventListener("pointerdown",e=>{nPtr++;down=e.isPrimary&&e.button===0&&nPtr===1?{x:e.clientX,y:e.clientY,t:performance.now()}:null});
 const ptrEnd=()=>{nPtr=Math.max(0,nPtr-1)};cv.addEventListener("pointercancel",()=>{ptrEnd();down=null});
 cv.addEventListener("pointerup",e=>{ptrEnd();if(!down)return;const m=Math.hypot(e.clientX-down.x,e.clientY-down.y),dt=performance.now()-down.t;down=null;if(m<6&&dt<450)tryTap(e.clientX,e.clientY)});
 btn.onclick=()=>G.on?stop():start(!LS.get("poeDaily"+dayNum()));
 $("poeHint").onclick=()=>nextClue(false);$("poeQuit").onclick=()=>{if(!G.on||G.quitT)return;say("He was at "+G.spot.n);const p=poePos(G.lastT||0);S.anim={from:{...S.cam},to:{tx:p[0],ty:p[1],tz:p[2],yaw:S.cam.yaw,pitch:0.9,dist:0.45},t:0,dur:1.6};G.clue=3;showClue();G.quitT=setTimeout(()=>{G.quitT=null;stop()},2600)};
 $("poeAgain").onclick=()=>{win.style.display="none";start(false)};$("poeClose").onclick=()=>{win.style.display="none";stop()};
-$("poeShare").onclick=async()=>{const txt=`I found Daniel Poe at Zilker Park (${G.spot.n}) in ${fmt(G.secs)} ${"★".repeat(G.stars)} 📷 @danielpoephoto @dannyp323`;
+$("poeShare").onclick=async()=>{const txt=`I found Daniel Poe at Zilker Park (${G.spot.n}) in ${fmt(G.secs)} ${"★".repeat(G.stars)} 📷 Photographer: @dannyp323 on Instagram`;
   try{if(navigator.share){await navigator.share({text:txt,url:location.href.split("?")[0]});return}await navigator.clipboard.writeText(txt+" "+location.href.split("?")[0]);say("Copied to clipboard")}catch(e){say("Couldn't share")}};
 addEventListener("keydown",e=>{const tg=e.target;if(e.key==="Escape"&&win.style.display==="grid"){$("poeClose").click();return}if(tg.tagName==="INPUT"||tg.tagName==="TEXTAREA"||tg.tagName==="SELECT"||tg.isContentEditable||e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;if(e.key.toLowerCase()==="p")btn.click()});
 setInterval(tick,250);
