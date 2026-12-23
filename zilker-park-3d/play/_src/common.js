@@ -22,9 +22,10 @@ float h12(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return f
 vec2 wuv(vec2 xz){return (xz-WO)/WS;}
 /* per-point ground data: normal x and z, bare limestone, distance to the water edge in meters (positive = wet) */
 vec4 groundAt(vec2 xz){vec4 g=texture(tGround,(xz-WO+${(CELL/2).toFixed(1)})/(WS+${CELL.toFixed(1)}));return vec4(g.xy*2.-1.,g.z,g.w*63.75-32.);}
-/* ---- sky gradient. Haze uses the same function, so distant ground melts into the sky behind it ---- */
+/* ---- s is clamped: looking exactly away from the sun, rounding took it below zero and pow() returned NaN (a dashed vertical line).
+   sky gradient. Haze uses the same function, so distant ground melts into the sky behind it ---- */
 vec3 skyGrad(vec3 d){
-  float y=max(d.y,0.),s=dot(normalize(d.xz+1e-5),normalize(uSunSky.xz))*.5+.5,m=max(dot(d,uSunSky),0.);
+  float y=max(d.y,0.),s=sat(dot(normalize(d.xz+1e-5),normalize(uSunSky.xz))*.5+.5),m=max(dot(d,uSunSky),0.);
   vec3 hor=mix(uSky[0],uSky[1],pow(s,2.4)); vec3 mid=mix(uSky[2],uSky[3],pow(s,3.2)); vec3 zen=uSky[4];
   vec3 c=mix(hor,mid,smoothstep(0.,.24,y)); c=mix(c,zen,smoothstep(.08,.85,y));
   c+=uSky[5]*pow(m,9.)*.34+uSky[6]*pow(m,60.)*.75; return c;}
@@ -46,7 +47,7 @@ float liveShadow(vec3 w,vec2 fc,out float k){
   k=1.-smoothstep(.72,1.,r); float a=h12(fc)*6.283; mat2 R=mat2(cos(a),sin(a),-sin(a),cos(a)); float o=0.; 
   for(int i=0;i<5;i++){float fi=float(i);vec2 q=R*(vec2(cos(fi*2.4),sin(fi*2.4))*sqrt((fi+.5)/5.)*2.1*uShTexel);o+=texture(tShadow,vec3(p.xy+q,p.z-.0009));} return o/5.;}
 float sunVis(vec3 w,vec2 fc){float k,s=liveShadow(w,fc,k),b=bakedSun(w);return mix(b,s,k);}
-vec3 ambient(vec3 n,float occ){vec3 a=mix(uGndAmb,uSkyAmb,n.y*.5+.5);float s=dot(n,normalize(vec3(uSun.x,.25,uSun.z)))*.5+.5;return (a+uSky[13]*s*s*.42)*(.14+1.02*occ)+vec3(1.,.66,.36)*gLamp*(.30+.70*occ)*(.75+.25*n.y);}
+vec3 ambient(vec3 n,float occ){vec3 a=mix(uGndAmb,uSkyAmb,n.y*.5+.5);float s=dot(n,normalize(vec3(uSun.x,.25,uSun.z)))*.5+.5;return (a+uSky[13]*s*s*.42)*(.21+.95*occ)+vec3(1.,.66,.36)*gLamp*(.30+.70*occ)*(.75+.25*n.y);}
 /* ground height that matches the terrain triangles exactly */
 float hAt(vec2 xz){vec2 f=clamp((xz-WO)/${CELL.toFixed(1)},vec2(0.),vec2(${(VX - 1.01).toFixed(2)},${(VZ - 1.01).toFixed(2)}));ivec2 i=ivec2(f);vec2 u=fract(f);float a=texelFetch(tHeight,i,0).r,b=texelFetch(tHeight,i+ivec2(1,0),0).r,c=texelFetch(tHeight,i+ivec2(0,1),0).r,d=texelFetch(tHeight,i+ivec2(1,1),0).r;return u.x+u.y<1.?a+(b-a)*u.x+(c-a)*u.y:d+(c-d)*(1.-u.x)+(b-d)*(1.-u.y);}
 vec3 windAt(vec3 w,float amt){float t=uTime;float g=texture(tNoise,w.xz*.004-vec2(t*.022,t*.006)).r;g=smoothstep(.25,.8,g);return vec3(1.,.0,-.28)*amt*uWind*(g*1.1+.18*sin(t*2.1+w.x*.35+w.z*.21)*g+.1*sin(t*4.7+w.x*1.3+w.z));}

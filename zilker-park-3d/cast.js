@@ -16,7 +16,7 @@ window.CAST_CONFIG = {
       { label: "danielpoephoto.com", url: "https://www.danielpoephoto.com/" }
     ],
     tell: "Tousled hair, open red plaid shirt and a big yellow camera. All three.",
-    look: { hair: "tousled", beard: true, plaid: true, openShirt: true, shirt: [0.50, 0.022, 0.026], pants: [0.05, 0.06, 0.09], skin: [0.62, 0.42, 0.29], hairColor: [0.40, 0.26, 0.12], yellowCamera: true }
+    look: { hair: "tousled", beard: true, plaid: true, openShirt: true, shirt: [0.50, 0.022, 0.026], pants: [0.05, 0.06, 0.09], skin: [0.44, 0.27, 0.19], hairColor: [0.27, 0.165, 0.075], yellowCamera: true }
   },
   /* fictional stand-in */
   fallback: {

@@ -8,9 +8,11 @@ import { DAY, treeUp } from "./clock.js";
 import { randomPerson, P, FLAG, LOOKS, bit } from "./people.js";
 const PI = Math.PI;
 /* ---------- things they bring ---------- */
-class Bag { constructor() { this.p = []; this.n = []; this.c = []; this.i = []; }
+export class Bag { constructor() { this.p = []; this.n = []; this.c = []; this.i = []; }
   add(g, col, part = 0) { const b = this.p.length / 3, P2 = g.attributes.position, N = g.attributes.normal; for (let i = 0; i < P2.count; i++) { this.p.push(P2.getX(i), P2.getY(i), P2.getZ(i)); this.n.push(N.getX(i), N.getY(i), N.getZ(i)); this.c.push(...(col || [-1, 0, 0]), part); } const I = g.index; for (let i = 0; i < I.count; i++) this.i.push(b + I.getX(i)); return this; }
   box(x, y, z, a, b, c, col, part, rx = 0, rz = 0) { return this.add(new THREE.BoxGeometry(a, b, c).rotateX(rx).rotateZ(rz).translate(x, y, z), col, part); }
+  /* a tapering tube along a path in the yz plane: [y, z, half width, half thickness, x offset] */
+  path(x, pts, seg, col, part) { const v = [], ix = [], N = pts.length; pts.forEach((p, i) => { const a = pts[Math.max(0, i - 1)], c = pts[Math.min(N - 1, i + 1)], ty = c[0] - a[0], tz = c[1] - a[1], l = Math.hypot(ty, tz) || 1; for (let s = 0; s < seg; s++) { const q = s / seg * 2 * PI; v.push(x + (p[4] || 0) + Math.cos(q) * p[2], p[0] + Math.sin(q) * p[3] * tz / l, p[1] - Math.sin(q) * p[3] * ty / l); } }); for (let i = 0; i < N - 1; i++) for (let s = 0; s < seg; s++) { const a = i * seg + s, d = i * seg + (s + 1) % seg; ix.push(a, d, a + seg, d, d + seg, a + seg); } for (const e of [0, N - 1]) for (let s = 1; s < seg - 1; s++) ix.push(e * seg, e * seg + s, e * seg + s + 1); const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(v, 3)); g.setIndex(ix); g.computeVertexNormals(); return this.add(g, col, part); }
   ell(x, y, z, a, b, c, col, part, n = 9, m = 6) { return this.add(new THREE.SphereGeometry(1, n, m).scale(a, b, c).translate(x, y, z), col, part); }
   bar(a, b, r, col, part, s = 5) { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A), g = new THREE.CylinderGeometry(r, r, d.length(), s, 1); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())).translate((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); return this.add(g, col, part); } }
 /* front is +z; a color of null takes the owner's color. part: 1 to 4 legs, 5 tail, 6 head */
@@ -19,21 +21,35 @@ export const MODELS = {
   bike() { const b = new Bag(); for (const z of [-.52, .53]) { b.add(new THREE.TorusGeometry(.33, .018, 5, 18).rotateY(PI / 2).translate(0, .35, z), DARK); for (let k = 0; k < 3; k++) { const a = k * PI / 3; b.bar([0, .35 - Math.sin(a) * .32, z - Math.cos(a) * .32], [0, .35 + Math.sin(a) * .32, z + Math.cos(a) * .32], .004, STEEL, 0, 3); } } const T = [[[0, .35, -.52], [0, .33, -.05]], [[0, .33, -.05], [0, .86, -.20]], [[0, .33, -.05], [0, .80, .34]], [[0, .78, -.18], [0, .82, .33]], [[0, .35, -.52], [0, .80, -.18]], [[0, .92, .32], [0, .35, .53]]]; T.forEach(([p, q]) => b.bar(p, q, .019, null)); b.bar([-.23, .98, .38], [.23, .98, .38], .014, DARK).bar([0, .90, .33], [0, .98, .38], .016, STEEL).box(0, .89, -.21, .13, .05, .24, DARK).bar([-.09, .30, -.05], [.09, .30, -.05], .02, STEEL); return b; },
   kayak() { const b = new Bag(), g = new THREE.SphereGeometry(1, 14, 8), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const z = p.getZ(i), y = p.getY(i); p.setXYZ(i, p.getX(i) * .37, y > 0 ? y * .17 + Math.pow(Math.abs(z), 4) * .10 : y * .16, z * 1.62); } g.computeVertexNormals(); b.add(g.translate(0, .10, 0), null).ell(0, .24, -.06, .23, .05, .46, DARK); b.box(0, .36, -.44, .36, .30, .05, DARK, 0, -.2); return b; },
   sup() { const b = new Bag(), g = new THREE.SphereGeometry(1, 16, 6), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const z = p.getZ(i); p.setXYZ(i, p.getX(i) * .40, p.getY(i) * .055 + Math.max(0, z - .6) * .25, z * 1.6); } g.computeVertexNormals(); return b.add(g.translate(0, .05, 0), null).box(0, .105, -.05, .5, .012, 1.0, [.16, .17, .18]); },
-  dog() { const b = new Bag(); b.ell(0, .46, .02, .115, .125, .30, null).ell(0, .48, .20, .125, .145, .15, null).ell(0, .45, -.20, .11, .12, .12, null); b.bar([0, .50, .27], [0, .64, .37], .068, null, 6, 7).ell(0, .70, .42, .080, .080, .10, null, 6).ell(0, .675, .52, .042, .040, .078, null, 6).ell(0, .69, .595, .018, .015, .015, DARK, 6, 6, 4); for (const s of [-1, 1]) { b.ell(s * .070, .705, .395, .020, .062, .040, null, 6, 6, 5).ell(s * .038, .725, .495, .011, .013, .010, DARK, 6, 5, 4); [.19, -.21].forEach((z, k) => b.bar([s * .068, .42, z], [s * .068, .21, z - .015 * (k ? 2 : 0)], .034, null, 1 + k * 2 + (s > 0 ? 1 : 0)).bar([s * .068, .22, z - .015 * (k ? 2 : 0)], [s * .068, .035, z], .022, null, 1 + k * 2 + (s > 0 ? 1 : 0)).ell(s * .068, .022, z + .018, .027, .022, .042, null, 1 + k * 2 + (s > 0 ? 1 : 0), 6, 4)); } b.bar([0, .52, -.28], [0, .66, -.46], .022, null, 5).ell(0, .67, -.47, .026, .035, .035, null, 5, 6, 4); b.add(new THREE.TorusGeometry(.076, .012, 5, 12).rotateX(1.1).translate(0, .575, .315), [.50, .05, .04], 6); return b; },
+  dog() { const b = new Bag(), L = (part, x, pts, seg = 10, col = null) => b.path(x, pts, seg, col, part);
+    L(0, 0, [[.500, -.318, .024, .030], [.497, -.290, .068, .072], [.478, -.225, .098, .102], [.476, -.120, .090, .090], [.464, 0, .099, .108], [.455, .100, .111, .130], [.460, .190, .110, .134], [.488, .255, .084, .104], [.520, .298, .050, .066]], 14);
+    L(6, 0, [[.500, .215, .080, .098], [.560, .272, .070, .086], [.630, .318, .058, .068], [.690, .362, .046, .052]], 12); L(6, 0, [[.700, .328, .026, .028], [.712, .352, .062, .062], [.722, .398, .074, .072], [.716, .440, .064, .062], [.700, .470, .045, .047], [.690, .520, .037, .037], [.686, .566, .032, .030], [.686, .596, .014, .013]], 12);
+    b.ell(0, .700, .594, .017, .013, .013, DARK, 6, 7, 5).box(0, .667, .556, .040, .004, .062, DARK, 6);
+    for (const s of [-1, 1]) { L(6, s * .058, [[.768, .362, .010, .016], [.752, .372, .015, .032, s * .012], [.712, .384, .012, .036, s * .026], [.668, .392, .008, .026, s * .029], [.648, .394, .003, .010, s * .027]], 7); b.ell(s * .044, .733, .452, .0105, .0125, .0095, DARK, 6, 7, 5).ell(s * .046, .738, .4605, .0032, .0032, .0026, [.8, .8, .78], 6, 4, 3);
+      const f = s > 0 ? 2 : 1, h = s > 0 ? 4 : 3; L(f, s * .068, [[.500, .180, .036, .060], [.420, .186, .036, .047], [.310, .194, .027, .031], [.225, .197, .023, .026], [.110, .200, .018, .019], [.040, .204, .020, .024]], 8); b.ell(s * .068, .021, .222, .027, .021, .041, null, f, 8, 5);
+      L(h, s * .070, [[.500, -.190, .042, .086], [.420, -.198, .042, .076], [.325, -.192, .033, .050], [.245, -.222, .022, .029], [.190, -.252, .018, .021], [.105, -.244, .016, .018], [.040, -.238, .019, .023]], 8); b.ell(s * .070, .021, -.220, .026, .021, .041, null, h, 8, 5); }
+    L(5, 0, [[.528, -.285, .022, .022], [.562, -.345, .022, .026], [.625, -.412, .018, .026], [.695, -.452, .012, .020], [.748, -.462, .003, .006]], 7);
+    b.add(new THREE.TorusGeometry(.071, .010, 6, 16).scale(1, 1.22, 1).rotateX(.95).translate(0, .600, .296), [.50, .05, .04], 6); return b; },
   blanket() { const b = new Bag(); b.box(0, .02, 0, 2.1, .035, 1.7, null); for (const [x, z] of [[-.6, .4], [.5, -.45]]) b.box(x, .045, z, .42, .02, .34, [.55, .52, .44]); return b; },
   towel() { return new Bag().box(0, .02, 0, .82, .03, 1.9, null).box(0, .038, -.72, .70, .02, .16, [.6, .57, .5]); },
   cooler() { return new Bag().box(0, .19, 0, .58, .36, .36, null).box(0, .405, 0, .62, .07, .40, [.66, .65, .62]).bar([-.31, .30, -.12], [-.31, .30, .12], .014, STEEL); },
   disc() { return new Bag().add(new THREE.CylinderGeometry(.135, .150, .028, 14), null); },
 };
-const VS = `attribute vec4 aC;attribute vec4 iA;attribute vec4 iC;varying vec3 vW,vN,vC;varying float vA;void rx(inout vec3 p,inout vec3 n,vec3 o,float a){float c=cos(a),s=sin(a);mat3 m=mat3(1.,0.,0.,0.,c,s,0.,-s,c);p=m*(p-o)+o;n=m*n;}
+const VS = `attribute vec4 aC;attribute vec4 iA;attribute vec4 iC;varying vec3 vW,vN,vC,vL;varying float vA;void rx(inout vec3 p,inout vec3 n,vec3 o,float a){float c=cos(a),s=sin(a);mat3 m=mat3(1.,0.,0.,0.,c,s,0.,-s,c);p=m*(p-o)+o;n=m*n;}
 void main(){vec3 p=position,n=normal;float part=aC.w,ph=iC.w;
 #ifdef DOG
  float run=smoothstep(.0,.6,iA2.x),sit=iA2.y,sn=iA2.z;if(part>.5&&part<4.5){float k=(part<1.5||part>3.5)?0.:PI;float a=sin(ph+k)*.62*run;bool back=part>2.5;if(back)a-=sit*1.2;rx(p,n,vec3(0.,.43,back?-.21:.19),a*(p.y<.44?1.:0.));if(back){p.y-=sit*.215;p.z+=sit*.04;}}
  if(part>4.5&&part<5.5){float w=sin(uTime*(9.+run*5.)+ph)*(.55);p.x+=w*(-p.z-.28)*1.0;} if(part>5.5){rx(p,n,vec3(0.,.52,.28),sn*1.15+.05*sin(ph)*run);p.y-=sn*.06;}
  p.y+=abs(sin(ph))*.045*run;if(part<.5||part>4.5){rx(p,n,vec3(0.,.42,.19),-sit*.62);} p*=iA2.w;
 #endif
- float c=cos(iA.w),s=sin(iA.w);mat2 R=mat2(c,-s,s,c);p.xz=R*p.xz;n.xz=R*n.xz;vW=p+iA.xyz;vN=n;vC=aC.x<0.?iC.rgb:aC.rgb;vA=sat(.55+position.y*.6);gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.);}`;
-const FS = `varying vec3 vW,vN,vC;varying float vA;void main(){
+#ifdef BIRD
+ if(part>.5&&part<2.5){float o=abs(p.x);if(ph>.01){p.y+=o*sin(ph)*.95;p.x*=1.5;}else{p.x*=.30;p.y-=.03;p.z-=.03;}}p*=1.5;
+#endif
+#ifdef LOOT
+ p*=ph>.5?.62:1.35+1.7*sat((distance(iA.xyz,uEye)-14.)/45.);
+#endif
+ float c=cos(iA.w),s=sin(iA.w);mat2 R=mat2(c,-s,s,c);p.xz=R*p.xz;n.xz=R*n.xz;vW=p+iA.xyz;vN=n;vL=vec3(position.yz,aC.x<0.?1.:0.);vC=aC.x<0.?iC.rgb:aC.rgb;vA=sat(.55+position.y*.6);gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.);}`;
+const FS = `varying vec3 vW,vN,vC,vL;varying float vA;void main(){
 #ifdef SHADOW
 gl_FragColor=vec4(1.);
 #else
@@ -41,12 +57,19 @@ if(vW.y<uClipY)discard;vec3 n=normalize(vN);vec3 I=normalize(vW-cameraPosition);
 #ifdef CLOTH
 vec2 q=abs(fract(vW.xz*2.2)-.5);a*=mix(1.,.55,step(.25,q.x)*.5+step(.25,q.y)*.5);
 #endif
-float k,sv=liveShadow(vW+n*.03+uSun*.03,gl_FragCoord.xy,k);sv=mix(bakedSun(vW),sv,k);vec3 c=a*(uSunCol*sat(dot(n,uSun)*.9+.1)*sv+ambient(n,skyOcc(vW)*vA));vec3 H=normalize(uSun-I);c+=uSunCol*pow(max(dot(n,H),0.),50.)*.12*sv;gl_FragColor=vec4(haze(c,vW),1.);
+#ifdef DOG
+if(vL.z>.5){/* coat: strands, a paler chest and muzzle, darker ears and back */float f=texture(tNoise,vL.yx*vec2(1.6,4.5)).b*.55+texture(tNoise,vL.yx*vec2(.9,2.6)).g*.9;a*=.42+.80*f;a=mix(a,min(a*1.7+.02,vec3(.62)),smoothstep(.44,.36,vL.x)*.45+smoothstep(.50,.56,vL.y)*.35);a*=1.-.22*smoothstep(.50,.58,vL.x)*step(vL.y,.24);n=normalize(n+(f-.7)*vec3(.35,.2,.35));}
+#endif
+float k,sv=liveShadow(vW+n*.03+uSun*.03,gl_FragCoord.xy,k);sv=mix(bakedSun(vW),sv,k);vec3 c=a*(uSunCol*sat(dot(n,uSun)*.9+.1)*sv+ambient(n,skyOcc(vW)*vA));vec3 H=normalize(uSun-I);c+=uSunCol*pow(max(dot(n,H),0.),50.)*.12*sv;
+#ifdef LOOT
+c=max(c,a*1.1)+a*.35;
+#endif
+gl_FragColor=vec4(haze(c,vW),1.);
 #endif
 }`;
 export function makeThing(kind, MAX) {
   const b = MODELS[kind](), g = new THREE.InstancedBufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(b.p, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(b.n, 3)); g.setAttribute("aC", new THREE.Float32BufferAttribute(b.c, 4)); g.setIndex(b.i); const dog = kind === "dog", at = dog ? ["iA", "iC", "iA2"] : ["iA", "iC"]; at.forEach(n => g.setAttribute(n, new THREE.InstancedBufferAttribute(new Float32Array(MAX * 4), 4).setUsage(THREE.DynamicDrawUsage))); g.instanceCount = 0;
-  const defs = dog ? "#define DOG\n" : kind === "blanket" ? "#define CLOTH\n" : "", vs = (dog ? "attribute vec4 iA2;" : "") + VS, m = new THREE.Mesh(g, mat({ defs, vs, fs: FS, side: THREE.DoubleSide })); m.userData.depth = mat({ defs: defs + "#define SHADOW\n", vs, fs: FS, side: THREE.DoubleSide }); m.frustumCulled = false; m.layers.enable(2); if (!/blanket|towel/.test(kind)) m.layers.enable(1); m.name = kind;
+  const defs = dog ? "#define DOG\n" : kind === "blanket" ? "#define CLOTH\n" : kind === "bird" ? "#define BIRD\n" : /taco|hotdog|melon/.test(kind) ? "#define LOOT\n" : "", vs = (dog ? "attribute vec4 iA2;" : "") + VS, m = new THREE.Mesh(g, mat({ defs, vs, fs: FS, side: THREE.DoubleSide })); m.userData.depth = mat({ defs: defs + "#define SHADOW\n", vs, fs: FS, side: THREE.DoubleSide }); m.frustumCulled = false; m.layers.enable(2); if (!/blanket|towel/.test(kind)) m.layers.enable(1); m.name = kind;
   return { m, list: [], MAX, fill(cam, fw, R) { let n = 0; const A = g.attributes.iA.array, C = g.attributes.iC.array, D = dog && g.attributes.iA2.array; for (const t of this.list) { if (n >= MAX || t.hide) continue; const dx = t.x - cam.position.x, dz = t.z - cam.position.z, d = Math.hypot(dx, dz); if (d > R || (d > 12 && dx * fw.x + dz * fw.z < d * .3)) continue; const o = n++ * 4; A[o] = t.x; A[o + 1] = t.y; A[o + 2] = t.z; A[o + 3] = t.yaw; C[o] = t.c[0]; C[o + 1] = t.c[1]; C[o + 2] = t.c[2]; C[o + 3] = t.phase || 0; if (D) { D[o] = t.move || 0; D[o + 1] = t.sit || 0; D[o + 2] = t.sniff || 0; D[o + 3] = t.scale || 1; } } g.instanceCount = n; m.visible = n > 0; at.forEach(k => { g.attributes[k].needsUpdate = true; }); } };
 }
 const CLOTHC = [[.45, .06, .05], [.06, .16, .34], [.10, .28, .20], [.55, .42, .14], [.42, .40, .36], [.35, .10, .26]], GEARC = [[.62, .16, .03], [.04, .30, .34], [.60, .42, .03], [.45, .05, .06], [.10, .26, .08], [.66, .64, .58]], COAT = [[.30, .17, .07], [.045, .04, .04], [.50, .36, .18], [.55, .52, .46], [.18, .10, .06], [.22, .21, .20]];
@@ -59,7 +82,7 @@ export class Life {
   }
   /* free(x,z,pad) says whether ground is open. avoid: the hiding place, kept clear so his photo and the search stay fair */
   build(r, free, avoid, near) {
-    const T = this.things; Object.values(T).forEach(t => { t.list.length = 0; }); this.people = []; this.fly = []; this.dogs = []; const out = this.people, pick = a => a[r() * a.length | 0], dark = DAY.night > .5, N = n => Math.max(1, Math.round(n * this.k * (dark ? .42 : 1))), clear = (x, z, d = 17) => !avoid || Math.hypot(x - avoid.x, z - avoid.z) > d;
+    const T = this.things; Object.values(T).forEach(t => { t.list.length = 0; }); this.people = []; this.fly = []; this.dogs = []; const out = this.people, pick = a => a[r() * a.length | 0], dark = DAY.night > .5, N = n => Math.max(1, Math.round(n * (this.fixK || this.k) * (dark ? .42 : 1))), clear = (x, z, d = 17) => !avoid || Math.hypot(x - avoid.x, z - avoid.z) > d;
     const man = (x, z, pose, yaw, y) => { const p = randomPerson(r); p.x = x; p.z = z; p.y = y === undefined ? world.h(x, z) : y; p.pose = pose; p.yaw = yaw; p.life = 1; out.push(p); return p; };
     const find = (test, x0, x1, z0, z1, pad = 1.2) => { for (let i = 0; i < 60; i++) { const x = lerp(x0, x1, r()), z = lerp(z0, z1, r()); if (test(x, z) && clear(x, z) && free(x, z, pad)) return [x, z]; } return null; };
     const lawn = F.lawn[0], onLawn = (x, z) => pip(lawn, x, z), swim = p => { p.bits &= ~((1 << P.PACK) | (1 << P.TOTE) | (1 << P.SKIRT) | (1 << P.BEARD) | FLAG.LONGSLEEVE); p.bits |= FLAG.SHORTS; if (r() < .55) p.shirt = p.skin; p.pants = pick(GEARC); return p; };
