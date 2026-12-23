@@ -1,0 +1,13 @@
+/* The small business frame on saved and shared pictures. One switch turns it off: PHOTO_FRAME in index.html. */
+export const FRAME = () => window.PHOTO_FRAME !== false;
+const SANS = "Inter,system-ui,sans-serif", SERIF = '"Cormorant Garamond",Georgia,serif';
+/* the equal housing mark: a house with an equals sign */
+function house(g, x, y, s) { g.lineWidth = s * .13; g.lineJoin = "miter"; g.beginPath(); g.moveTo(x, y + s * .46); g.lineTo(x + s / 2, y + s * .08); g.lineTo(x + s, y + s * .46); g.moveTo(x + s * .13, y + s * .40); g.lineTo(x + s * .13, y + s * .94); g.lineTo(x + s * .87, y + s * .94); g.lineTo(x + s * .87, y + s * .40); g.stroke(); g.fillRect(x + s * .31, y + s * .49, s * .38, s * .10); g.fillRect(x + s * .31, y + s * .67, s * .38, s * .10); }
+/* one strip across a picture, w wide, starting at (x, y); returns its height */
+export function strip(g, x, y, w, ink = "#2a2118", soft = "#5d4d3a") {
+  const u = w / 900, pad = 4 * u; g.textBaseline = "alphabetic"; g.fillStyle = ink; g.strokeStyle = ink; g.textAlign = "left"; g.font = `600 ${27 * u}px ${SERIF}`; g.fillText("Daniel Brewer, REALTOR®", x + pad, y + 34 * u); g.font = `400 ${17 * u}px ${SANS}`; g.fillStyle = soft; g.fillText("Keller Williams Realty · TREC license 667590", x + pad, y + 60 * u);
+  g.textAlign = "right"; g.fillStyle = ink; g.font = `600 ${19 * u}px ${SANS}`; g.fillText("brewerhouses.com", x + w - pad - 50 * u, y + 33 * u); g.font = `400 ${15 * u}px ${SANS}`; g.fillStyle = soft; g.fillText("Equal Housing Opportunity", x + w - pad - 50 * u, y + 59 * u); g.fillStyle = g.strokeStyle = ink; house(g, x + w - pad - 38 * u, y + 20 * u, 38 * u); g.textAlign = "left"; return 74 * u; }
+/* a found photo as a print: cream border, where it was taken, and the strip underneath */
+export async function print(shot, title, credits) {
+  try { await document.fonts.load('500 40px "Cormorant Garamond"'); } catch (e) { /* falls back to Georgia */ } const W = 1200, m = 36, iw = W - m * 2, ih = Math.round(iw * shot.height / shot.width), on = FRAME(), c = document.createElement("canvas"); c.width = W; c.height = m + ih + 70 + (on ? 104 : 0) + 36; const g = c.getContext("2d"); g.fillStyle = "#f8f2e4"; g.fillRect(0, 0, W, c.height); g.imageSmoothingQuality = "high"; g.drawImage(shot, m, m, iw, ih); let y = m + ih; g.fillStyle = "#2a2118"; g.font = `500 40px ${SERIF}`; g.textAlign = "left"; g.fillText(title, m, y + 48); y += 70; if (on) { g.fillStyle = "#cbbd9e"; g.fillRect(m, y, iw, 1.5); strip(g, m, y + 4, iw); y += 104; } g.fillStyle = "#84745d"; g.font = `400 13.5px ${SANS}`; g.fillText(credits, m, y + 14); return c;
+}

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zilker Photo Hunt: find the photographer in a 3D Zilker Park | Daniel Brewer, REALTOR®</title>
+<meta name="description" content="A free photo hunt in a walk-around 3D Zilker Park, Austin. Real map from Zilker to the Barton Creek Greenbelt. Austin's real time of day. Read the photo, follow the warmer and colder meter, find the photographer. New roll every day.">
+<link rel="canonical" href="https://brewerhouses.com/zilker-park-3d/play/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Daniel Brewer, REALTOR® | Keller Williams Realty">
+<meta property="og:title" content="Zilker Photo Hunt">
+<meta property="og:description" content="Read the photo. Work out where it was taken. Find the photographer. A new roll every day.">
+<meta property="og:image" content="https://brewerhouses.com/zilker-park-3d/play/cover.jpg">
+<meta property="og:url" content="https://brewerhouses.com/zilker-park-3d/play/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d1710">
+<link rel="stylesheet" href="../../assets/fonts.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KGM379RLNE"></script>
+<script src="../../assets/analytics.js" defer></script>
+<style>
+:root{--cream:#fbf1dc;--ink:#2a2118;--gold:#f3b654;--rust:#c8431c;--glass:rgba(32,24,15,.58);--line:rgba(251,241,220,.24);--sans:Inter,system-ui,sans-serif;--serif:"Cormorant Garamond",Georgia,serif;--foot:0px;--st:env(safe-area-inset-top,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#1d1710;color:var(--cream);font-family:var(--sans);-webkit-font-smoothing:antialiased;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#stage{position:fixed;inset:0;touch-action:none;user-select:none;-webkit-user-select:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#poster{position:absolute;inset:0;background:#1d1710 url(cover.jpg) center/cover;transition:opacity 1.4s}
+#poster.off{opacity:0;pointer-events:none}
+.scrim{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(22,15,8,.66),rgba(22,15,8,.22) 46%,transparent 70%),linear-gradient(0deg,rgba(22,15,8,.62),transparent 42%)}
+/* title */
+#title{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;padding:calc(70px + var(--st)) calc(6vw + var(--sr)) calc(var(--foot) + 5vh) calc(6vw + var(--sl));transition:opacity .5s;overflow:auto}
+#title h1{font:500 clamp(52px,9.2vw,132px)/.86 var(--serif);letter-spacing:-.025em;margin:0 0 .2em;max-width:9ch;text-wrap:balance;text-shadow:0 2px 40px rgba(20,12,4,.45)}
+#title .lede,.opts,#keys2,#keys,#streak{text-shadow:0 1px 10px rgba(20,12,4,.8)}
+#title .lede{font-size:clamp(16px,1.5vw,19px);line-height:1.5;max-width:44ch;margin:0 0 26px;color:#f7ead0}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{min-height:52px;padding:0 24px;border:1px solid var(--line);border-radius:4px;background:var(--glass);font-weight:500;font-size:16px;text-decoration:none;color:var(--cream);display:inline-flex;align-items:center;justify-content:center;gap:10px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn:hover{border-color:var(--gold)}
+.btn.pri{background:var(--gold);border-color:var(--gold);color:#2a1a06;font-weight:600}.btn.pri:hover{background:#ffcb74}
+.btn[disabled]{opacity:.75;cursor:progress}
+#site{pointer-events:none}#site a{white-space:nowrap;pointer-events:auto}#say.up{bottom:auto;top:calc(20px + var(--st));z-index:20}
+.opts{margin-top:16px;display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px}
+.opts label{display:inline-flex;align-items:center;gap:10px;min-height:48px;cursor:pointer}
+.opts input{width:22px;height:22px;accent-color:var(--gold);margin:0}
+.opts select{min-height:40px;font:inherit;color:var(--cream);background:var(--glass);border:1px solid var(--line);border-radius:4px;padding:0 10px}
+.opts option{color:#222}
+#streak{font-size:15px;color:#f7ead0;margin:14px 0 0;min-height:1.4em}
+#bar{position:absolute;left:0;bottom:0;height:3px;background:#7b4a08;width:0;transition:width .35s}
+.pri{position:relative;overflow:hidden}
+/* page header */
+#site{position:absolute;z-index:6;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + var(--st)) calc(6vw + var(--sr)) 12px calc(6vw + var(--sl));font-size:14px}
+#site a{color:var(--cream);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+#site strong{font:500 21px/1.05 var(--serif)}#site span{color:#ecd9b4;margin-left:.6em}
+/* legal strip: always on screen */
+#legal{position:fixed;z-index:30;left:0;right:0;bottom:0;padding:6px calc(14px + var(--sr)) calc(6px + var(--sb)) calc(14px + var(--sl));background:rgba(24,17,10,.86);color:#cdbfa6;font-size:10.5px;line-height:1.45;text-align:center}
+#legal a{color:#ecdcbd}
+body.playing #legal .long{display:none}
+/* HUD */
+#hud{position:absolute;inset:0;z-index:4;pointer-events:none}
+#hud button{pointer-events:auto}
+.ib{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--glass);display:grid;place-items:center;padding:0;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ib svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#heat,#roamBar{position:absolute;top:calc(10px + var(--st));left:50%;transform:translateX(-50%);width:min(420px,calc(100vw - 20px));background:rgba(30,22,13,.74);border-radius:6px;padding:7px 12px 9px;color:#fff8e8}
+#heat .ln{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:16px;line-height:1.3}#clock{font-variant-numeric:tabular-nums;color:#f7dba4;white-space:nowrap}
+#heatT::after{content:"";display:inline-block;margin-left:7px;border:5px solid transparent;vertical-align:middle}#heat[data-dir=up] #heatT::after{border-bottom:8px solid #ffb347;transform:translateY(-4px)}#heat[data-dir=dn] #heatT::after{border-top:8px solid #9fd0ea;transform:translateY(3px)}
+#heat .tr{position:relative;height:10px;margin-top:5px;border-radius:5px;background:linear-gradient(90deg,#5fa6d6,#8fc3b4 28%,#f0cf63 52%,#f08a2c 76%,#e23b1e)}#heatFill{position:absolute;inset:0;background:none}#heatDot{position:absolute;top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;background:#fff8e8;border:4px solid #2a2118;left:0;transition:left .25s linear}
+#heat[data-h="4"]{box-shadow:0 0 0 2px #ff9b3d}
+#roamBar{display:none;text-align:center;font-weight:600;font-size:16px}.roam #roamBar{display:block}.roam #heat,.roam #left{display:none}
+#left{position:absolute;left:calc(10px + var(--sl));top:calc(78px + var(--st));width:clamp(128px,17vw,236px);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+#bHint span,#bHint small,#bDog span{white-space:nowrap}#bHint,#bDog{min-height:48px;padding:4px 14px;border-radius:4px;border:1px solid var(--line);background:rgba(30,22,13,.74);font-weight:600;font-size:15px;display:flex;gap:8px;align-items:center;color:#fff8e8}#bHint small,#bDog small{font-weight:500;font-size:13px;color:#f7dba4}
+#acts{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--foot) + 26px);display:flex;gap:10px}#act,#dive{min-height:52px;padding:0 20px;border-radius:4px;border:1px solid var(--gold);background:rgba(30,22,13,.82);color:#fff8e8;font-weight:600;font-size:16px;white-space:nowrap;display:flex;align-items:center;gap:10px}#act kbd{font:600 13px var(--sans);border:1px solid var(--line);border-radius:3px;padding:2px 7px;color:#f7dba4}@media (pointer:coarse){#act kbd{display:none}}body.aiming #acts{visibility:hidden}
+.tod{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;min-height:48px;font-size:16px}.tod select{min-height:44px;font:inherit;color:var(--cream);background:var(--glass);border:1px solid var(--line);border-radius:4px;padding:0 10px}.tod option{color:#222}
+#closetBox{background:rgba(35,26,16,.98);border:1px solid var(--line);border-radius:6px;padding:16px 22px 22px;width:min(860px,100%)}#closetBox h2{font:500 38px/1 var(--serif);margin:0 0 6px}#closetBox p{margin:0 0 4px;color:#eadcc0}#closetBox h3{font:500 24px/1 var(--serif);margin:18px 0 8px}.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.pick{min-height:52px;display:flex;align-items:center;gap:10px;text-align:left;padding:7px 12px;background:rgba(251,241,220,.10);border:2px solid transparent;border-radius:4px;font-size:15px;font-weight:500}.pick i{width:22px;height:22px;border-radius:50%;flex:none;border:1px solid rgba(251,241,220,.5)}.pick[aria-pressed=true]{border-color:var(--gold);background:rgba(243,182,84,.18)}.pick:disabled{cursor:default;color:#cbb994}.pick:disabled i{opacity:.45}.pick small{display:block;font-weight:400;font-size:12.5px;line-height:1.3;margin-top:2px;color:#cbb994}#closetX{margin-top:20px;width:100%;position:sticky;bottom:0}
+#hintT{margin:0;background:rgba(30,22,13,.74);border-radius:4px;padding:8px 10px;font-size:14px;line-height:1.35;color:#fff8e8;max-width:230px}
+#right{position:absolute;right:calc(10px + var(--sr));top:calc(78px + var(--st));display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+#bMap{width:clamp(116px,14vw,176px);height:clamp(116px,14vw,176px);border-radius:50%;padding:0;border:3px solid #fbf1dc;background:#e6dcc2;overflow:hidden;box-shadow:0 5px 18px rgba(20,10,0,.4)}#mini{display:block;width:100%;height:100%}
+.pola{background:#f8f2e4;color:var(--ink);padding:9px 9px 0;box-shadow:0 12px 34px rgba(20,10,0,.42);border-radius:2px}
+.pola .win{overflow:hidden;background:#1a130b;aspect-ratio:3/2}
+.pola canvas{display:block;width:100%;height:100%;object-fit:cover}
+.pola .cap{font:500 17px/1.15 var(--serif);padding:8px 2px 10px}
+#clue{position:relative;width:100%;transform:rotate(-1.4deg);border:0;text-align:left;pointer-events:auto}
+#stickB{position:absolute;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:50%;border:1.5px solid rgba(251,241,220,.45);background:rgba(30,20,10,.18)}#stickB i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:rgba(251,241,220,.72)}
+#shoot{position:absolute;right:calc(20px + var(--sr));bottom:calc(var(--foot) + 20px);width:88px;height:88px;border-radius:50%;border:4px solid var(--cream);background:rgba(243,182,84,.94);color:#2a1a06;display:grid;place-items:center;box-shadow:0 6px 22px rgba(0,0,0,.35)}#shoot svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+#lower{position:absolute;right:calc(122px + var(--sr));bottom:calc(var(--foot) + 38px)}
+#say{position:absolute;left:50%;bottom:calc(var(--foot) + 128px);transform:translate(-50%,8px);opacity:0;transition:.25s;background:rgba(28,20,12,.84);padding:12px 18px;border-radius:4px;font-size:16px;line-height:1.35;text-align:center;max-width:min(440px,calc(100vw - 40px));width:max-content}#say.on{opacity:1;transform:translate(-50%,0)}
+#beacon{position:absolute;left:0;top:0;width:0;height:0;opacity:0;transition:opacity .5s}#beacon.on{opacity:1;transition:none}#beacon i{position:absolute;width:44px;height:44px;margin:-22px;border-radius:50%;background:radial-gradient(#fff,rgba(255,226,150,.85) 30%,rgba(255,210,110,0) 70%)}#beacon b{position:absolute;margin:20px 0 0 -40px;width:80px;text-align:center;font-size:13px;font-weight:600;text-shadow:0 1px 6px #000}
+/* viewfinder */
+#finder{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .18s}#finder.on{opacity:1}
+#finder .f{position:absolute;left:50%;top:50%;width:min(86vw,calc((100vh - 190px)*1.5));aspect-ratio:3/2;transform:translate(-50%,-54%);box-shadow:0 0 0 200vmax rgba(10,6,2,.52)}
+#finder .f::before,#finder .f::after{content:"";position:absolute;inset:0;--c:linear-gradient(var(--cream) 0 0);background:var(--c) 0 0/34px 2px,var(--c) 0 0/2px 34px,var(--c) 100% 0/34px 2px,var(--c) 100% 0/2px 34px,var(--c) 0 100%/34px 2px,var(--c) 0 100%/2px 34px,var(--c) 100% 100%/34px 2px,var(--c) 100% 100%/2px 34px;background-repeat:no-repeat;opacity:.9}#finder .f::after{display:none}
+#ret{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px;border:2px solid rgba(251,241,220,.7);border-radius:50%;transition:.18s}#ret.lock{border-color:var(--gold);transform:scale(.72);box-shadow:0 0 0 4px rgba(243,182,84,.25)}
+#retN{position:absolute;left:0;right:0;top:calc(50% + 48px);text-align:center;font-weight:600;font-size:16px;text-shadow:0 1px 8px #000}body.aiming #left,body.aiming #right{visibility:hidden}#stickB.fast{border-color:var(--gold);border-width:3px}
+#toast{position:absolute;left:50%;top:calc(84px + var(--st));transform:translate(-50%,-14px);opacity:0;transition:.3s;display:flex;gap:12px;align-items:center;background:#f8f2e4;color:var(--ink);padding:8px 16px 8px 8px;border-radius:3px;box-shadow:0 12px 34px rgba(20,10,0,.42);width:min(400px,calc(100vw - 28px))}#toast.on{opacity:1;transform:translate(-50%,0)}#toast canvas{width:112px;height:75px;flex:none}#toast b{display:block;font:500 21px/1.1 var(--serif);margin-bottom:4px}#toast span{font-size:14px;line-height:1.35}
+.kick{display:block;font:600 14px/1.3 var(--sans);color:#8c3a12;margin-bottom:4px}.fh{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}#stars{white-space:nowrap;font-size:26px;line-height:1}#stars i{font-style:normal;color:#d3c6aa}#stars i.on{color:#d9851a}
+#tally{width:100%;border-collapse:collapse;font:400 15px/1.3 var(--sans);margin-top:10px;font-variant-numeric:tabular-nums}#tally th{font-weight:400;text-align:left;padding:3px 0;color:#5d4d3a}#tally td{text-align:right;padding:3px 0;font-weight:500}#tally .sum th,#tally .sum td{border-top:1px solid #cbbd9e;font-weight:700;color:var(--ink);padding-top:7px;font-size:17px}
+#albumBox{background:rgba(35,26,16,.98);border:1px solid var(--line);border-radius:6px;padding:16px 22px;width:min(980px,100%)}#albumBox h2{font:500 38px/1 var(--serif);margin:0 0 6px}#albumBox p{margin:0 0 12px;font-size:16px;line-height:1.5;color:#eadcc0}#albumG{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;margin-bottom:12px}.slot{background:rgba(251,241,220,.10);padding:6px 6px 0;border-radius:2px}.slot .win{aspect-ratio:3/2;background:rgba(0,0,0,.28);overflow:hidden}.slot img{width:100%;height:100%;object-fit:cover;display:block}.slot .cap{font-size:14px;line-height:1.25;padding:7px 2px 9px;color:#d9caa9}.slot.got{background:#f8f2e4}.slot.got .cap{color:var(--ink);font-weight:500}
+#strip[data-n="1"]{grid-template-columns:minmax(0,520px);justify-content:center}
+#blink{position:absolute;inset:0;z-index:7;background:#0b0703;opacity:0;pointer-events:none}#blink.on{animation:bl .22s}@keyframes bl{0%,45%{opacity:.92}100%{opacity:0}}
+/* sheets */
+.sheet{position:absolute;inset:0 0 var(--foot);z-index:10;display:grid;place-items:safe center;background:rgba(24,15,6,.46);padding:calc(16px + var(--st)) calc(16px + var(--sr)) 16px calc(16px + var(--sl));overflow:auto}
+.card{width:min(620px,100%)}.card .pola{padding:14px 14px 0;transform:rotate(-1deg)}.card .pola .cap{padding:14px 4px 16px;font-size:clamp(22px,3.2vw,30px);line-height:1.12}
+.card .sub{font:400 15px/1.5 var(--sans);margin:6px 0 0;color:#5d4d3a;max-width:52ch}
+.card .row{margin-top:20px;justify-content:center}
+#findPola{animation:drop .5s cubic-bezier(.2,.9,.3,1.1)}@keyframes drop{from{transform:translateY(-40px) rotate(-7deg);opacity:0}}
+.who{display:flex;gap:4px 18px;flex-wrap:wrap;font-size:14px;margin-top:8px}.who a{color:#9a3413;min-height:44px;display:inline-flex;align-items:center}
+.panel{background:rgba(35,26,16,.95);border:1px solid var(--line);border-radius:6px;padding:26px 26px 22px;width:min(480px,100%)}
+.panel h2,#doneBox h2{font:500 40px/1 var(--serif);margin:0 0 14px;letter-spacing:-.01em}.panel p{line-height:1.55;margin:0 0 14px;color:#eadcc0;font-size:16px}
+.panel .btn{width:100%;margin-top:10px}
+#sMap{padding:0;background:#e6dcc2;display:flex;flex-direction:column;align-items:stretch;overflow:hidden}#sMap[hidden]{display:none}#zPh{position:absolute;left:calc(12px + var(--sl));top:calc(12px + var(--st));background:rgba(42,33,24,.86);border-color:transparent}#map{flex:1 1 0;min-height:0;width:100%;touch-action:none;cursor:grab}#map:active{cursor:grabbing}
+#mapZ{position:absolute;right:calc(12px + var(--sr));top:calc(12px + var(--st));display:flex;flex-direction:column;gap:8px}#mapZ .ib{background:rgba(42,33,24,.86);border-color:transparent}
+#mapBar{flex:none;align-self:stretch;background:#2a2118;color:#fbf1dc;padding:10px calc(14px + var(--sr)) 10px calc(14px + var(--sl));display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}#mapT{flex:1 1 200px;font-size:16px;line-height:1.35}#mapBar small{flex-basis:100%;font-size:11.5px;color:#d9caa9}#mapBar .btn{min-height:48px}
+#doneBox{width:min(980px,100%);text-align:center}#doneBox h2{font-size:clamp(46px,7vw,84px)}
+#strip{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.6vw,18px);margin:0 0 18px}#strip .pola:nth-child(1){transform:rotate(-2deg)}#strip .pola:nth-child(2){transform:rotate(1deg) translateY(6px)}#strip .pola:nth-child(3){transform:rotate(-.6deg)}#strip .cap{font-size:clamp(14px,1.8vw,20px)}
+#doneBox p{font-size:17px;margin:0 0 8px;color:#f7ead0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#keys{font-size:14px;color:#e4d3b2;margin:14px 0 0}
+@media (min-width:900px) and (min-height:481px){#clueCard,#findCard{width:min(1080px,100%)}#clueCard .pola,#findCard .pola{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:20px;padding:14px 18px 14px 14px;transform:rotate(-.5deg)}#clueCard .cap,#findCard .cap{padding:6px 0 0}}
+@media (pointer:coarse){#keys{display:none}}
+@media (max-width:640px){#title h1{font-size:clamp(50px,17vw,84px)}#site span{display:none}.ib{width:48px;height:48px}#clue .cap{font-size:14px;padding:5px 0 6px}#title .btn{flex:1 1 42%;padding:0 10px}#title #play{flex-basis:100%}#albumBox{padding:18px 14px}#albumG{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}.slot .cap{font-size:12.5px}#legal{font-size:9px;line-height:1.35;padding-inline:8px}#site strong{font-size:18px}#doneBox .btn,.card .btn{flex:1 1 100%}#strip .cap{font-size:13px;padding:6px 0 7px;line-height:1.05}#strip .pola{padding:5px 5px 0}.scrim{background:linear-gradient(0deg,rgba(22,15,8,.8),rgba(22,15,8,.42) 62%,rgba(22,15,8,.34))}}
+@media (max-height:480px){#title{padding-top:58px;padding-bottom:calc(var(--foot) + 10px)}#title h1{font-size:46px;max-width:none;margin-bottom:6px}#title .lede{margin-bottom:12px;font-size:14px;max-width:70ch;line-height:1.35}.opts{margin-top:4px}#streak{margin-top:2px}#left{top:calc(10px + var(--st));width:128px}#right{top:calc(10px + var(--st));flex-direction:row-reverse}#heat{width:min(340px,calc(100vw - 300px))}#hintT{font-size:12.5px;padding:5px 8px}#clue .cap{display:none}#clue{padding-bottom:9px}#shoot{width:74px;height:74px}#say{bottom:calc(var(--foot) + 22px)}#legal{font-size:8.5px;line-height:1.3;padding-block:3px}.card{width:min(620px,100%)}#findCard,#clueCard{display:flex;gap:18px;align-items:center;width:min(760px,100%)}#findCard,#clueCard{justify-content:center}#findCard .pola,#clueCard .pola{flex:0 1 max(270px,calc((100vh - var(--foot) - 176px)*1.5));padding:8px 8px 0}.who a{min-height:44px}.who{margin-top:0}#findCard .row,#clueCard .row{flex:0 0 190px;margin:0}.card .pola .cap{font-size:18px;padding:7px 2px 8px}.card .sub{font-size:13px;line-height:1.35}#doneBox{width:min(620px,100%)}#doneBox h2{font-size:32px;margin-bottom:8px}#finder .f{width:calc((100vh - 74px)*1.5)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="stage">
+  <canvas id="cv" role="img" aria-label="3D view of Zilker Park"></canvas>
+  <div id="poster"></div>
+  <div id="live" class="vh" role="status" aria-live="polite"></div>
+
+  <header id="site"><a href="../../index.html"><strong>Daniel Brewer, REALTOR®</strong><span>Keller Williams Realty</span></a><a href="../index.html">3D park map</a></header>
+  <section id="title" aria-labelledby="h1"><div class="scrim"></div>
+    <div style="position:relative;margin-top:auto">
+    <h1 id="h1">Find the Photographer</h1>
+    <p class="lede" id="lede">Somewhere in Zilker Park, a photographer just took the day's best picture. Read the photo, work out where it was taken, and get there before the light goes.</p>
+    <div class="row"><button class="btn pri" id="play" disabled><span id="playT">Loading the park</span><i id="bar"></i></button><button class="btn" id="quick" disabled>One quick photo</button><button class="btn" id="roam" disabled>Explore freely</button><button class="btn" id="albumB">Album</button><button class="btn" id="closetB">Closet</button></div>
+    <div class="opts"><label>Time of day <select id="tod"></select></label><label><input type="checkbox" id="relaxed"> Relaxed: no scoring, search circle on</label><label><input type="checkbox" id="sound" checked> Sound</label><label>Detail <select id="qual"><option value="">Auto</option><option value="low">Low</option><option value="mid">Medium</option><option value="high">High</option></select></label></div>
+    <p id="streak"></p>
+    <p id="keys">W A S D to move, Shift to sprint, drag or arrow keys to look, Space for the camera, M for the map, H for a hint, G to ask your dog, F to ride or swim, P for the photo, Esc to pause.</p>
+    <p id="keys2" style="font-size:13px;line-height:1.5;color:#dccdae;margin:8px 0 0;max-width:62ch">Terrain, water, trails, roads and building outlines come from survey and map data. Trees stand where a 2017 laser survey found them, at the height and width it measured, checked against a newer aerial photo; closed woods are close, not exact. Downtown stands where the map puts it, with mapped or measured heights; its window patterns and colors are simplified. Tree species, walls, lamps, furniture, food trailers and people are artistic. The clock, sun and season follow Austin. In December the moonlight tower wears its holiday tree, with the height, strands and bulb count the city gives. Follow posted signs when you visit.</p></div>
+  </section>
+
+  <div id="finder" aria-hidden="true"><div class="f"><div id="ret"></div><div id="retN"></div></div></div>
+  <div id="blink"></div>
+  <div id="hud" hidden>
+    <div id="heat" data-h="0"><div class="ln"><span id="heatT">Cold</span><span id="clock" aria-label="Points for this photo"></span></div><div class="tr"><div id="heatFill"></div><i id="heatDot"></i></div></div>
+    <div id="roamBar"><span id="roamT"></span></div>
+    <div id="left"><button id="clue" class="pola" aria-label="Look at the clue photo"><div class="win"><canvas id="clueS" width="600" height="400"></canvas></div><div class="cap">Where is this?</div></button><button id="bHint"><span id="hintN">Hint 1 of 3</span><small id="hintC"></small></button><button id="bDog" hidden><span id="dogN"></span><small id="dogC"></small></button><p id="hintT" hidden></p></div>
+    <div id="right"><button id="bMap" aria-label="Open the map"><canvas id="mini" width="240" height="240"></canvas></button><button class="ib" id="bPause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button></div>
+    <div id="acts"><button id="act" hidden><kbd>F</kbd><span id="actN"></span></button><button id="dive" hidden>Dive</button></div>
+    <div id="stickB" hidden><i></i></div>
+    <div id="beacon" aria-hidden="true"><i></i><b></b></div>
+    <button id="lower" class="ib" aria-label="Lower the camera" hidden><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button id="shoot" aria-label="Raise the camera"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg></button>
+    <div id="toast" aria-hidden="true"><canvas id="toastC" width="300" height="200"></canvas><div><b id="toastN"></b><span id="toastT"></span></div></div>
+  </div>
+  <div id="say"></div>
+
+  <div class="sheet" id="sClue" role="dialog" aria-modal="true" aria-labelledby="clueH" hidden><div class="card" id="clueCard"><div class="pola"><div class="win"><canvas id="clueB" width="600" height="400"></canvas></div><div class="cap"><span class="kick" id="clueK"></span><span id="clueH">Where was this taken?</span><p class="sub" id="clueP"></p></div></div><div class="row"><button class="btn pri" id="go">Go find out</button></div></div></div>
+  <div class="sheet" id="sFound" role="dialog" aria-modal="true" aria-labelledby="foundH" hidden><div class="card" id="findCard"><div class="pola" id="findPola"><div class="win"><canvas id="shot" width="900" height="600"></canvas></div><div class="cap"><div class="fh"><span id="foundH"></span><span id="stars" role="img"></span></div><table id="tally"></table><div class="who" id="who"></div></div></div><div class="row"><button class="btn pri" id="next">Next photo</button><button class="btn" id="save">Save photo</button></div></div></div>
+  <div class="sheet" id="sMap" role="dialog" aria-modal="true" aria-labelledby="mapH" hidden><h2 id="mapH" class="vh">Map from Zilker Park to the Barton Creek Greenbelt</h2><canvas id="map" role="img" aria-label="Map of the play area with place and trail names and your position. Drag to move, pinch or scroll to zoom."></canvas><button class="btn" id="zPh" aria-label="Show the aerial photo">Photo</button><div id="mapZ"><button class="ib" id="zIn" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="ib" id="zOut" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="ib" id="zMe" aria-label="Center on me"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div><div id="mapBar"><span id="mapT"></span><button class="btn pri" id="mapGo" hidden>Go here</button><button class="btn" id="mapX">Close map</button><small>Map data © OpenStreetMap contributors, Overture Maps. Aerial imagery: USGS</small></div></div>
+  <div class="sheet" id="sPause" role="dialog" aria-modal="true" aria-labelledby="pauseH" hidden><div class="panel"><h2 id="pauseH">Paused</h2><p id="pauseP"></p><button class="btn pri" id="resume">Keep going</button><button class="btn" id="pMap">Map</button><button class="btn" id="pDog">Closet and dog</button><label class="tod">Time of day <select id="todP"></select></label><button class="btn" id="bSound">Sound: on</button><button class="btn" id="quit">End this roll</button></div></div>
+  <div class="sheet" id="sDone" role="dialog" aria-modal="true" aria-labelledby="doneH" hidden><div id="doneBox"><h2 id="doneH"></h2><div id="strip"></div><p id="doneP"></p><p id="doneQ"></p><div class="row" style="justify-content:center;margin-top:16px"><button class="btn pri" id="again">Play another roll</button><button class="btn" id="share">Share your roll</button><button class="btn" id="chal">Copy a challenge link</button><button class="btn" id="home">Title screen</button></div></div></div>
+  <div class="sheet" id="sAlbum" role="dialog" aria-modal="true" aria-labelledby="albumH" hidden><div id="albumBox"><h2 id="albumH">Album</h2><p id="albumT"></p><div id="albumG"></div><p class="sm">Raise the camera near a landmark, on a roll or while exploring, and press the shutter.</p><button class="btn pri" id="albumX">Close album</button></div></div>
+  <div class="sheet" id="sCloset" role="dialog" aria-modal="true" aria-labelledby="closetH" hidden><div id="closetBox"><h2 id="closetH">Closet</h2><p id="closetT"></p><div id="closetG"></div><button class="btn pri" id="closetX">Done</button></div></div>
+  <div class="sheet" id="sNo" role="alertdialog" aria-labelledby="noH" hidden><div class="panel"><h2 id="noH">This one needs newer graphics</h2><p id="noP">The game needs WebGL 2, which this browser doesn't offer or has turned off. A current version of Chrome, Edge, Firefox or Safari should run it.</p><a class="btn pri" href="../index.html">Open the 3D map instead</a></div></div>
+</main>
+<footer id="legal">Daniel Brewer, REALTOR®, Keller Williams Realty · TREC license 667590<span class="long"> · 1801 S MoPac Expy Ste 101, Austin, TX 78746</span> · <a href="https://brewerhouses.com/assets/docs/IABS-Keller-Williams-Realty-Daniel-Brewer.pdf" rel="noopener" target="_blank">TREC Information About Brokerage Services</a> · <a href="https://www.trec.texas.gov/forms/consumer-protection-notice" rel="noopener" target="_blank">TREC Consumer Protection Notice</a> · Equal Housing Opportunity · Terrain: USGS 3DEP · Map data © <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">OpenStreetMap contributors</a>, <a href="https://overturemaps.org/" rel="noopener" target="_blank">Overture Maps</a> · Aerial imagery: USGS<span class="long"> · Made with AI assistance. General information only. The game is just for fun and is not affiliated with or endorsed by the City of Austin or any event. <a href="../../privacy/index.html">Privacy</a></span></footer>
+<noscript><p style="position:fixed;z-index:40;top:80px;left:20px;right:20px">This game needs JavaScript. See the <a style="color:#f3b654" href="../../areas/austin.html">Austin area facts</a> page.</p></noscript>
+<script src="../cast.js?v=d9bb621c0b"></script>
+<script src="world.js?v=4cdb0bf5d1"></script>
+<script src="canopy.js?v=8119c18f43"></script>
+<!-- the small business frame on saved and shared photos: set to false to turn it off -->
+<script>window.PHOTO_FRAME=true</script>
+<script>window.CLOUDS="clouds.webp?v=77595ae66f";window.AERIAL="aerial.webp?v=b01651317e"</script>
+<script src="game.js?v=b7e4ae5d06"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "zilker-photo-hunt",
+  "private": true,
+  "description": "Source for zilker-park-3d/play/. Jekyll does not publish folders that start with an underscore.",
+  "scripts": { "build": "node build.mjs" },
+  "devDependencies": { "esbuild": "0.28.2", "three": "0.188.0" }
+}
