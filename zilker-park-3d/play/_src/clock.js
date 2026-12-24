@@ -17,8 +17,8 @@ const K = [
 const mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k), dir = (v, az, el) => v.set(Math.sin(az * D2R) * Math.cos(el * D2R), Math.sin(el * D2R), -Math.cos(az * D2R) * Math.cos(el * D2R)).normalize();
 export const DAY = { mode: "auto", el: 14, az: 258, night: 0, ex: 1, month: 6, day: 1, hour: 18, key: "" };
 export function setTime(mode, now = new Date()) {
-  const a = austin(now), s = mode === "auto" ? sunAt(now) : { morning: { el: 17, az: 112 }, noon: { el: 52, az: 176 }, golden: { el: 14, az: 258 }, dusk: { el: -3.6, az: 249 }, night: { el: -30, az: 280 } }[mode] || { el: 14, az: 258 };
-  Object.assign(DAY, { mode, el: s.el, az: s.az, month: a.month, day: a.day, hour: mode === "auto" ? a.hour : { morning: 9, noon: 13, golden: 18, dusk: 19.5, night: 21 }[mode] });
+  const a = austin(now), s = mode === "auto" ? sunAt(now) : { morning: { el: 17, az: 112 }, noon: { el: 52, az: 176 }, golden: { el: 14, az: 258 }, dusk: { el: -3.6, az: 249 }, night: { el: -30, az: 280 }, sunset: { el: 6, az: 262 }, bats: { el: 0, az: 258 } }[mode] || { el: 14, az: 258 };
+  Object.assign(DAY, { mode, el: s.el, az: s.az, month: a.month, day: a.day, hour: mode === "auto" ? a.hour : { morning: 9, noon: 13, golden: 18, dusk: 19.5, night: 21, sunset: 18.6, bats: 19.2 }[mode] });
   let i = 0; while (i < K.length - 2 && s.el > K[i + 1].el) i++; const p = K[i], q = K[i + 1], k = Math.max(0, Math.min(1, (s.el - p.el) / (q.el - p.el)));
   /* low in the morning the air is cleaner: the same light, a little less orange */
   const am = mode === "morning" || (mode === "auto" && s.az < 180) ? .16 : 0, cool = c => { const l = (c[0] + c[1] + c[2]) / 3; return c.map(v => v + (l - v) * am); };
