@@ -6,7 +6,7 @@ export const SUN = new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), 
 const c = (r, g, b) => new THREE.Vector3(r, g, b);
 export const U = {
   uTime: { value: 0 }, uSun: { value: SUN }, uSunCol: { value: c(6.6, 3.75, 1.75) }, uSunSky: { value: SUN.clone() }, uSky: { value: Array.from({ length: 14 }, () => c(1, 1, 1)) }, uNight: { value: 0 }, uUnder: { value: 0 }, uFlash: { value: new THREE.Vector4(0, 0, 0, 0) }, uSkyAmb: { value: c(.40, .53, .86) }, uGndAmb: { value: c(.24, .19, .12) },
-  uHaze: { value: 1 }, uClipY: { value: -1e4 }, uPlayer: { value: new THREE.Vector4(0, 0, 0, 0) }, uEye: { value: c(0, 0, 0) }, uWind: { value: 1 },
+  uHaze: { value: 1 }, uClipY: { value: -1e4 }, uPlayer: { value: new THREE.Vector4(0, 0, 0, 0) }, uEye: { value: c(0, 0, 0) }, uWind: { value: 1 }, uWake: { value: 0 },
   tBake: { value: null }, tNoise: { value: null }, tSurfD: { value: null }, tSurfN: { value: null }, tCloud: { value: null }, tMask: { value: null }, tGrass: { value: null }, tHeight: { value: null }, tGround: { value: null }, tPhoto: { value: null },
   tShadow: { value: null }, uShM: { value: new THREE.Matrix4() }, uShC: { value: new THREE.Vector4(0, 0, 0, 0) }, uShTexel: { value: 1 / 2048 },
 };
@@ -15,7 +15,7 @@ precision highp float; precision highp int; precision highp sampler2D; precision
 #define PI 3.14159265
 #define WO vec2(${X0.toFixed(1)},${Z0.toFixed(1)})
 #define WS vec2(${WW.toFixed(1)},${WH.toFixed(1)})
-uniform float uTime,uHaze,uClipY,uShTexel,uWind; uniform float uNight,uUnder; uniform vec3 uSky[14]; uniform vec3 uSunSky,uSun,uSunCol,uSkyAmb,uGndAmb,uEye; uniform vec4 uPlayer,uShC,uFlash;
+uniform float uTime,uHaze,uClipY,uShTexel,uWind,uWake; uniform float uNight,uUnder; uniform vec3 uSky[14]; uniform vec3 uSunSky,uSun,uSunCol,uSkyAmb,uGndAmb,uEye; uniform vec4 uPlayer,uShC,uFlash;
 uniform sampler2D tBake,tNoise,tMask,tHeight,tGrass,tGround,tPhoto; uniform mediump sampler2DArray tSurfD,tSurfN; uniform sampler2DShadow tShadow; uniform mat4 uShM;
 float sat(float x){return clamp(x,0.,1.);}
 /* scanned surfaces. Layer: 0 grass, 1 woodland floor, 2 gravel, 3 asphalt, 4 bark, 5 stony ground. surfK: color relative to the layer's own mean, so it adds real detail and keeps our tones */
