@@ -66,6 +66,11 @@ mat3 rx(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}m
 void rot(inout vec3 p,inout vec3 n,vec3 o,mat3 m){p=m*(p-o)+o;n=m*n;}
 void main(){int bits=int(iC.x+.5);int part=int(aDat.w+.5);int bone=int(aDat.y+.5);int slot=int(aDat.x+.5);vec3 p=position,n=normal;
  bool on=part==0||((bits>>part)&1)==1;int pose=int(iC.y+.5);float ph=iB.y,mv=iB.z,run=iB.w,w=aDat.z;float sd=(bone==1||bone==3)?-1.:1.;
+ /* build: most people slim to medium, some broad, some heavy. One body, reshaped per person */ float bh=fract(iB.x*13.7+iSkin.g*31.+iShirt.r*17.),gk=mix(-.08,.52,bh*bh)+.05*sin(bh*40.),ash=gk*.098;
+ if(bone==0||(bone==6&&abs(p.x)<.25&&p.y>.84&&p.y<1.5)){float m=smoothstep(1.50,1.40,p.y),bel=exp(-sq((p.y-1.06)/.15))*step(0.,p.z)*max(gk,0.);p.x*=1.+gk*.55*m;p.z*=1.+gk*(.55+1.5*bel)*m;}
+ else if(bone==1||bone==2){float ax=sd*.19,k=1.+gk*.5;p.x=ax+(p.x-ax)*k+sd*ash;p.z*=k;}
+ else if(bone==3||bone==4){float ax=sd*.092,k=1.+gk*.55*smoothstep(.10,.22,p.y);p.x=ax*(1.+gk*.35)+(p.x-ax)*k;p.z*=k;}
+ else if(bone==5&&p.y<1.60){float k=1.+gk*.25*smoothstep(1.62,1.52,p.y);p.x*=k;}
  float t=uTime,br=sin(t*1.6+ph*3.);float cyc=ph;float drop=0.;
  float sw=mix(.42,.86,run)*mv;float leg=sin(cyc+(sd<0.?0.:PI)),legV=cos(cyc+(sd<0.?0.:PI));
  float raise=pose==2?1.:0.;float sit=pose==4?1.:0.;float ride=pose==6?1.:0.,kay=pose==7?1.:0.,sup=pose==8?1.:0.,lie=pose==9?1.:0.,fri=pose==10?1.:0.,swim=pose==11?1.:0.;float st=sin(ph);float wave=pose==3?1.:0.;float chat=pose==5?1.:0.;raise=max(raise,iC.z);
@@ -75,7 +80,7 @@ void main(){int bits=int(iC.x+.5);int part=int(aDat.w+.5);int bone=int(aDat.y+.5
  if(bone==1||bone==2){float sho=-leg*sw*mix(.85,1.0,run),el=mv*mix(.28,1.65,run)+.16;float out_=.10+.03*br*(1.-mv);
    if(raise>0.){sho=mix(sho,1.18,raise);el=mix(el,1.95,raise);out_=mix(out_,.02,raise);} if(wave>.5&&sd>0.){sho=.25;out_=2.45+.22*sin(t*6.);el=.55;} if(chat>.5){sho=sd>0.?.35+.18*sin(t*2.3+ph):.05;el=sd>0.?1.35+.25*sin(t*3.1+ph):.35;} if(sit>.5){sho=sd<0.?-.55:.75;el=sd<0.?.05:.7;out_=.22;}
    if(ride>.5){sho=1.46;el=.22;out_=.04;}if(kay>.5){sho=1.0+.30*st*sd;el=.75-.35*st*sd;out_=.16;}if(sup>.5){sho=sd>0.?.70+.34*st:1.25+.34*st;el=sd>0.?.35:1.0;out_=sd>0.?.16:-.30;}if(lie>.5){sho=sd<0.?2.75:.1;el=sd<0.?1.1:.2;out_=sd<0.?.25:.12;}if(fri>.5){float w=.5+.5*sin(ph*2.6);sho=sd>0.?.55+1.0*w:.25;el=sd>0.?1.3-1.0*w:.6;out_=sd>0.?.5:.3;}if(swim>.5){sho=ph*2.4+(sd>0.?PI:0.);el=.35;out_=.10;}if(pose==12){sho=.35+.25*sin(t*1.7+ph+sd);el=.45;out_=1.05;}
-   vec3 so=vec3(sd*.178,1.41,0.),eo=vec3(sd*.196,1.15,0.);rot(p,n,eo,rx(-el*w));rot(p,n,so,rx(-sho));if(raise>0.)rot(p,n,so,ry(-sd*.52*raise));rot(p,n,so,rz(sd*out_));}
+   vec3 so=vec3(sd*(.178+ash),1.41,0.),eo=vec3(sd*(.196+ash),1.15,0.);rot(p,n,eo,rx(-el*w));rot(p,n,so,rx(-sho));if(raise>0.)rot(p,n,so,ry(-sd*.52*raise));rot(p,n,so,rz(sd*out_));}
  if(bone==5){float yaw=((pose==1||ride+swim+lie>.5)?.0:.30*sin(t*.43+ph*5.)*sin(t*.27+ph))*(1.-raise);rot(p,n,vec3(0.,1.54,0.),ry(yaw)*rx(run*mv*-.12+.02*br-ride*.5-swim*.35));}
  if(bone==6){if(w<.5)p=mix(p,p+vec3(0.,.452,.045),raise);else if(w<1.5)rot(p,n,vec3(0.,1.16,.40),rz(-.42*st)*ry(.34*st));else rot(p,n,vec3(.30,1.3,.42),rx(-.42*st));}
  float lean=mv*mix(.05,.20,run);if(bone!=3&&bone!=4){float ty=sin(cyc)*.10*mv*mix(.6,1.,run);rot(p,n,vec3(0.,1.,0.),ry((bone==5?0.:1.)*ty));rot(p,n,vec3(0.,.92,0.),rx(lean+sit*-.16+ride*.72+kay*.06+sup*.16+fri*.10));if(p.y>1.)p.z+=.004*br;}
@@ -84,8 +89,8 @@ void main(){int bits=int(iC.x+.5);int part=int(aDat.w+.5);int bone=int(aDat.y+.5
  vO=position;float s=iB.x;p*=s;float c=cos(iA.w),q=sin(iA.w);p.xz=mat2(c,-q,q,c)*p.xz;n.xz=mat2(c,-q,q,c)*n.xz;if(!on)p=vec3(0.,-50.,0.);vec3 W=p+iA.xyz;
  vec3 col=iSkin;float mt=0.;bool shorts=((bits>>17)&1)==1,lng=((bits>>18)&1)==1;
  if(slot==1)col=iShirt;else if(slot==2)col=iPants;else if(slot==3)col=iGear.x>.5?vec3(.30,.30,.31):vec3(.09,.075,.065);else if(slot==4)col=iHair;else if(slot==5)col=vec3(.018,.017,.018);else if(slot==6)col=vec3(.72,.70,.66);else if(slot==7){col=vec3(.86,.52,.02);if(iGear.y<.5)col=vec3(.045,.045,.05);}else if(slot==8)col=lng?iShirt:iSkin;else if(slot==9)col=(shorts||((bits>>10)&1)==1)?iSkin:iPants;else if(slot==10){col=vec3(.10,.20,.30);mt=2.;}else if(slot==11)col=part==15?vec3(.48,.03,.035):part==14?vec3(.30,.19,.10):mix(vec3(.50,.36,.18),vec3(.10,.17,.24),step(.5,iGear.z));else if(slot==12)col=iSkin*vec3(.74,.52,.46);
- vH=vec4(iHair,((bits>>8)&1)==1?-1.-fract(iB.x*7.3+iSkin.r*9.):fract(iB.x*7.3+iSkin.r*9.));if(slot==0||slot==12||(slot==8&&!lng)||(slot==9&&shorts))mt=bone==5?3.:5.;else if(slot==4)mt=4.;else if(slot==1||slot==2||slot==8||slot==9)mt=1.;
- vF=vec2(mt,((slot==1||(slot==8&&lng))&&((bits>>16)&1)==1)?(((bits>>19)&1)==1?2.:1.):0.);vCol=col;vN=n;vW=W;vAO=clamp(.45+position.y*.55,0.,1.);if(bone==1||bone==2)vAO=min(vAO,.92);
+ vH=vec4(iHair,((bits>>8)&1)==1?-1.-fract(iB.x*7.3+iSkin.r*9.):fract(iB.x*7.3+iSkin.r*9.));if(slot==0||slot==12||(slot==8&&!lng)||(slot==9&&(shorts||((bits>>10)&1)==1)))mt=bone==5?3.:5.;else if(slot==4)mt=4.;else if(slot==1||slot==2||slot==8||slot==9)mt=1.;
+ vF=vec2(mt,((slot==1||(slot==8&&lng))&&((bits>>16)&1)==1)?(((bits>>19)&1)==1?2.:1.):(slot==2||slot==9)?4.:0.);vCol=col;vN=n;vW=W;vAO=clamp(.45+position.y*.55,0.,1.);if(bone==1||bone==2)vAO=min(vAO,.92);
  gl_Position=projectionMatrix*viewMatrix*vec4(W,1.);}`;
 /* the face, painted from the sculpted head's own coordinates. vH: hair color, and a number that differs per person (below zero = has a beard) */
 const FACE = /* glsl */`float seg(float a,float b,float x){return smoothstep(a,b,x);}
@@ -105,13 +110,26 @@ const FS = /* glsl */`varying vec3 vW,vN,vO;varying vec3 vCol;varying vec2 vF;va
  gl_FragColor=vec4(1.);
  #else
  if(vW.y<uClipY)discard;vec3 a=vCol;vec3 n=normalize(vN);
- if(vF.y>.5){vec3 q=vO*vec3(1.,1.,1.);float u=abs(vO.z)>.09||abs(vO.x)<.15?vO.x:vO.z;vec2 g=abs(fract(vec2(u,vO.y)*11.)-.5);float s1=step(.27,g.x),s2=step(.27,g.y);vec2 f=abs(fract(vec2(u,vO.y)*11.+.25)-.5);a*=mix(1.,.34,(s1+s2)*.5);a+=vec3(.20,.16,.12)*step(.455,max(f.x,f.y))*.6;if(vF.y>1.5&&vO.z>.03&&abs(vO.x)<.050+.03*smoothstep(1.35,.95,vO.y))a=vec3(.70,.69,.66);}
+ if(vF.y>.5&&vF.y<3.){vec3 q=vO*vec3(1.,1.,1.);float u=abs(vO.z)>.09||abs(vO.x)<.15?vO.x:vO.z;vec2 g=abs(fract(vec2(u,vO.y)*11.)-.5);float s1=step(.27,g.x),s2=step(.27,g.y);vec2 f=abs(fract(vec2(u,vO.y)*11.+.25)-.5);a*=mix(1.,.34,(s1+s2)*.5);a+=vec3(.20,.16,.12)*step(.455,max(f.x,f.y))*.6;if(vF.y>1.5&&vO.z>.03&&abs(vO.x)<.050+.03*smoothstep(1.35,.95,vO.y))a=vec3(.70,.69,.66);}
  float mt=floor(vF.x+.5);bool skin=mt==3.||mt==5.;float pd=length(vW-cameraPosition);
- if(mt==1.&&pd<16.){/* folds in the cloth */vec2 q=vec2(vO.x+vO.z*.8,vO.y);float e=.012,k=texture(tNoise,q*vec2(1.5,.75)).r;vec2 g=vec2(texture(tNoise,(q+vec2(e,0.))*vec2(1.5,.75)).r-k,texture(tNoise,(q+vec2(0.,e))*vec2(1.5,.75)).r-k);n=normalize(n-vec3(g.x,g.y,g.x*.5)*5.*(1.-pd/16.));a*=.88+.24*k;}
+ if(mt==1.&&pd<16.){/* folds in the cloth */vec2 q=vec2(vO.x+vO.z*.8,vO.y);float e=.012,k=texture(tNoise,q*vec2(1.5,.75)).r;vec2 g=vec2(texture(tNoise,(q+vec2(e,0.))*vec2(1.5,.75)).r-k,texture(tNoise,(q+vec2(0.,e))*vec2(1.5,.75)).r-k);n=normalize(n-vec3(g.x,g.y,g.x*.5)*4.*(1.-pd/16.));a*=.91+.18*k;
+  float id=fract(abs(vH.w)*3.7+.13),cl=sat(1.-pd/3.5),wv=sin(q.x*520.)*sin(q.y*520.);
+  if(vF.y>3.){/* trousers: twill, a side seam, a waistband, wear on the thigh, a belt on some */
+   a*=1.-.10*cl*sin((q.x+q.y)*380.)-.04*cl*wv;a*=1.-.28*smoothstep(.007,.003,abs(vO.z+.004))*step(.02,abs(vO.x));
+   a*=1.+.22*smoothstep(.0,.07,vO.z)*smoothstep(.50,.72,vO.y)*smoothstep(.90,.80,vO.y)*step(id,.6);
+   a*=1.-.22*smoothstep(.888,.894,vO.y);if(id>.45&&vO.y>.900&&vO.y<.932){a=vec3(.045,.032,.024);if(vO.z>.0&&abs(vO.x)<.016)a=vec3(.42,.36,.20);}
+   /* front pockets */a*=1.-.25*smoothstep(.004,.0015,abs(length(vec2(abs(vO.x)-.15,vO.y-.90))-.085))*step(0.,vO.z)*step(vO.y,.89);}
+  else{/* shirt: weave, a ribbed collar, and a pattern that differs per person */
+   a*=1.-.07*cl*wv;if(vO.y>1.458&&abs(vO.x)<.12)a*=.74+.10*sin(atan(vO.x,vO.z)*46.)*cl;
+   if(vF.y<.5){if(id<.18)a=mix(a,vec3(.60,.58,.54),.85*smoothstep(.42,.5,abs(fract(vO.y*8.5)-.5)+.25));
+    else if(id<.32)a=mix(a,a*.35+vec3(.42,.40,.36),smoothstep(1.215,1.222,vO.y)*smoothstep(1.305,1.298,vO.y)*step(abs(vO.x),.2));
+    else if(id<.46)a*=.72+.56*texture(tNoise,q*vec2(46.,23.)).g;
+    else if(id<.58&&vO.z>.0){vec2 b=abs(vec2(vO.x-.085,vO.y-1.305))-vec2(.034,.036);float d=max(b.x,b.y);a*=1.-.30*smoothstep(.005,.001,abs(d));}
+    else if(id<.70&&vO.z>.0){/* a round print on the chest */float r=length(vec2(vO.x,(vO.y-1.27)*1.05));a=mix(a,mix(vec3(.62,.60,.55),a*.4,step(.5,fract(atan(vO.x,vO.y-1.27)*1.6+id*9.))),smoothstep(.075,.070,r)*smoothstep(.030,.034,r)*.85);}}}}
  else if(mt==4.){/* strands */float s=texture(tNoise,vec2(atan(vO.x,vO.z+.02)*3.4,vO.y*1.3)).b*.5+texture(tNoise,vec2(atan(vO.x,vO.z+.02)*1.7,vO.y*.7)).g;a*=.45+.80*s;}
  if(mt==3.)a=face(a,vO,vH,clamp(fwidth(vO.y)*.8,.00005,.006));
  a*=.94+.12*texture(tNoise,vO.xy*2.3+vO.z).g;vec3 I=normalize(vW-cameraPosition);float k,sv=liveShadow(vW+n*.03+uSun*.03,gl_FragCoord.xy,k);sv=mix(bakedSun(vW),sv,k);float nl=dot(n,uSun);float rim=pow(1.-max(dot(-I,n),0.),3.);
- vec3 c=a*(uSunCol*(sat(nl*.88+.12))*sv+ambient(n,skyOcc(vW)*vAO))+a*uSunCol*sv*sat(.3-nl)*.03;if(skin){float w=sat((nl+.35)/1.35);c+=a*vec3(.95,.34,.20)*uSunCol*sv*.20*w*(1.-w)*2.;}
+ vec3 c=a*(uSunCol*(sat(nl*.88+.12))*sv+ambient(n,skyOcc(vW)*vAO))+a*uSunCol*sv*sat(.3-nl)*.03;if(skin){float w=sat((nl+.35)/1.35);c+=a*vec3(.95,.34,.20)*uSunCol*sv*.30*w*(1.-w)*2.;/* a soft sheen on skin */vec3 Hs=normalize(uSun-I);c+=uSunCol*sv*sat(nl)*(pow(max(dot(n,Hs),0.),18.)*.045+pow(max(dot(n,Hs),0.),70.)*.06);}if(mt==0.&&vO.y<.026&&abs(vO.x)<.2){/* shoe soles */c=mix(c,vec3(.50,.48,.45)*(uSunCol*sat(nl*.6+.4)*sv+uSkyAmb),.85);}
  c+=rim*(a*.5+.012)*(uSunCol*.55*sv*sat(dot(I,uSun)*.6+.4)+uSkyAmb*.45*vAO);if(mt==4.){vec3 H=normalize(uSun-I);c+=(a*.8+.01)*uSunCol*sv*pow(sat(1.-abs(dot(H,normalize(vec3(n.x*.2,1.,n.z*.2))))),6.)*.5;}
  if(mt==2.){vec3 H=normalize(uSun-I);c+=uSunCol*pow(max(dot(n,H),0.),60.)*2.*sv+skyGrad(reflect(I,n))*.35;}
  gl_FragColor=vec4(haze(c,vW),1.);

@@ -1,12 +1,16 @@
 /* The dog. It follows you, sits when you stop, and if you ask, picks up the photographer's trail and shows you the way for a bit.
    The first sniff on each photo is free, later ones cost half a hint. It leads by the same walking distance the meter uses, and it never picks the person out for you. */
 import { world, clamp, LAKE_Y } from "./data.js";
-export const SNIFF = 75, NAMES = ["Biscuit", "Pepper", "Juniper", "Queso", "Pecan", "Waylon"], COATS = [["Golden", [.50, .33, .14]], ["Black", [.04, .036, .036]], ["Brown", [.24, .12, .05]], ["Cream", [.58, .52, .42]], ["Gray", [.22, .22, .22]], ["Red", [.38, .15, .05]]];
+export const SNIFF = 75, NAMES = ["Biscuit", "Pepper", "Juniper", "Queso", "Pecan", "Waylon"], COATS = [["Golden", [.50, .33, .14]], ["Black", [.04, .036, .036]], ["Brown", [.24, .12, .05]], ["Cream", [.58, .52, .42]], ["Gray", [.22, .22, .22]], ["Red", [.38, .15, .05]], ["White", [.60, .58, .54]], ["Tan", [.44, .27, .12]]];
+/* one body, ten shapes: the shader stretches legs and back, lifts the ears, grows the coat and paints the markings */
+/* k: what this dog is best at in the dog round. Small edges, so any dog can win */
+export const BREEDS = [{ n: "Labrador", coat: 0, tip: "Strong swimmer", k: { swim: 11 } }, { n: "Corgi", coat: 5, size: .92, tip: "Quick off the mark", k: { acc: 9.5 } }, { n: "Dachshund", coat: 2, size: .86, tip: "Digs in a flash", k: { dig: .28 } }, { n: "Husky", coat: 4, size: 1.05, tip: "Fastest runner", k: { run: 1.3 } }, { n: "Dalmatian", coat: 1, tip: "Bigger zoomies", k: { zoom: 2.6 } }, { n: "Border collie", coat: 1, tip: "Wriggles free fast", k: { hug: .75 } }, { n: "Shepherd", coat: 7, size: 1.1, tip: "A bit faster, a bit harder to catch", k: { run: .5, grab: .78 } }, { n: "Doodle", coat: 3, tip: "Soaks a wider circle", k: { shake: 9.5 } }, { n: "Chihuahua", coat: 7, size: .64, tip: "Hardest to catch", k: { grab: .6 } }, { n: "Great Dane", coat: 4, size: 1.26, tip: "Highest jump", k: { jump: 8.9 } }];
+export const BANDS = [["Red", [.55, .05, .04]], ["Blue", [.04, .14, .50]], ["Green", [.05, .32, .10]], ["Gold", [.62, .42, .03]], ["Pink", [.60, .10, .30]], ["Black", [.03, .03, .035]], ["No bandana", [.3, .3, .3]]];
 export class Buddy {
   constructor(g) { this.g = g; this.d = { x: 0, y: 0, z: 0, yaw: 0, phase: 0, move: 0, sit: 0, sniff: 0, scale: 1.0, c: COATS[0][1], pal: 1 }; this.mode = "off"; this.still = 0; this.used = 0; this.t = 0; }
   get name() { return this.g.o.prog.dogName(); }
   /* called whenever people are placed again */
-  join(on) { const g = this.g, L = g.e.life.things.dog.list, has = g.o.prog.has("dog") && on; this.d.c = COATS[g.o.prog.coat()][1]; if (!has) { this.mode = "off"; return; } if (!L.includes(this.d)) L.unshift(this.d); this.mode = "follow"; this.still = 0; this.near(); }
+  join(on) { const g = this.g, L = g.e.life.things.dog.list, has = g.o.prog.has("dog") && on; g.o.prog.dogLook(this.d); if (!has) { this.mode = "off"; return; } if (!L.includes(this.d)) L.unshift(this.d); this.mode = "follow"; this.still = 0; this.near(); }
   near() { const g = this.g, d = this.d; for (const [a, r] of [[2.4, 2], [-2.4, 2], [3.1, 1.6], [1.4, 1.6], [0, 0]]) { const x = g.pos.x - Math.sin(g.yaw + a) * r, z = g.pos.z - Math.cos(g.yaw + a) * r; if (world.canWalk(x, z) || !r) { d.x = x; d.z = z; break; } } d.y = world.gh(d.x, d.z); d.yaw = g.yaw + Math.PI; }
   newRound() { this.used = 0; this.mode = this.mode === "off" ? "off" : "follow"; }
   cost() { return !this.g.o.relaxed && this.used ? SNIFF : 0; }
