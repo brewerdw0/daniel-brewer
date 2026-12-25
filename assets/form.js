@@ -80,10 +80,10 @@
         ? 'Your request may not have arrived. To be sure, please '
         : 'The form did not send. Please '));
       status.appendChild(el('a', { href: 'mailto:brewerdw0@kw.com?subject=' + encodeURIComponent(subject) }, 'email Daniel'));
-      status.appendChild(document.createTextNode(', text '));
+      status.appendChild(document.createTextNode(', call '));
       status.appendChild(el('a', { href: 'tel:+17372840666' }, '737-284-0666'));
       status.appendChild(document.createTextNode(', or '));
-      status.appendChild(el('a', { href: EXEC + '?src=' + encodeURIComponent(src()) + '&offer=' + encodeURIComponent(offer), rel: 'noopener' }, 'use the full form'));
+      status.appendChild(el('a', { href: '/plan/?offer=' + encodeURIComponent(offer) }, 'use the full form'));
       status.appendChild(document.createTextNode('.'));
     }
 

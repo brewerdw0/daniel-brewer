@@ -34,6 +34,7 @@
 ## More pages
 
 - [Current listings](https://brewerhouses.com/listings/)
+- [Free real estate plan](https://brewerhouses.com/plan/): four short questions, then a written plan
 - [Request a home value range](https://brewerhouses.com/home-value/): a written range from recent sales. It is not an appraisal.
 - [Austin housing market update](https://brewerhouses.com/market/): monthly numbers from the Unlock MLS report
 - [Questions and answers](https://brewerhouses.com/faq/): option period, buyer agreements, seller's disclosure, MUD taxes

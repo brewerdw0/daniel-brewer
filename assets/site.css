@@ -395,3 +395,12 @@ table.data thead th { font-weight: 600; color: var(--muted); font-size: .85rem; 
 /* Keep this last: the 'font:' shorthand above resets number styles. */
 /* Cormorant has old-style figures by default. Use lining figures for numbers and prices. */
 h1, h2, h3, .card-title, .brand-name, .footer-name, .cta-line, .hero-name, .proof-num, .video-label, .lf-done-h, .more-card b, .value-steps li::before, .film-num, .film-text b, .film-next { font-variant-numeric: lining-nums; }
+
+/* Social media buttons: footer of each page, and under the videos on the home page */
+.social { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.social li { margin: 0; }
+.social a, .footer-links.social a { display: inline-flex; align-items: center; min-height: 2.9rem; padding: 0 1.15rem; border: 1px solid; border-radius: 999px; color: var(--text); font-weight: 500; text-decoration: none; }
+.footer-links.social a { color: var(--dark-text); border-color: rgb(237 231 221 / .4); }
+.social a:hover { background: var(--text); color: var(--bg); }
+.footer-links.social a:hover { background: var(--dark-text); color: var(--dark); text-decoration: none; }
+.social-h { font-size: 1.5rem; margin: 2.25rem 0 1rem; }
