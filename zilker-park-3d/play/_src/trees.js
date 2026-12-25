@@ -40,10 +40,10 @@ function buildTree(k, cards) {
 const LEAF_ALB = `uniform vec3 uTint;
 vec3 leafAlb(vec4 t,float seed,float inst){vec3 a=mix(vec3(.030,.068,.020),vec3(.088,.122,.030),t.g*1.1);a*=.30+1.25*t.r;a=mix(a,a*vec3(1.75,1.05,.6),smoothstep(.80,1.,inst)*.75);a=mix(a,a*vec3(.80,.94,.98),smoothstep(.38,0.,inst)*.7);return a*uTint*(.85+.3*seed);}
 float barkH(vec2 uv){float w=texture(tNoise,uv*vec2(.5,.25)).r*.10;float a=abs(texture(tNoise,uv*vec2(1.,.13)+w).a-.5)*2.,b=abs(texture(tNoise,uv*vec2(2.,.34)+w+.4).g-.5)*2.;return smoothstep(.0,.34,a)*.65+smoothstep(0.,.40,b)*.35;}
-vec3 barkAlb(vec2 uv){float h=barkH(uv),n=texture(tNoise,uv*vec2(.5,.10)).g,g=texture(tNoise,uv*vec2(3.,2.)).b;vec3 c=mix(vec3(.028,.022,.018),mix(vec3(.120,.095,.074),vec3(.190,.168,.142),n),h)*(.72+.56*g);return mix(c,vec3(.085,.098,.050),smoothstep(.60,.80,texture(tNoise,uv*.21+.6).r)*.35*h);}`;
+vec3 barkAlb(vec2 uv){float h=barkH(uv),n=texture(tNoise,uv*vec2(.5,.10)).g,g=texture(tNoise,uv*vec2(3.,2.)).b;vec3 c=mix(vec3(.028,.022,.018),mix(vec3(.120,.095,.074),vec3(.190,.168,.142),n),h)*(.72+.56*g);c=mix(c,vec3(.085,.098,.050),smoothstep(.60,.80,texture(tNoise,uv*.21+.6).r)*.35*h);/* scanned bark over the painted one */vec3 k=surfC(uv*vec2(.5,.16),4.);return mix(c,k*.42*(.6+.5*h),.8);}`;
 /* light arriving through leaves */
 const LEAF_LIT = `vec3 leafLit(vec3 alb,vec3 n,float occ,float sv,vec3 I,vec3 w){float nl=dot(n,uSun);float d=sat(nl*.72+.28);float tr=pow(max(dot(I,uSun),0.),2.5);
-  float so=mix(occ*occ,1.,.17);vec3 c=alb*uSunCol*d*sv*so*1.25;c+=alb*vec3(1.6,1.35,.42)*uSunCol*sv*(tr*1.0*(.12+.88*occ*occ)+sat(-nl)*.14*occ);c+=alb*ambient(n,occ*.60+.36)*1.15;return c;}`;
+  float so=mix(occ*occ*occ,1.,.10);vec3 c=alb*uSunCol*d*sv*so*1.45;c+=alb*vec3(1.6,1.35,.42)*uSunCol*sv*(tr*1.0*(.12+.88*occ*occ)+sat(-nl)*.14*occ);c+=alb*ambient(n,occ*.74+.20)*1.1;return c;}`;
 const FADE = `float ign(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}`;
 
 export function treeMaterials(leaf) {

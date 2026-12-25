@@ -88,7 +88,7 @@ export class Extras {
   hopOn(i) { const r = this.r, d = r.d; this.ride = { i, t: 0, pay: 0, last: 0 }; r.stat.rides++; r.air = false; r.hop = 0; this.g.snd.horn(.8); r.win(this.rode ? 150 : 500, this.rode ? "Back on the roof" : "Train surfing! No ticket", d.x, d.y + 1.6, d.z); this.rode = true; for (const p of this.riders || []) { p.pose = 3; p.raise = .5; } }
   hopOff() { const r = this.r, d = r.d, c = world.trainCars[this.ride.i], a = c.rotation.y + PI / 2, nx = Math.cos(a), nz = -Math.sin(a); for (const s of [1, -1, 1.6, -1.6]) { const x = c.position.x + nx * 2.4 * s, z = c.position.z + nz * 2.4 * s; if (r.can(x, z) && world.canWalk(x, z)) { d.x = x; d.z = z; break; } } r.gy = world.gh(d.x, d.z); this.g.pos.set(d.x, r.gy, d.z); r.air = true; r.vy = 6; r.hop = .7; r.boost = 1.5; r.safe = 2; d.sit = 0; this.ride = null; this.rideCd = 8; world.trainRun.fast = 0; for (const p of this.riders || []) { p.pose = 4; p.raise = 0; } }
   rideStep(dt) {
-    const r = this.r, g = this.g, d = r.d, c = world.trainCars[this.ride.i], a = c.rotation.y + PI / 2, v = world.trainRun.v; d.x = c.position.x; d.z = c.position.z; d.y = c.position.y + 2.12; d.yaw = a; d.sit += (0 - d.sit) * Math.min(1, dt * 9); d.move = 0; d.sniff = 0; r.gy = d.y; r.hop = 0; r.air = false; g.pos.set(d.x, d.y, d.z); g.vel.set(Math.sin(a) * v, Math.cos(a) * v);
+    const r = this.r, g = this.g, d = r.d, c = world.trainCars[this.ride.i], a = c.rotation.y + PI / 2, v = world.trainRun.v; d.x = c.position.x; d.z = c.position.z; d.y = c.position.y + 2.12; d.yaw = a; d.sit += (0 - d.sit) * Math.min(1, dt * 9); d.move = 0; d.lean = d.air = d.sq = 0; d.sniff = 0; r.gy = d.y; r.hop = 0; r.air = false; g.pos.set(d.x, d.y, d.z); g.vel.set(Math.sin(a) * v, Math.cos(a) * v);
     const looked = g.look.x || g.look.y; g.yaw = wrap(g.yaw + g.look.x); g.pitch = clamp(g.pitch + g.look.y, -.5, .25); g.look.x = g.look.y = 0; r.idle = looked ? 0 : (r.idle || 0) + dt; if (r.idle > .35) g.yaw += wrap(Math.atan2(-g.vel.x, -g.vel.y) - g.yaw) * dt * 1.6;
   }
   trainStep(dt) {
@@ -172,7 +172,7 @@ export class Extras {
   }
   sideEnd(won) {
     const r = this.r, s = this.side, T = r.T, d = r.d; for (const n of ["goose", "squirrel", "ball"]) T[n].list.length = 0; if (r.mouth && r.mouth.k === "ball") { r.mouth.keep = false; r.drop(); } if (s.kid) { s.kid.pose = won ? 3 : 0; s.kid.keep = 0; }
-    if (won) { r.stat.side++; r.big(); this.g.snd.win(); r.win(s.k === "ball" ? 900 : 700, s.k === "geese" ? "Geese gone!" : s.k === "squirrel" ? "Tree'd the squirrel!" : "A good deed?!", d.x, d.y + 1.8, d.z); } else r.say("Side job missed", 1.3); this.side = null; this.sideWait = 9;
+    if (won) { r.stat.side++; r.confetti(120); r.big(); this.g.snd.win(); r.win(s.k === "ball" ? 900 : 700, s.k === "geese" ? "Geese gone!" : s.k === "squirrel" ? "Tree'd the squirrel!" : "A good deed?!", d.x, d.y + 1.8, d.z); } else r.say("Side job missed", 1.3); this.side = null; this.sideWait = 9;
   }
   sideStep(dt) {
     const r = this.r, s = this.side; if (!s) { if ((this.sideWait -= dt) < 0 && r.left > 30 && !this.ride && !r.onStage) this.sideStart(); } else { s.t -= dt; if (this["job_" + s.k](s, dt)) this.sideEnd(true); else if (s.t <= 0 || r.left < .2) this.sideEnd(false); }

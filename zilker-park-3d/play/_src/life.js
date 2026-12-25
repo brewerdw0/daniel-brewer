@@ -12,8 +12,9 @@ export class Bag { constructor() { this.p = []; this.n = []; this.c = []; this.i
   add(g, col, part = 0) { const b = this.p.length / 3, P2 = g.attributes.position, N = g.attributes.normal; for (let i = 0; i < P2.count; i++) { this.p.push(P2.getX(i), P2.getY(i), P2.getZ(i)); this.n.push(N.getX(i), N.getY(i), N.getZ(i)); this.c.push(...(col || [-1, 0, 0]), part); } const I = g.index; for (let i = 0; i < I.count; i++) this.i.push(b + I.getX(i)); return this; }
   box(x, y, z, a, b, c, col, part, rx = 0, rz = 0) { return this.add(new THREE.BoxGeometry(a, b, c).rotateX(rx).rotateZ(rz).translate(x, y, z), col, part); }
   /* a tapering tube along a path in the yz plane: [y, z, half width, half thickness, x offset] */
-  path(x, pts, seg, col, part) { const v = [], ix = [], N = pts.length; pts.forEach((p, i) => { const a = pts[Math.max(0, i - 1)], c = pts[Math.min(N - 1, i + 1)], ty = c[0] - a[0], tz = c[1] - a[1], l = Math.hypot(ty, tz) || 1; for (let s = 0; s < seg; s++) { const q = s / seg * 2 * PI; v.push(x + (p[4] || 0) + Math.cos(q) * p[2], p[0] + Math.sin(q) * p[3] * tz / l, p[1] - Math.sin(q) * p[3] * ty / l); } }); for (let i = 0; i < N - 1; i++) for (let s = 0; s < seg; s++) { const a = i * seg + s, d = i * seg + (s + 1) % seg; ix.push(a, d, a + seg, d, d + seg, a + seg); } for (const e of [0, N - 1]) for (let s = 1; s < seg - 1; s++) ix.push(e * seg, e * seg + s, e * seg + s + 1); const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(v, 3)); g.setIndex(ix); g.computeVertexNormals(); return this.add(g, col, part); }
-  ell(x, y, z, a, b, c, col, part, n = 9, m = 6) { return this.add(new THREE.SphereGeometry(1, n, m).scale(a, b, c).translate(x, y, z), col, part); }
+  path(x, pts, seg, col, part) { if (this.sub > 1) { /* round the tube: more rings along it, more sides around it */ const o = [], S = this.sub, n = pts.length; for (let i = 0; i < n - 1; i++) { const a = pts[Math.max(0, i - 1)], b = pts[i], c = pts[i + 1], d = pts[Math.min(n - 1, i + 2)]; for (let k = 0; k < S; k++) { const t = k / S; o.push([0, 1, 2, 3, 4].map(j => { const A = a[j] || 0, B = b[j] || 0, C = c[j] || 0, D = d[j] || 0, q = .5 * (2 * B + (C - A) * t + (2 * A - 5 * B + 4 * C - D) * t * t + (3 * B - A - 3 * C + D) * t * t * t); return j === 2 || j === 3 ? Math.max(.002, q) : q; })); } } o.push(pts[n - 1].slice()); pts = o; seg = Math.round(seg * 1.6); }
+    const v = [], ix = [], N = pts.length; pts.forEach((p, i) => { const a = pts[Math.max(0, i - 1)], c = pts[Math.min(N - 1, i + 1)], ty = c[0] - a[0], tz = c[1] - a[1], l = Math.hypot(ty, tz) || 1; for (let s = 0; s < seg; s++) { const q = s / seg * 2 * PI; v.push(x + (p[4] || 0) + Math.cos(q) * p[2], p[0] + Math.sin(q) * p[3] * tz / l, p[1] - Math.sin(q) * p[3] * ty / l); } }); for (let i = 0; i < N - 1; i++) for (let s = 0; s < seg; s++) { const a = i * seg + s, d = i * seg + (s + 1) % seg; ix.push(a, d, a + seg, d, d + seg, a + seg); } for (const e of [0, N - 1]) for (let s = 1; s < seg - 1; s++) ix.push(e * seg, e * seg + s, e * seg + s + 1); const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(v, 3)); g.setIndex(ix); g.computeVertexNormals(); return this.add(g, col, part); }
+  ell(x, y, z, a, b, c, col, part, n = 14, m = 9) { return this.add(new THREE.SphereGeometry(1, n, m).scale(a, b, c).translate(x, y, z), col, part); }
   bar(a, b, r, col, part, s = 5) { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A), g = new THREE.CylinderGeometry(r, r, d.length(), s, 1); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())).translate((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); return this.add(g, col, part); } }
 /* front is +z; a color of null takes the owner's color. part: 1 to 4 legs, 5 tail, 6 head */
 const DARK = [.03, .03, .035], STEEL = [.3, .31, .32];
@@ -21,15 +22,17 @@ export const MODELS = {
   bike() { const b = new Bag(); for (const z of [-.52, .53]) { b.add(new THREE.TorusGeometry(.33, .018, 5, 18).rotateY(PI / 2).translate(0, .35, z), DARK); for (let k = 0; k < 3; k++) { const a = k * PI / 3; b.bar([0, .35 - Math.sin(a) * .32, z - Math.cos(a) * .32], [0, .35 + Math.sin(a) * .32, z + Math.cos(a) * .32], .004, STEEL, 0, 3); } } const T = [[[0, .35, -.52], [0, .33, -.05]], [[0, .33, -.05], [0, .86, -.20]], [[0, .33, -.05], [0, .80, .34]], [[0, .78, -.18], [0, .82, .33]], [[0, .35, -.52], [0, .80, -.18]], [[0, .92, .32], [0, .35, .53]]]; T.forEach(([p, q]) => b.bar(p, q, .019, null)); b.bar([-.23, .98, .38], [.23, .98, .38], .014, DARK).bar([0, .90, .33], [0, .98, .38], .016, STEEL).box(0, .89, -.21, .13, .05, .24, DARK).bar([-.09, .30, -.05], [.09, .30, -.05], .02, STEEL); return b; },
   kayak() { const b = new Bag(), g = new THREE.SphereGeometry(1, 14, 8), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const z = p.getZ(i), y = p.getY(i); p.setXYZ(i, p.getX(i) * .37, y > 0 ? y * .17 + Math.pow(Math.abs(z), 4) * .10 : y * .16, z * 1.62); } g.computeVertexNormals(); b.add(g.translate(0, .10, 0), null).ell(0, .24, -.06, .23, .05, .46, DARK); b.box(0, .36, -.44, .36, .30, .05, DARK, 0, -.2); return b; },
   sup() { const b = new Bag(), g = new THREE.SphereGeometry(1, 16, 6), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const z = p.getZ(i); p.setXYZ(i, p.getX(i) * .40, p.getY(i) * .055 + Math.max(0, z - .6) * .25, z * 1.6); } g.computeVertexNormals(); return b.add(g.translate(0, .05, 0), null).box(0, .105, -.05, .5, .012, 1.0, [.16, .17, .18]); },
-  dog() { const b = new Bag(), L = (part, x, pts, seg = 10, col = null) => b.path(x, pts, seg, col, part);
-    L(0, 0, [[.500, -.318, .024, .030], [.497, -.290, .068, .072], [.478, -.225, .098, .102], [.476, -.120, .090, .090], [.464, 0, .099, .108], [.455, .100, .111, .130], [.460, .190, .110, .134], [.488, .255, .084, .104], [.520, .298, .050, .066]], 14);
-    L(6, 0, [[.500, .215, .080, .098], [.560, .272, .070, .086], [.630, .318, .058, .068], [.690, .362, .046, .052]], 12); L(6, 0, [[.700, .328, .026, .028], [.712, .352, .062, .062], [.722, .398, .074, .072], [.716, .440, .064, .062], [.700, .470, .045, .047], [.690, .520, .037, .037], [.686, .566, .032, .030], [.686, .596, .014, .013]], 12);
-    b.ell(0, .700, .594, .017, .013, .013, DARK, 6, 7, 5).box(0, .667, .556, .040, .004, .062, DARK, 6);
-    for (const s of [-1, 1]) { L(6, s * .058, [[.768, .362, .010, .016], [.752, .372, .015, .032, s * .012], [.712, .384, .012, .036, s * .026], [.668, .392, .008, .026, s * .029], [.648, .394, .003, .010, s * .027]], 7); b.ell(s * .044, .733, .452, .0105, .0125, .0095, DARK, 6, 7, 5).ell(s * .046, .738, .4605, .0032, .0032, .0026, [.8, .8, .78], 6, 4, 3);
-      const f = s > 0 ? 2 : 1, h = s > 0 ? 4 : 3; L(f, s * .068, [[.500, .180, .036, .060], [.420, .186, .036, .047], [.310, .194, .027, .031], [.225, .197, .023, .026], [.110, .200, .018, .019], [.040, .204, .020, .024]], 8); b.ell(s * .068, .021, .222, .027, .021, .041, null, f, 8, 5);
-      L(h, s * .070, [[.500, -.190, .042, .086], [.420, -.198, .042, .076], [.325, -.192, .033, .050], [.245, -.222, .022, .029], [.190, -.252, .018, .021], [.105, -.244, .016, .018], [.040, -.238, .019, .023]], 8); b.ell(s * .070, .021, -.220, .026, .021, .041, null, h, 8, 5); }
-    L(5, 0, [[.528, -.285, .022, .022], [.562, -.345, .022, .026], [.625, -.412, .018, .026], [.695, -.452, .012, .020], [.748, -.462, .003, .006]], 7);
-    b.add(new THREE.TorusGeometry(.071, .010, 6, 16).scale(1, 1.22, 1).rotateX(.95).translate(0, .600, .296), [.50, .05, .04], 6); return b; },
+  /* a sturdy, friendly dog: big head, drop ears, thick legs, a bandana. part: 1 to 4 legs, 5 tail, 6 head, 7 ears, 8 tongue */
+  dog() { const b = new Bag(); b.sub = 3; const L = (part, x, pts, seg = 10, col = null) => b.path(x, pts, seg, col, part), PINK = [.62, .16, .20], RED = [.55, .05, .04];
+    L(0, 0, [[.490, -.325, .034, .044], [.482, -.295, .100, .104], [.468, -.215, .138, .142], [.460, -.100, .134, .140], [.450, 0, .138, .152], [.445, .100, .146, .172], [.452, .190, .144, .172], [.482, .252, .112, .136], [.520, .300, .066, .084]], 16);
+    L(6, 0, [[.500, .215, .096, .112], [.560, .270, .087, .100], [.630, .315, .077, .086], [.700, .355, .066, .072]], 12); L(6, 0, [[.715, .312, .030, .030], [.735, .342, .086, .080], [.750, .400, .099, .092], [.743, .450, .089, .080], [.716, .487, .061, .058], [.702, .530, .051, .044], [.698, .575, .045, .038], [.698, .604, .020, .017]], 14);
+    L(6, 0, [[.664, .455, .040, .014], [.654, .525, .037, .013], [.652, .580, .024, .010]], 8); b.box(0, .667, .525, .052, .010, .105, DARK, 6).ell(0, .714, .603, .025, .019, .019, DARK, 6, 8, 6); L(8, 0, [[.664, .560, .018, .005], [.650, .606, .021, .005], [.618, .630, .018, .005], [.596, .634, .008, .004]], 7, PINK);
+    for (const s of [-1, 1]) { L(7, s * .088, [[.800, .372, .012, .020], [.778, .384, .028, .046, s * .020], [.722, .392, .034, .052, s * .040], [.662, .397, .029, .044, s * .047], [.622, .399, .012, .020, s * .044]], 8);
+      b.ell(s * .057, .765, .466, .021, .025, .016, DARK, 6, 9, 7).ell(s * .063, .775, .481, .0066, .0066, .005, [.9, .9, .86], 6, 5, 4);
+      const f = s > 0 ? 2 : 1, h = s > 0 ? 4 : 3; L(f, s * .080, [[.520, .180, .020, .030], [.470, .182, .046, .064], [.400, .187, .046, .054], [.310, .194, .040, .044], [.225, .197, .035, .038], [.110, .200, .031, .033], [.040, .204, .034, .038]], 9); b.ell(s * .080, .026, .232, .046, .028, .062, null, f, 9, 6);
+      L(h, s * .082, [[.530, -.190, .020, .040], [.480, -.193, .048, .088], [.410, -.198, .052, .086], [.325, -.192, .045, .060], [.245, -.222, .035, .042], [.190, -.252, .030, .033], [.105, -.244, .028, .030], [.040, -.238, .032, .036]], 9); b.ell(s * .082, .026, -.212, .044, .028, .062, null, h, 9, 6); }
+    L(5, 0, [[.528, -.285, .028, .028], [.570, -.345, .033, .037], [.640, -.412, .031, .039], [.722, -.447, .024, .032], [.782, -.442, .006, .010]], 8);
+    b.add(new THREE.TorusGeometry(.086, .012, 6, 18).scale(1, 1.22, 1).rotateX(.95).translate(0, .602, .300), RED, 6); { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute([-.105, .600, .322, .105, .600, .322, 0, .430, .365], 3)); g.setIndex([0, 2, 1]); g.computeVertexNormals(); b.add(g, RED, 6); } return b; },
   blanket() { const b = new Bag(); b.box(0, .02, 0, 2.1, .035, 1.7, null); for (const [x, z] of [[-.6, .4], [.5, -.45]]) b.box(x, .045, z, .42, .02, .34, [.55, .52, .44]); return b; },
   towel() { return new Bag().box(0, .02, 0, .82, .03, 1.9, null).box(0, .038, -.72, .70, .02, .16, [.6, .57, .5]); },
   cooler() { return new Bag().box(0, .19, 0, .58, .36, .36, null).box(0, .405, 0, .62, .07, .40, [.66, .65, .62]).bar([-.31, .30, -.12], [-.31, .30, .12], .014, STEEL); },
@@ -38,29 +41,45 @@ export const MODELS = {
 const VS = `attribute vec4 aC;attribute vec4 iA;attribute vec4 iC;varying vec3 vW,vN,vC,vL;varying float vA;void rx(inout vec3 p,inout vec3 n,vec3 o,float a){float c=cos(a),s=sin(a);mat3 m=mat3(1.,0.,0.,0.,c,s,0.,-s,c);p=m*(p-o)+o;n=m*n;}
 void main(){vec3 p=position,n=normal;float part=aC.w,ph=iC.w;
 #ifdef DOG
- float run=smoothstep(.0,.6,iA2.x),sit=iA2.y,sn=iA2.z;if(part>.5&&part<4.5){float k=(part<1.5||part>3.5)?0.:PI;float a=sin(ph+k)*.62*run;bool back=part>2.5;if(back)a-=sit*1.2;rx(p,n,vec3(0.,.43,back?-.21:.19),a*(p.y<.44?1.:0.));if(back){p.y-=sit*.215;p.z+=sit*.04;}}
- if(part>4.5&&part<5.5){float w=sin(uTime*(9.+run*5.)+ph)*(.55);p.x+=w*(-p.z-.28)*1.0;} if(part>5.5){rx(p,n,vec3(0.,.52,.28),sn*1.15+.05*sin(ph)*run);p.y-=sn*.06;}
- p.y+=abs(sin(ph))*.045*run;if(part<.5||part>4.5){rx(p,n,vec3(0.,.42,.19),-sit*.62);} p*=iA2.w;
+ float run=smoothstep(.0,.6,iA2.x),sit=iA2.y,sn=iA2.z,lean=iA3.x,air=iA3.y;if(part>.5&&part<4.5){float k=(part<1.5||part>3.5)?0.:PI;float a=sin(ph+k)*.62*run;bool back=part>2.5;a=mix(a,back?.95:-1.05,air);if(back)a-=sit*1.2;rx(p,n,vec3(0.,.43,back?-.21:.19),a*(p.y<.44?1.:0.));if(back){p.y-=sit*.215;p.z+=sit*.04;}}
+ if(part>4.5&&part<5.5){float w=sin(uTime*(9.+run*5.)+ph)*(.55);p.x+=w*(-p.z-.28)*1.0;} if(part>6.5&&part<7.5){/* ears lift and flap */float w=sat((.80-p.y)/.17),fl=run*(.5+.5*sin(ph*2.+.8))+air*1.3+.06*sin(uTime*1.7+ph);p.x+=sign(p.x)*w*w*(.010+.075*fl);p.y+=w*w*.075*fl;} if(part>7.5){/* tongue: out when running hard */float t=smoothstep(.45,.8,iA2.x);p=mix(vec3(0.,.664,.56),p,t);p.x+=sin(ph*2.)*.012*t*sat((p.z-.57)*18.);} if(part>5.5){rx(p,n,vec3(0.,.52,.28),sn*1.15+.05*sin(ph)*run-air*.18);p.y-=sn*.06;}
+ p.y+=abs(sin(ph))*.045*run;if(part<.5||part>4.5){rx(p,n,vec3(0.,.42,.19),-sit*.62);} {/* squash on landing, stretch on take-off */float q=iA3.z;p.y*=1.-q;p.xz*=1.+q*.55;} p*=iA2.w;{float c=cos(lean),s=sin(lean);mat2 M=mat2(c,s,-s,c);p.xy=M*p.xy;n.xy=M*n.xy;}
 #endif
 #ifdef BIRD
- if(part>.5&&part<2.5){float o=abs(p.x);if(ph>.01){p.y+=o*sin(ph)*.95;p.x*=1.5;}else{p.x*=.30;p.y-=.03;p.z-=.03;}}p*=1.5;
+ if(part>.5&&part<2.5){float o=abs(p.x);if(ph>.01){p.y+=o*sin(ph)*.8;p.x*=1.12;p.z*=1.25;}else{p.x*=.30;p.y-=.03;p.z-=.03;}}p*=1.5;
 #endif
 #ifdef LOOT
  p*=ph>.5?.62:1.35+1.7*sat((distance(iA.xyz,uEye)-14.)/45.);
 #endif
- float c=cos(iA.w),s=sin(iA.w);mat2 R=mat2(c,-s,s,c);p.xz=R*p.xz;n.xz=R*n.xz;vW=p+iA.xyz;vN=n;vL=vec3(position.yz,aC.x<0.?1.:0.);vC=aC.x<0.?iC.rgb:aC.rgb;vA=sat(.55+position.y*.6);gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.);}`;
+#ifdef SHELL
+ /* fur: the coat drawn again and again, each layer a little farther out and a little thinner */
+ {float len=.015*iA2.w*(1.-.55*smoothstep(.30,.05,position.y))*((part>5.5&&part<6.5)?mix(.5,.08,smoothstep(.36,.44,position.z)):1.)*(part>4.5&&part<5.5?1.5:1.);p+=n*uSh*len;p.y-=uSh*uSh*len*.45;p.z-=uSh*uSh*len*.5*smoothstep(.0,.6,iA2.x);}
+#endif
+ float c=cos(iA.w),s=sin(iA.w);mat2 R=mat2(c,-s,s,c);p.xz=R*p.xz;n.xz=R*n.xz;vW=p+iA.xyz;vN=n;vL=vec3(position.yz,aC.x<0.?1.:0.);
+#ifdef DOG
+ vX=position.x;
+#endif
+vC=aC.x<0.?iC.rgb:aC.rgb;vA=sat(.55+position.y*.6);gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.);
+#ifdef SHELL
+ if(aC.x>=0.||distance(iA.xyz,uEye)>26.)gl_Position=vec4(2.,2.,2.,1.);
+#endif
+}`;
 const FS = `varying vec3 vW,vN,vC,vL;varying float vA;void main(){
 #ifdef SHADOW
 gl_FragColor=vec4(1.);
 #else
 if(vW.y<uClipY)discard;vec3 n=normalize(vN);vec3 I=normalize(vW-cameraPosition);if(dot(n,I)>0.)n=-n;vec3 a=vC;
+#ifdef SHELL
+ {vec2 fu=vec2(vL.y+vX*.37,vL.x+vX*.71)*9.;float st=texture(tNoise,fu).r*.55+texture(tNoise,fu*2.7+.4).g*.45;if(st<.26+uSh*.46)discard;a*=.70+.42*uSh;}
+#endif
 #ifdef CLOTH
 vec2 q=abs(fract(vW.xz*2.2)-.5);a*=mix(1.,.55,step(.25,q.x)*.5+step(.25,q.y)*.5);
 #endif
 #ifdef DOG
-if(vL.z>.5){/* coat: strands, a paler chest and muzzle, darker ears and back */float f=texture(tNoise,vL.yx*vec2(1.6,4.5)).b*.55+texture(tNoise,vL.yx*vec2(.9,2.6)).g*.9;a*=.42+.80*f;a=mix(a,min(a*1.7+.02,vec3(.62)),smoothstep(.44,.36,vL.x)*.45+smoothstep(.50,.56,vL.y)*.35);a*=1.-.22*smoothstep(.50,.58,vL.x)*step(vL.y,.24);n=normalize(n+(f-.7)*vec3(.35,.2,.35));}
+if(vL.z>.5){/* coat: strands, a paler chest and muzzle, darker ears and back */float f=texture(tNoise,vL.yx*vec2(1.6,4.5)).b*.55+texture(tNoise,vL.yx*vec2(.9,2.6)).g*.9;a*=.36+.92*f;a*=.90+.22*texture(tNoise,vL.yx*vec2(7.,19.)).r;a=mix(a,min(a*1.7+.02,vec3(.62)),smoothstep(.44,.36,vL.x)*.45+smoothstep(.50,.56,vL.y)*.35);a*=1.-.22*smoothstep(.50,.58,vL.x)*step(vL.y,.24);n=normalize(n+(f-.7)*vec3(.35,.2,.35));}
 #endif
 float k,sv=liveShadow(vW+n*.03+uSun*.03,gl_FragCoord.xy,k);sv=mix(bakedSun(vW),sv,k);vec3 c=a*(uSunCol*sat(dot(n,uSun)*.9+.1)*sv+ambient(n,skyOcc(vW)*vA));vec3 H=normalize(uSun-I);c+=uSunCol*pow(max(dot(n,H),0.),50.)*.12*sv;
+{/* edge light: sky on every rim, sun through the fur when it is behind */float fr=pow(1.-max(dot(n,-I),0.),3.);c+=fr*(ambient(n,1.)*.6+uSunCol*(.04+.42*pow(sat(dot(I,uSun)),3.))*sv)*(a*2.6+.05);}
 #ifdef LOOT
 c=max(c,a*1.1)+a*.35;
 #endif
@@ -68,9 +87,9 @@ gl_FragColor=vec4(haze(c,vW),1.);
 #endif
 }`;
 export function makeThing(kind, MAX) {
-  const b = MODELS[kind](), g = new THREE.InstancedBufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(b.p, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(b.n, 3)); g.setAttribute("aC", new THREE.Float32BufferAttribute(b.c, 4)); g.setIndex(b.i); const dog = kind === "dog", at = dog ? ["iA", "iC", "iA2"] : ["iA", "iC"]; at.forEach(n => g.setAttribute(n, new THREE.InstancedBufferAttribute(new Float32Array(MAX * 4), 4).setUsage(THREE.DynamicDrawUsage))); g.instanceCount = 0;
-  const defs = dog ? "#define DOG\n" : kind === "blanket" ? "#define CLOTH\n" : /bird|goose|bat/.test(kind) ? "#define BIRD\n" : /taco|hotdog|melon|disc/.test(kind) ? "#define LOOT\n" : "", vs = (dog ? "attribute vec4 iA2;" : "") + VS, m = new THREE.Mesh(g, mat({ defs, vs, fs: FS, side: THREE.DoubleSide })); m.userData.depth = mat({ defs: defs + "#define SHADOW\n", vs, fs: FS, side: THREE.DoubleSide }); m.frustumCulled = false; m.layers.enable(2); if (!/blanket|towel/.test(kind)) m.layers.enable(1); m.name = kind;
-  return { m, list: [], MAX, fill(cam, fw, R) { let n = 0; const A = g.attributes.iA.array, C = g.attributes.iC.array, D = dog && g.attributes.iA2.array; for (const t of this.list) { if (n >= MAX || t.hide) continue; const dx = t.x - cam.position.x, dz = t.z - cam.position.z, d = Math.hypot(dx, dz); if (d > R || (d > 12 && dx * fw.x + dz * fw.z < d * .3)) continue; const o = n++ * 4; A[o] = t.x; A[o + 1] = t.y; A[o + 2] = t.z; A[o + 3] = t.yaw; C[o] = t.c[0]; C[o + 1] = t.c[1]; C[o + 2] = t.c[2]; C[o + 3] = t.phase || 0; if (D) { D[o] = t.move || 0; D[o + 1] = t.sit || 0; D[o + 2] = t.sniff || 0; D[o + 3] = t.scale || 1; } } g.instanceCount = n; m.visible = n > 0; at.forEach(k => { g.attributes[k].needsUpdate = true; }); } };
+  const b = MODELS[kind](), g = new THREE.InstancedBufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(b.p, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(b.n, 3)); g.setAttribute("aC", new THREE.Float32BufferAttribute(b.c, 4)); g.setIndex(b.i); const dog = kind === "dog", fur = dog ? makeThing.fur | 0 : 0, at = dog ? ["iA", "iC", "iA2", "iA3"] : ["iA", "iC"]; at.forEach(n => g.setAttribute(n, new THREE.InstancedBufferAttribute(new Float32Array(MAX * 4), 4).setUsage(THREE.DynamicDrawUsage))); g.instanceCount = 0;
+  const defs = dog ? "#define DOG\n" : kind === "blanket" ? "#define CLOTH\n" : /bird|goose|bat/.test(kind) ? "#define BIRD\n" : /taco|hotdog|melon|disc/.test(kind) ? "#define LOOT\n" : "", vs = (dog ? "attribute vec4 iA2;attribute vec4 iA3;varying float vX;" : "") + VS, fs0 = (dog ? "varying float vX;" : "") + FS, m = new THREE.Mesh(g, mat({ defs, vs, fs: fs0, side: THREE.DoubleSide })); m.userData.depth = mat({ defs: defs + "#define SHADOW\n", vs, fs: fs0, side: THREE.DoubleSide }); m.frustumCulled = false; m.layers.enable(2); if (!/blanket|towel/.test(kind)) m.layers.enable(1); m.name = kind; for (let i = 1; i <= fur; i++) { const s = new THREE.Mesh(g, mat({ defs: defs + "#define SHELL\n", vs: "uniform float uSh;" + vs, fs: "uniform float uSh;" + fs0, uniforms: { uSh: { value: i / fur } } })); s.frustumCulled = false; s.renderOrder = 1; m.add(s); }
+  return { m, list: [], MAX, fill(cam, fw, R) { let n = 0; const A = g.attributes.iA.array, C = g.attributes.iC.array, D = dog && g.attributes.iA2.array; for (const t of this.list) { if (n >= MAX || t.hide) continue; const dx = t.x - cam.position.x, dz = t.z - cam.position.z, d = Math.hypot(dx, dz); if (d > R || (d > 12 && dx * fw.x + dz * fw.z < d * .3)) continue; const o = n++ * 4; A[o] = t.x; A[o + 1] = t.y; A[o + 2] = t.z; A[o + 3] = t.yaw; C[o] = t.c[0]; C[o + 1] = t.c[1]; C[o + 2] = t.c[2]; C[o + 3] = t.phase || 0; if (D) { D[o] = t.move || 0; D[o + 1] = t.sit || 0; D[o + 2] = t.sniff || 0; D[o + 3] = t.scale || 1; const D3 = g.attributes.iA3.array; D3[o] = t.lean || 0; D3[o + 1] = t.air || 0; D3[o + 2] = t.sq || 0; } } g.instanceCount = n; m.visible = n > 0; at.forEach(k => { g.attributes[k].needsUpdate = true; }); } };
 }
 const CLOTHC = [[.45, .06, .05], [.06, .16, .34], [.10, .28, .20], [.55, .42, .14], [.42, .40, .36], [.35, .10, .26]], GEARC = [[.62, .16, .03], [.04, .30, .34], [.60, .42, .03], [.45, .05, .06], [.10, .26, .08], [.66, .64, .58]], COAT = [[.30, .17, .07], [.045, .04, .04], [.50, .36, .18], [.55, .52, .46], [.18, .10, .06], [.22, .21, .20]];
 /* a way to follow: points with running length */
@@ -78,7 +97,7 @@ const way = (P2, w, o) => { const L = [0]; for (let i = 1; i < P2.length; i++) L
 function at(W, u, out) { const L = W.L; let a = 0, b = L.length - 1; while (b - a > 1) { const m = (a + b) >> 1; L[m] <= u ? a = m : b = m; } const k = (u - L[a]) / (L[b] - L[a] || 1), p = W.P[a], q = W.P[b], l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; out.x = lerp(p[0], q[0], k); out.z = lerp(p[1], q[1], k); out.dx = (q[0] - p[0]) / l; out.dz = (q[1] - p[1]) / l; return out; }
 export class Life {
   constructor(engine) {
-    this.e = engine; const k = this.k = { low: .72, mid: .85, high: 1 }[engine.q.name]; this.group = new THREE.Group(); this.things = {}; for (const [n, m] of [["bike", 26], ["kayak", 26], ["sup", 16], ["dog", 41], ["blanket", 70], ["towel", 50], ["cooler", 50], ["disc", 12]]) { const t = this.things[n] = makeThing(n, m); this.group.add(t.m); } this.people = []; this.fly = []; this.dogs = []; this.pt = {};
+    this.e = engine; const k = this.k = { low: .72, mid: .85, high: 1 }[engine.q.name]; this.group = new THREE.Group(); this.things = {}; makeThing.fur = { low: 0, mid: 7, high: 14 }[engine.q.name]; for (const [n, m] of [["bike", 26], ["kayak", 26], ["sup", 16], ["dog", 41], ["blanket", 70], ["towel", 50], ["cooler", 50], ["disc", 12]]) { const t = this.things[n] = makeThing(n, m); this.group.add(t.m); } this.people = []; this.fly = []; this.dogs = []; this.pt = {};
   }
   /* free(x,z,pad) says whether ground is open. avoid: the hiding place, kept clear so his photo and the search stay fair */
   build(r, free, avoid, near) {

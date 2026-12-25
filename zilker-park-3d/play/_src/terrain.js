@@ -84,9 +84,15 @@ function terrainMat() {
       /* the wet line, and everything under water */
       float wl=smoothstep(-1.5,.1,gd.w+(n1.r-.5)*1.2);alb*=mix(vec3(1.),vec3(.52,.50,.46),wl*(1.-road));if(gd.w>.4)alb=mix(alb,mix(vec3(.30,.29,.20),vec3(.52,.50,.38),n1.r)*(.6+.7*n2.r),smoothstep(.4,2.,gd.w)*.7);
       float grassy=(1.-path)*(1.-road)*(1.-rock)*(1.-litter*.7);
+      /* close to the eye: grit, clover and dry flecks */
+      {vec4 mi=texture(tNoise,xz*3.7);alb*=mix(1.,.78+.46*mi.a,near*.85);alb=mix(alb,alb*vec3(1.25,1.12,.62),grassy*near*smoothstep(.72,.9,mi.g)*.5);alb=mix(alb,alb*vec3(.55,.62,.5),(path+road)*near*smoothstep(.62,.8,mi.b)*.5);}
+      /* scanned surfaces: real grit, cracks, stones and thatch */
+      float SL=road>.5?3.:path>.5?2.:rock>.5?5.:litter>.5?1.:0.;vec2 su=xz*(SL>2.5&&SL<3.5?.22:SL<.5?.55:.4),su2=mat2(.8,-.6,.6,.8)*xz*.083;
+      {vec3 k=surfK(su,SL),k2=surfK(su2,SL);float nearT=1.-smoothstep(20.,90.,dist);k=mix(k2,k*mix(vec3(1.),k2,.5),nearT);float hard=max(max(road,path),rock);alb*=mix(vec3(1.),mix(vec3(dot(k,vec3(.3,.6,.1))),k,mix(.45,1.,hard)),mix(.8,.95,hard));if(hard>.5)alb=mix(alb,surfC(su,SL)*(road>.5?.55:rock>.5?1.15:.95),.45*nearT);}
+      vec2 sn=surfN(su,SL)*(1.-smoothstep(10.,60.,dist));
       /* small-scale relief */
       float e=.035;vec2 q=xz*.83;float hx=texture(tNoise,q+vec2(e,0.)).r-n2.r,hz=texture(tNoise,q+vec2(0.,e)).r-n2.r;float hx1=texture(tNoise,xz*.17+vec2(.02,0.)).r-n1.r,hz1=texture(tNoise,xz*.17+vec2(0.,.02)).r-n1.r;
-      float rough=mix(1.,.28,road)*mix(1.,.40,path)*mix(1.,1.9,rock);vec3 Nn=normalize(N+rough*vec3(-(hx*near*1.1+hx1*.9),0.,-(hz*near*1.1+hz1*.9)));
+      float rough=mix(1.,.28,road)*mix(1.,.40,path)*mix(1.,1.9,rock);vec3 Nn=normalize(N+rough*vec3(-(hx*near*1.1+hx1*.9),0.,-(hz*near*1.1+hz1*.9))+vec3(sn.x,0.,sn.y)*mix(.9,.55,grassy));
       float sv=sunVis(vW+N*.05,gl_FragCoord.xy);float nl=dot(Nn,uSun);
       /* grass is a volume, not a plate: it keeps catching low sun and glows when the sun is behind it */
       float wrap=mix(max(nl,0.),sat(nl*.75+.24),grassy);float back=pow(max(dot(I,uSun),0.),3.);float graze=pow(1.-max(dot(-I,N),0.),2.5);
