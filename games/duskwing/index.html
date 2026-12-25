@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Duskwing</title><meta name="description" content="Fly low over the fjords and outrun the sunset."><link rel="icon" href="data:,"><link rel="stylesheet" href="game.ae0111cfe0.css"></head><body><canvas id="gl"></canvas>
+<div id="flash"></div>
+<div id="hud" class="hidden">
+<div id="score"><div class="lbl">Score</div><div id="scoreV">0</div><div id="combo"></div></div>
+<div id="light"><div class="lbl" id="lightLbl">Daylight left</div><div id="lightBar"><div id="lightFill"></div></div><div id="lightV">45.0</div></div>
+<div id="stats"><div><div class="lbl">Speed</div><b><span id="spd">0</span><i>km/h</i></b></div><div><div class="lbl">Height</div><b><span id="alt">0</span><i>m</i></b></div></div>
+<div id="mode">Free flight · X</div>
+<div id="snd">Click once for sound</div>
+<div id="skim">Low flying · boost charging</div>
+<div id="boost"><div id="boostBar"><div id="boostFill"></div></div><div class="lbl" id="boostLbl">Boost · Space</div></div>
+<div id="call"></div>
+<div id="marker"><div class="ring"></div><div class="arrow"></div><span id="markerD"></span></div>
+<div id="hint"><b>← →</b> turn &nbsp; <b>↑ ↓</b> climb / dive<br><b>Q E</b> barrel roll &nbsp; <b>Z</b> loop &nbsp; <b>C</b> turn back<br><b>X</b> free flight &nbsp; <b>Space</b> boost &nbsp; <b>Shift</b> brake<br><b>P</b> pause &nbsp; <b>M</b> sound &nbsp; <b>F</b> full screen</div>
+<div id="dbg" class="hidden"></div>
+</div>
+<div id="title" class="screen hidden">
+<h1>DUSKWING</h1>
+<p class="tag" id="tag">Outfly the sunset</p>
+<div class="gap"></div>
+<div id="flights"></div>
+<div id="keys"><b>← →</b> bank &nbsp;·&nbsp; <b>↑ ↓</b> climb and dive &nbsp;·&nbsp; <b>Space</b> boost &nbsp;·&nbsp; <b>Shift</b> brake &nbsp;·&nbsp; <b>F</b> full screen<br><b>Q E</b> barrel roll &nbsp;·&nbsp; <b>Z</b> loop &nbsp;·&nbsp; <b>C</b> turn back &nbsp;·&nbsp; <b>X</b> free flight, no auto-level</div>
+<p class="how">Rings add light · gold shards add more · red mines take it away · stunts score</p>
+<div class="press" id="press0">← → choose a flight &nbsp;·&nbsp; Space to fly &nbsp;·&nbsp; O settings</div>
+<div id="padMsg">Got a controller? Plug it in or pair it, then press any button on it</div>
+</div>
+<div id="over" class="screen hidden">
+<h2 id="overH">THE SUN HAS SET</h2>
+<div class="big" id="overScore">0</div>
+<div id="newbest"></div>
+<div class="row"><b id="overGates">0</b> gates &nbsp;·&nbsp; best <b id="overBest">0</b></div>
+<div class="press" id="press1">Press Space to fly again</div>
+<div class="esc" id="esc1">Esc · choose another flight</div>
+</div>
+<div id="pause" class="screen hidden"><h2 id="pauseH">PAUSED</h2><div id="set"></div><div class="press" id="press2">Press P to resume</div><div class="esc" id="esc2">R · start again &nbsp;·&nbsp; Q · choose another flight</div><div class="esc" id="padLine"></div></div>
+<div id="load" class="screen"><h1>DUSKWING</h1><div id="loadBar"><div id="loadFill"></div></div><div id="loadMsg">Starting</div></div><script src="game.a173dc0da9.js"></script></body></html>

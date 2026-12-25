@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Aetherfall: Reckoning</title><meta name="description" content="Explore the island, gather ten shards and beat the Warden."><link rel="icon" href="data:,"><link rel="stylesheet" href="game.c46097abd8.css"></head><body><canvas id="c"></canvas>
+<div id="loading" class="ov on">Generating world…</div>
+<div id="title" class="ov"><h1>AETHER<b>FALL</b></h1><div class="sub">Reckoning</div>
+<div class="keys kbonly"><span>W A S D</span>Move<span>Mouse</span>Look<span>Left click / F</span>Fire<span>Shift</span>Sprint<span>Space</span>Jump (twice = double jump, hold to glide)<span>Q</span>Dash (2 charges)<span>E</span>Pulse blast<span>G</span>Toggle ambient occlusion<span>Esc</span>Pause</div>
+<div class="keys padonly"><span>Left stick</span>Move<span>Right stick</span>Look<span>R2 / R1</span>Fire<span>L2 / L1</span>Sprint<span>✕ Cross</span>Jump (twice = double jump, hold to glide)<span>○ Circle / □ Square</span>Dash<span>△ Triangle</span>Pulse blast<span>R3</span>Toggle rumble<span>Options</span>Pause</div>
+<div class="menuRow"><button id="play"><span class="kbonly">Play</span><span class="padonly">Press ✕ to play</span></button>
+<button id="continue" class="ghost" hidden>Continue</button>
+<button class="ghost openSettings">Settings</button></div>
+<div id="saveNote"></div>
+<div class="note">Controller: plug in a DualSense, then press any button. Each Aether Shard sits in a guarded sanctum: step close, survive three waves, then take the shard. Level up and pick upgrades. Ride glowing updrafts with jump held. After the tenth shard, the Warden comes.</div></div>
+<div id="hud">
+<div id="tl" class="panel"><div class="row"><div><div class="lbl">SHARDS</div><div class="v" id="shards">0 / 10</div></div><div><div class="lbl">SCORE</div><div class="v" id="score">0</div></div><div><div class="lbl">TIME</div><div class="v" id="time">0:00</div></div></div></div>
+<div id="mmw"><canvas id="mm"></canvas></div>
+<div id="hp" class="panel"><div class="lbl" style="font-size:10px;letter-spacing:.3em;color:#8fdcee">HEALTH <span id="hpTxt" style="float:right;letter-spacing:0">100</span></div><div class="bar"><div id="hpFill"></div></div><div class="bar d" style="margin-top:9px"><div id="xpFill"></div></div><div style="margin-top:6px;font-size:11px;letter-spacing:.2em;color:#cfa8ff">LEVEL <b id="lvl">1</b></div><div id="owned"></div></div>
+<div id="abil"><div id="pips"></div><div id="pulseBtn"><div id="pulseFill"></div><span class="kbonly">E</span><span class="padonly">△</span></div></div>
+<div id="obj"></div><div id="combo"><span id="comboText"></span><div><u id="comboBar"></u></div></div><div id="boss"><div class="bn">THE WARDEN</div><div class="bb"><div id="bossFill"></div></div></div><div id="dn"></div>
+<div id="arcs"></div>
+<div id="cross"></div><div id="hit"></div>
+<div id="marker"><i></i><span id="markerDist"></span></div>
+<div id="toast"></div>
+<div class="help kbonly">WASD move · Shift sprint · Space jump/glide · Q dash · E pulse · Click fire</div><div class="help padonly">L-stick move · R-stick look · R2 fire · L2 sprint · ✕ jump/glide · ○ dash · △ pulse · Options pause</div>
+</div>
+<div id="cards" class="ov"><h2 id="lvTitle"></h2><div id="cardList"></div><div class="hint kbonly">Press 1 2 3 · arrows + Enter · or click</div><div class="hint padonly">← → then ✕</div></div>
+<div id="pause" class="ov"><h1 style="font-size:60px">PAUSED</h1><button id="resume">Resume</button>
+<button class="ghost openSettings">Settings</button>
+<button id="quit" class="ghost">Quit to title</button><div class="note">Progress is saved at every sanctum, shard and upgrade.</div></div>
+<div id="settings" class="ov"><h2>SETTINGS</h2>
+<div class="form">
+<label>Volume<input type="range" name="volume" min="0" max="100" step="5"></label>
+<label>Music<input type="range" name="music" min="0" max="100" step="5"></label>
+<label>Look speed<input type="range" name="look" min="25" max="300" step="5"></label>
+<label>Shake and camera kicks<input type="range" name="shake" min="0" max="100" step="10"></label>
+<label>Flashes<input type="checkbox" name="flash"></label>
+<label>Invert up / down<input type="checkbox" name="invertY"></label>
+<label>Controller rumble<input type="checkbox" name="rumble"></label>
+<label>Ambient occlusion<input type="checkbox" name="ao"></label>
+</div>
+<button id="settingsBack">Back</button>
+<div class="hint kbonly">Arrow keys · Enter · Esc</div><div class="hint padonly">D-pad · ✕ change · ○ back</div></div>
+<div id="dead" class="ov">SIGNAL LOST</div>
+<div id="win" class="ov"><h1 style="font-size:64px">WARDEN <b>DEFEATED</b></h1><div id="winStats"></div><button id="again"><span class="kbonly">Play again</span><span class="padonly">✕ Play again</span></button></div>
+<div id="notice"></div><script src="game.da11f17a44.js"></script></body></html>

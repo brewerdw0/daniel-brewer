@@ -1,0 +1,18 @@
+.games{padding-top:clamp(2.5rem,6vw,5rem);padding-bottom:clamp(3rem,7vw,6rem)}
+.games h1{margin-bottom:1rem}.games h2{margin-top:clamp(2.5rem,5vw,4rem)}
+.game-list{list-style:none;padding:0;margin:1.5rem 0 0;display:grid;gap:2.5rem 1.75rem}
+.game-list li{margin:0;display:flex;flex-direction:column;min-width:0}
+.game .shot{display:block;margin-bottom:1rem;border-radius:2px;overflow:hidden;background:var(--dark)}
+.game .shot img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.game p{margin-bottom:.9rem}.three .game p:last-child{margin-top:auto;margin-bottom:0}
+.get{display:flex;flex-wrap:wrap;gap:.75rem}
+.get .btn::after{content:none}
+.get .btn.other{background:transparent;color:var(--text);border-color:rgb(31 27 22 / .3)}
+.get .btn.other:hover{background:var(--text);color:var(--bg)}
+.fine,.sum,.game details{font-size:.9rem;color:var(--muted)}
+.game summary{cursor:pointer;padding:.4rem 0}.sum{margin:.4rem 0 0!important}
+.games code{overflow-wrap:anywhere;font-size:.85em}
+.note{padding:1rem 1.25rem;background:var(--surface);border:1px solid var(--line);border-radius:2px}
+.cols{display:grid;gap:1.5rem 3rem}.cols{margin-bottom:1.5rem}.how{max-width:62rem}
+.flip{display:inline-block;transform:scaleX(-1)}
+@media(min-width:48rem){.two,.cols{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}}

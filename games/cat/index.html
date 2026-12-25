@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>MƎAN-ƎYƎD CAT: Last Call Chaos (a parody)</title><meta name="description" content="A parody. One very bad cat, one long night."><link rel="icon" href="data:,"><link rel="stylesheet" href="game.c0a38cd982.css"></head><body><canvas id="c"></canvas>
+<div id="hud" class="hidden">
+<div id="vig"></div>
+<div class="panel hud-tl">
+<div class="lbl">Clock</div>
+<div id="clock" class="slab">11:00 PM</div>
+<div class="bar"><i id="clockFill"></i></div>
+<div class="sub">Bar closes at 2:00 AM</div>
+</div>
+<div class="panel hud-tc">
+<div class="row"><span class="lbl">Mean Points</span><span id="score" class="slab">0</span><span class="of">/ 1,000</span></div>
+<div class="bar"><i id="scoreFill"></i></div>
+<div class="row combo"><span class="lbl">Combo</span><span id="combo" class="slab">x1</span><div class="bar"><i id="comboFill"></i></div></div>
+</div>
+<div class="panel hud-tr">
+<div class="row"><span class="lbl">Thrones</span><span id="thrN" class="slab">0/3</span></div>
+<div class="chips"><span id="thr0" class="chip">BAR TOP</span><span id="thr1" class="chip">OAK</span><span id="thr2" class="chip">AMP</span></div>
+<div class="row"><span class="lbl">Lives</span><span id="lives"><span>&#128062;</span><span>&#128062;</span><span>&#128062;</span></span></div>
+<div class="row btns"><button id="btnMute" title="M">Sound: on</button><button id="btnPause" title="Esc or P">Pause / Photos</button></div>
+</div>
+<div class="panel hud-bl">
+<div class="row"><span class="lbl">Heat</span><span id="heatTag">CALM</span></div>
+<div class="bar"><i id="heatFill"></i><span class="mark" style="left:40%"></span><span class="mark" style="left:75%"></span></div>
+<div class="sub">Perch high or crouch under a table to cool off</div>
+</div>
+<div class="panel hud-br">
+<div id="cdDash" class="cd ready">DASH<div class="bar"><i id="cdDashFill"></i></div></div>
+<div id="cdHiss" class="cd ready">HISS<div class="bar"><i id="cdHissFill"></i></div></div>
+<span id="tagHide" class="hidden">HIDDEN</span>
+</div>
+<div id="banner" class="slab"></div>
+<div id="claim" class="hidden"><span id="claimTxt">CLAIMING THRONE</span><div class="bar"><i id="claimFill"></i></div></div>
+<div id="pops"></div>
+</div>
+<div id="title" class="overlay">
+<div class="logo slab" role="img" aria-label="Mean-Eyed Cat, a parody">M<span class="rev">E</span>AN-<span class="rev">E</span>Y<span class="rev">E</span>D CAT</div>
+<div class="logo2 slab">LAST CALL CHAOS</div>
+<div class="tag">You are the meanest cat in an Austin dive bar. Knock drinks off the bar, trip the drunks, shred the posters,
+and claim all three throne spots before the bouncers toss you out for good.</div>
+<div>
+<button id="btnPlay" class="btn slab" disabled>LOADING&hellip;</button>
+<button id="btnPhotos" class="btn ghost">Swap Photos</button>
+<button id="btnSet" class="btn ghost">Settings</button>
+</div>
+<div id="best"></div>
+<div class="keys pd">
+<div><b>Left stick</b> Move</div><div><b>Right stick</b> Look</div><div><b>Cross / A</b> Jump</div><div><b>R1 / R2</b> Dash</div>
+<div><b>Square / X</b> Swipe</div><div><b>Triangle / Y</b> Hiss</div><div><b>Circle / B</b> Crouch</div><div><b>Options</b> Pause</div>
+</div>
+<div class="keys kb">
+<div><b>W A S D</b>/<b>Arrows</b> Move</div><div><b>Mouse</b> Look around</div><div><b>Space</b> Jump</div><div><b>Shift</b> Dash / pounce</div>
+<div><b>Click</b>/<b>E</b> Swipe</div><div><b>F</b>/<b>R</b> Hiss</div><div><b>C</b> Crouch / hide</div><div><b>Esc</b>/<b>P</b> Pause &nbsp;<b>M</b> Mute</div>
+</div>
+<div class="goal"><b>Win:</b> 1,000 Mean Points <b>and</b> all 3 thrones (Central Bar Top, Live Oak Branch, Patio Stage Amp) before 2:00 AM.
+<b>Lose:</b> get thrown out 3 times, or run out the clock.</div>
+<div class="fine">A parody. Not affiliated with, endorsed by or sponsored by any real bar or business. Photos you add never leave this device.</div>
+</div>
+<div id="pause" class="overlay hidden">
+<div class="card" style="max-width:520px">
+<h2 class="slab">PAUSED</h2>
+<p>The bar is frozen. Take a breath, or put your friends' faces on the patrons.</p>
+<button id="btnResume" class="btn slab">RESUME</button><br>
+<button id="btnPhotos2" class="btn ghost">Swap Photos</button>
+<button id="btnRestart" class="btn ghost">Restart Night</button>
+<button id="btnSet2" class="btn ghost">Settings</button>
+<button id="btnMute2" class="btn ghost">Sound: on</button>
+<div class="keys pd" style="grid-template-columns:repeat(2, auto); justify-content:center">
+<div><b>Left stick</b> Move</div><div><b>Right stick</b> Look</div><div><b>Cross / A</b> Jump</div><div><b>R1 / R2</b> Dash</div>
+<div><b>Square / X</b> Swipe</div><div><b>Triangle / Y</b> Hiss</div><div><b>Circle / B</b> Crouch</div><div><b>Options</b> Pause</div>
+</div>
+<div class="keys kb" style="grid-template-columns:repeat(2, auto); justify-content:center">
+<div><b>W A S D</b> Move</div><div><b>Space</b> Jump</div><div><b>Shift</b> Dash / pounce</div><div><b>Click</b>/<b>E</b> Swipe</div>
+<div><b>F</b>/<b>R</b> Hiss</div><div><b>C</b> Crouch / hide</div><div><b>C</b>+<b>Space</b> Drop down</div><div><b>M</b> Mute</div>
+</div>
+</div>
+</div>
+<div id="photos" class="overlay hidden" style="z-index:5">
+<div class="card">
+<h2 class="slab">SWAP PHOTOS</h2>
+<p>Put real faces on the 24 patrons. Pick a photo per person, or add several at once and they fill in order.
+Photos are cropped to a circle and stored only in this browser.</p>
+<div id="roster"></div>
+<button id="btnMany" class="btn ghost">Add several photos&hellip;</button>
+<button id="btnResetAll" class="btn ghost">Reset all</button>
+<button id="btnPhotosDone" class="btn slab" style="font-size:17px; padding:9px 26px">DONE</button>
+</div>
+</div>
+<div id="settings" class="overlay hidden" style="z-index:6">
+<div class="card" style="max-width:460px">
+<h2 class="slab">SETTINGS</h2>
+<div class="set">
+<label for="setMusic">Music</label><input type="range" id="setMusic" min="0" max="1" step="0.05">
+<label for="setSfx">Effects</label><input type="range" id="setSfx" min="0" max="1" step="0.05">
+<label for="setMute">Mute all sound</label><input type="checkbox" id="setMute">
+<label for="setShake">Less camera shake</label><input type="checkbox" id="setShake">
+<label for="setFlash">Less flashing</label><input type="checkbox" id="setFlash">
+</div>
+<button id="btnSetDone" class="btn slab" style="font-size:17px; padding:9px 26px">DONE</button>
+</div>
+</div>
+<div id="end" class="overlay hidden">
+<div class="card">
+<h1 id="endTitle" class="slab">LAST CALL</h1>
+<p id="endSub"></p>
+<div id="endBest" class="slab" style="color:var(--teal); font-weight:700"></div>
+<div id="stats"></div>
+<button id="btnAgain" class="btn slab">PLAY AGAIN</button>
+<button id="btnPhotos3" class="btn ghost">Swap Photos</button>
+</div>
+</div>
+<input type="file" id="fileOne" accept="image/*" hidden>
+<input type="file" id="fileMany" accept="image/*" multiple hidden>
+<div id="fatal"></div><script src="game.ea6b005d27.js"></script></body></html>
