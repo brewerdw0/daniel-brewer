@@ -88,7 +88,7 @@
     var data = {
       firstName: f, lastName: '', email: em, phone: ph,
       area: addr.value.trim(), message: msg.slice(0, 600), website: web.value,
-      goal: 'sell', timeline: 'Not sure', best: em ? 'Email' : 'Text',
+      goal: 'sell', timeline: 'Not sure', best: em ? 'Email' : 'Call',
       note: 'Home value range', src: src(), consent: true
     };
 

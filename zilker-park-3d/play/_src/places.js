@@ -28,12 +28,11 @@ export const PLACES = [
   { id: "spy", n: "Greenbelt access, Spyglass", x: -1776, z: 946, y: 1, pr: 2 },
   { id: "bend", n: "Creek bend", x: -1560, z: 762, y: 0, pr: 3, soft: true },
   { id: "skunk", n: "Skunk Hollow Creek", x: -2180, z: 1262, y: 0, pr: 2 },
-  { id: "bhills", n: "Barton Hills Elementary School", x: -1350, z: 1380, pr: 3 },
   { id: "butler", n: "Butler Shores", x: 700, z: 90, pr: 3 },
 ];
 export const AREAS = [{ n: "Lady Bird Lake", x: 330, z: -335, a: .42 }, { n: "Lady Bird Lake", x: -330, z: -760, a: .72 }, { n: "Barton Creek", x: 205, z: 292, a: -.32 }, { n: "Barton Creek", x: -760, z: 412, a: -.18 }, { n: "Barton Creek", x: -1470, z: 880, a: 1.3 }, { n: "Barton Creek Greenbelt", x: -1010, z: 560, a: -.2, green: 1 }, { n: "Barton Creek Greenbelt", x: -1880, z: 1290, a: -.45, green: 1 }, { n: "Zilker Park", x: -420, z: 70, a: 0, green: 1 }];
 export const CARDS = PLACES.filter(p => p.card);
-export const nearestPlace = (x, z, max = 1e9) => { let b = null, bd = max; for (const p of PLACES) { if (/^(lawn|garden|umlauf|wright|nature|deep|bhills|butler|skunk)$/.test(p.id)) continue; const d = Math.hypot(p.x - x, p.z - z); if (d < bd) { bd = d; b = p; } } return b && { p: b, d: bd }; };
+export const nearestPlace = (x, z, max = 1e9) => { let b = null, bd = max; for (const p of PLACES) { if (/^(lawn|garden|umlauf|wright|nature|deep|butler|skunk)$/.test(p.id)) continue; const d = Math.hypot(p.x - x, p.z - z); if (d < bd) { bd = d; b = p; } } return b && { p: b, d: bd }; };
 /* "the Moonlight Tower", but "Eliza Spring" */
 export const theName = p => /^(Zilker Hill|Zilker Play|Zilker Eagle|Moon|Isamu|Swedish|Barton Springs Road|Greenbelt)/.test(p.n) ? "the " + p.n.replace(/^Greenbelt access, /, "Greenbelt access at ") : /^(Lime|Sand|Trail|Weir|Creek|Disc)/.test(p.n) ? "the " + p.n[0].toLowerCase() + p.n.slice(1) : p.n;
 const DIR = ["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"];

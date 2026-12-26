@@ -101,7 +101,7 @@
         firstName: f, lastName: '', email: em, phone: ph,
         area: address ? address.value.trim() : '',
         message: message.value.trim(), website: web.value,
-        goal: goal, timeline: 'Not sure', best: em ? 'Email' : 'Text',
+        goal: goal, timeline: 'Not sure', best: em ? 'Email' : 'Call',
         note: subject.slice(0, 100), src: src(), consent: true
       };
       button.disabled = true;
