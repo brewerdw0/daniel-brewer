@@ -1,5 +1,7 @@
 /* The model you walk around while you read. The page scrolls as usual; the picture follows the words.
    Without this file, on slow data and with reduced motion: sharp still pictures and the same words. */
+/* AV1 is lighter to fetch, H.264 is quicker to show where there is no AV1 chip */
+window.FILMKIND = window.FILMKIND || (function () { var v = document.createElement('video'), m = navigator.mediaCapabilities, c = navigator.connection || {}, can = !!v.canPlayType && v.canPlayType('video/mp4; codecs="av01.0.08M.08"') === 'probably'; if (!can) { return Promise.resolve('.mp4'); } if (c.saveData || c.downlink > 0 && c.downlink < 4 || !m || !m.decodingInfo) { return Promise.resolve('.av1.mp4'); } return m.decodingInfo({ type: 'file', video: { contentType: 'video/mp4; codecs="av01.0.08M.08"', width: 1920, height: 1080, bitrate: 4e6, framerate: 30 } }).then(function (i) { return i.powerEfficient ? '.av1.mp4' : '.mp4'; }, function () { return '.av1.mp4'; }); })();
 (function () {
   'use strict';
   var d = document, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, save = !!(navigator.connection && navigator.connection.saveData), wide = matchMedia('(min-width: 62rem) and (min-aspect-ratio: 5/4)');
@@ -30,7 +32,7 @@
     function frame(now) {
       raf = 0; var dt = Math.min(64, now - (last || now)); last = now; goal = where(); var live = w.classList.contains('live'), at = Math.round(goal);
       if (!live) { cur = at; if (shown !== at) { w.classList.remove('rest'); show(at); mark(at); } return; }
-      cur += (goal - cur) * (1 - Math.exp(-dt / 95)); if (Math.abs(goal - cur) < .003) { cur = goal; } mark(at);
+      cur += (goal - cur) * (1 - Math.exp(-dt / 45)); if (Math.abs(goal - cur) < .003) { cur = goal; } mark(at);
       if (cur === goal && Math.abs(goal - at) < .002) { seek(); still0 = still0 || now; if (now - still0 > 600 || (!v.seeking && Math.abs(v.currentTime - cur * S) < .03)) { if (shown !== at || w.classList.contains('moving')) { shown = -1; show(at); } return; } }
       else { still0 = 0; if (!w.classList.contains('moving')) { w.classList.add('moving'); w.classList.remove('rest'); shown = -1; } seek(); }
       if (near) { raf = requestAnimationFrame(frame); }
@@ -38,7 +40,7 @@
     function kick() { if (!raf && near) { last = 0; raf = requestAnimationFrame(frame); } }
     function load() {
       if (calm || save || dead || file || !window.fetch || !v.canPlayType || !v.canPlayType('video/mp4; codecs="avc1.640028"')) { return; }
-      get(v.canPlayType('video/mp4; codecs="av01.0.08M.08"') === 'probably' ? '.av1.mp4' : '.mp4');
+      file = 'wait'; FILMKIND.then(function (end) { if (file === 'wait') { get(end); } });
     }
     // the whole film arrives first, then it can stand on any moment at once; until then the sharp stills do the work
     function get(end) {
