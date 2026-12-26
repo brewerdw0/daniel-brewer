@@ -15,17 +15,17 @@
 <meta property="og:image" content="https://brewerhouses.com/assets/img/skyline-cover.jpg">
 <meta property="og:url" content="https://brewerhouses.com/404.html">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="assets/fonts/inter-latin-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jost-normal-35841f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/cormorant-garamond-normal-2fed1d.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
-<meta name="theme-color" content="#141210">
+<meta name="theme-color" content="#0f211f">
 <meta name="p:domain_verify" content="d29d9723c64c4cb7be94d42c05ac239f">
 <link rel="stylesheet" href="assets/site.css">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-KGM379RLNE"></script>
+<link rel="stylesheet" href="assets/bold/bold.css">
+<script>if(/(^|\.)brewerhouses\.com$/.test(location.hostname)){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-KGM379RLNE';document.head.append(g)}else{var f0=window.fetch;window.fetch=function(u,o){return/script\.google\.com/.test(u)?Promise.resolve(new Response(JSON.stringify({ok:false,error:'Preview only: nothing was sent.'}))):f0.call(window,u,o)}}</script>
 <script src="assets/analytics.js" defer></script>
 </head>
-<body>
-<div class="austin-bg" aria-hidden="true"><picture><source srcset="assets/img/skyline.webp" type="image/webp"><img src="assets/img/skyline.jpg" alt="" decoding="async" fetchpriority="low"></picture></div>
+<body class="bold">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-row">
@@ -41,16 +41,29 @@
       <a href="commercial/index.html">Commercial</a>
       <a href="index.html#about">About</a>
       <a href="contact/index.html">Contact</a>
+      <a href="tel:+17372840666">737-284-0666</a><a class="nav-cta" data-lead href="home-value/?offer=worth">Home value</a>
     </nav>
-    <a class="btn header-cta" data-lead href="/home-value/?offer=worth">Home value</a>
-    <a class="header-phone" href="tel:+17372840666">737-284-0666</a>
+    <button class="menu-btn open-menu" type="button" popovertarget="menu">Menu</button>
   </div>
 </header>
+<div class="menu on-dark" id="menu" popover>
+  <div class="menu-top"><button class="menu-btn" type="button" popovertarget="menu" popovertargetaction="hide">Close</button></div>
+  <nav aria-label="Menu">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#areas">Areas</a>
+      <a href="listings/index.html">Listings</a>
+      <a href="guides/index.html">Guides</a>
+      <a href="commercial/index.html">Commercial</a>
+      <a href="index.html#about">About</a>
+      <a href="contact/index.html">Contact</a>
+      <a data-lead href="home-value/?offer=worth">Home value</a>
+  </nav>
+  <p class="menu-foot">Daniel Brewer, REALTOR®, Keller Williams Realty<br><a href="tel:+17372840666">Call 737-284-0666</a></p>
+</div>
 <main id="main">
 <article class="wrap narrow article">
-  <p class="kicker">Page not found</p>
+  
   <h1>This page is not here</h1>
-  <div class="rule" aria-hidden="true"></div>
   <p class="lede">The address can be old or typed with an error. These links go to the main pages.</p>
   <ul>
     <li><a href="index.html">Home</a></li>
@@ -59,7 +72,7 @@
     <li><a href="commercial/index.html">Commercial space</a></li>
     <li><a href="guides/index.html">Free guides</a></li>
     <li><a href="market/index.html">Market update</a></li>
-    <li><a href="faq/index.html">Questions and answers</a></li>
+    <li><a href="faq/index.html">Questions and answers</a></li><li><a href="/kids/">Kids’ corner</a></li>
     <li><a href="contact/index.html">Contact</a></li>
   </ul>
   <p class="btn-row"><a class="btn" href="plan/?offer=question">Send a question</a> <a class="btn btn-quiet" href="tel:+17372840666">Call 737-284-0666</a></p>
@@ -72,6 +85,7 @@
         <p class="footer-name">Daniel Brewer, REALTOR®</p>
         <p class="footer-broker">Keller Williams Realty</p>
         <p>Call <a href="tel:+17372840666">737-284-0666</a><br>TREC license 667590</p>
+        <p>Office: 1801 S MoPac Expy, Ste 101, Austin, TX 78746</p>
         <p>Serving Greater Austin and the Hill Country, including Austin, Southwest and South Austin, West Lake Hills, Rollingwood, Lakeway, Bee Cave, the Lake Travis area, Dripping Springs, Kyle, and Buda.</p>
       </div>
       <div>
@@ -83,7 +97,7 @@
           <li><a href="commercial/index.html">Commercial space</a></li>
           <li><a href="guides/index.html">Free guides</a></li>
           <li><a href="market/index.html">Market update</a></li>
-          <li><a href="faq/index.html">Questions and answers</a></li>
+          <li><a href="faq/index.html">Questions and answers</a></li><li><a href="/kids/">Kids’ corner</a></li>
           <li><a href="contact/index.html">Contact</a></li>
           <li><a href="privacy/index.html">Privacy policy</a></li>
           <li><a data-lead href="/home-value/?offer=worth">Home value range</a></li>
@@ -117,5 +131,8 @@
 </nav>
 <script src="assets/lead.js" defer></script>
 <script src="assets/video.js" defer></script>
+<script src="assets/motion.js" defer></script>
+<script src="assets/bold/relief.js" defer></script>
+<script src="assets/bold/bold.js" defer></script>
 </body>
 </html>

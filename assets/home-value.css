@@ -111,3 +111,14 @@
   .hv-split.flip > :first-child { order: 2; }
 }
 @media (prefers-reduced-motion: reduce) { .hv-progress span { transition: none; } }
+
+/* ---- Home value page: photo behind the form ---- */
+.hv-hero { background: var(--deep); }
+.hv-hero::before { background: linear-gradient(90deg, rgb(15 33 31 / .88), rgb(15 33 31 / .55)), url(hd/oaks-1600.webp) center / cover; }
+.hv-hero h1 { letter-spacing: -.02em; line-height: .95; }
+.hv-hero h1 em { font-style: normal; color: inherit; }
+.hv-hero .crumbs, .hv-hero .crumbs a { color: #fff; }
+.hv-card { border-radius: 2px; box-shadow: none; }
+.hv-icon { background: var(--mist); }
+.hv-steps li::before { content: counter(hv); color: var(--rust); }
+.lead-box, .more-card { border-radius: 2px; }
