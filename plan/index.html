@@ -14,19 +14,19 @@
 <meta property="og:description" content="Four short questions. A free written plan within 1 business day.">
 <meta property="og:image" content="https://brewerhouses.com/assets/img/skyline-cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#2b1f5e">
+<meta name="theme-color" content="#0f211f">
 <!--SITE-->
-<link rel="preload" href="https://brewerhouses.com/assets/fonts/cormorant-garamond-normal-2fed1d.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="https://brewerhouses.com/assets/fonts/inter-latin-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/cormorant-garamond-normal-2fed1d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jost-normal-35841f.woff2" as="font" type="font/woff2" crossorigin>
 <script>if(/(^|\.)brewerhouses\.com$/.test(location.hostname)){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-KGM379RLNE';document.head.append(g)}else{var f0=window.fetch;window.fetch=function(u,o){return/script\.google\.com/.test(u)?Promise.resolve(new Response(JSON.stringify({ok:false,error:'Preview only: nothing was sent.'}))):f0.call(window,u,o)}}</script>
-<script src="https://brewerhouses.com/assets/analytics.js" defer></script>
+<script src="/assets/analytics.js" defer></script>
 <!--/SITE-->
-<style>
-@font-face{font-family:"Cormorant Garamond";font-weight:300 700;font-display:swap;size-adjust:114%;src:url(https://brewerhouses.com/assets/fonts/cormorant-garamond-normal-2fed1d.woff2) format("woff2")}
-@font-face{font-family:Inter;font-weight:400 700;font-display:swap;src:url(https://brewerhouses.com/assets/fonts/inter-latin-1.woff2) format("woff2")}
+<style>@font-face{font-family:"Jost a";src:local("Arial");size-adjust:96.6%;ascent-override:110.8%;descent-override:39.3%;line-gap-override:0%}@font-face{font-family:"Jost r";src:local("Roboto");size-adjust:105.3%;ascent-override:101.6%;descent-override:36.1%;line-gap-override:0%}@font-face{font-family:"Cormorant a";src:local("Georgia");size-adjust:109.0%;ascent-override:96.3%;descent-override:30.3%;line-gap-override:0%}@font-face{font-family:"Cormorant r";src:local("Noto Serif");size-adjust:105.6%;ascent-override:99.4%;descent-override:31.2%;line-gap-override:0%}
+@font-face{font-family:"Cormorant Garamond";font-weight:300 700;font-display:swap;src:url(/assets/fonts/cormorant-garamond-normal-2fed1d.woff2) format("woff2")}
+@font-face{font-family:Jost;font-weight:300 700;font-display:swap;src:url(/assets/fonts/jost-normal-35841f.woff2) format("woff2")}
 /* Dusk over Congress Avenue: violet sky, rose haze, amber sun, limestone white. KW red is only for sending. */
 :root{color-scheme:light;--night:#1b1240;--sky:#2b1f5e;--rose:#b8435f;--sun:#ffb35e;--stone:#f3f1f7;--line:#d5d0e0;--ink:#1a1430;--soft:#574f6d;--red:#b40101;
- --serif:"Cormorant Garamond",Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+ --serif:"Cormorant Garamond","Cormorant a","Cormorant r",Georgia,serif;--sans:Jost,"Jost a","Jost r",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;font:400 1rem/1.6 var(--sans);color:var(--ink);background:#fff;overflow-x:clip}
@@ -135,7 +135,23 @@ footer{background:var(--night);color:#d9d3ea;font-size:.925rem;padding:3rem 0 7r
  .dock{display:none}footer{padding-bottom:3rem}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
+/* The site's own look: a real dusk photo, dark green, white paper, one rust accent. The form is the same form. */
+:root{--night:#14302d;--sky:#0c1f1d;--rose:#a83c18;--sun:#ffb98f;--stone:#e9eeeb;--line:#b9c6c0;--ink:#0f211f;--soft:#3c4d49;--red:#a83c18}
+body{font-size:1.125rem;line-height:1.5}h1,h2,h3{font-weight:500;letter-spacing:-.025em;font-variant-numeric:lining-nums}h1{font-size:clamp(3.1rem,6.6vw,7rem);line-height:.9;letter-spacing:-.035em;max-width:10ch}section h2{font-size:clamp(2.6rem,5.6vw,5.6rem);line-height:.92}
+.wrap{max-width:none;padding-inline:clamp(1.25rem,4.5vw,5rem)}:focus-visible{outline-color:var(--rose)}.hero :focus-visible{outline-color:#fff}.card :focus-visible{outline-color:var(--rose)}
+.btn,.tel,.card,.opt,.chip,.f input,.f textarea,.err,#rate,.social a,.me img{border-radius:2px}.btn,.tel,.opt,.chip,.f,.best,.row,summary,.social a{font-weight:500}.btn.red:hover{background:#8a2f10}
+.hero{background:#0c1614;padding-bottom:clamp(2rem,5vw,4rem)}.hero-ph{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(8 18 17/.78),rgb(8 18 17/.46) 55%,rgb(8 18 17/.3))}
+.who{text-decoration:none;color:#fff}.who b,.top b{font:600 1.5rem/1.1 var(--serif)}.top span{font-size:1rem;font-weight:500}.lede{font-size:clamp(1.2rem,1.5vw,1.5rem);line-height:1.45}
+.card{box-shadow:none}.bar{font-size:1.02rem}.dots i{height:3px;border-radius:0}.step h2{font-size:clamp(1.9rem,2.6vw,2.7rem);line-height:1}.hint,.note,.ok{font-size:1rem}.f,.best{font-size:1.08rem}.f input,.f textarea{border:1px solid #6d7f79;font-size:1.12rem}.opt,.chip{border:1px solid #7d8f89;font-size:1.08rem}.opt{min-height:60px}
+.row output,.sum{font-weight:500}.row output{font-size:1.8rem}#cost,#cost .intro,#cost .note{color:#fff}input[type=range]{background-image:linear-gradient(90deg,var(--sun) var(--p,50%),#48655f var(--p,50%))}#rate{background:#0c1f1d;border:1px solid #9fb5ae}.parts li{border-color:#48655f}.split{border-radius:0;gap:2px}.parts i{border-radius:0}.intro{font-size:1.25rem;line-height:1.45}
+.guides{border-top:1px solid var(--line)}.guide{grid-template-columns:1fr;padding:1.4rem 0}.guide .i{display:none}.guide b{font-size:clamp(1.8rem,2.6vw,2.6rem);font-weight:500}.guide:hover{background:none!important}.guide:hover b{color:var(--rose);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.12em}
+.me img{max-width:none;aspect-ratio:1;object-fit:cover}.me p{font-size:1.25rem;line-height:1.5}.faq{max-width:none}.faq details{border-color:var(--line)}summary{font:500 clamp(1.6rem,2.4vw,2.4rem)/1.1 var(--serif);padding:1rem 0}details p{font-size:1.15rem;max-width:62ch}summary::after{color:var(--rose)}
+footer{background:#0c1614;color:#fff;font-size:1.02rem}footer b{font:500 1.9rem/1.1 var(--sans)}
+@media(min-width:62rem){.guides{grid-template-columns:1fr 1fr;column-gap:clamp(3rem,6vw,7rem)}.me{grid-template-columns:5fr 7fr;gap:clamp(3rem,6vw,7rem)}.faq{display:grid;grid-template-columns:4fr 8fr;column-gap:clamp(3rem,6vw,7rem)}.faq h2{grid-row:1/9}.faq details{grid-column:2}}
+.faq summary::after{font:300 2rem/1 Jost,"Jost a","Jost r",sans-serif;margin-left:1rem}
+.tel{flex:none}@media(max-width:47.99rem){.who b,.top b{font-size:clamp(1.12rem,5.2vw,1.5rem);white-space:nowrap}.top span{font-size:.95rem}.tel{padding:0 .7rem;font-size:clamp(.9rem,3.9vw,1.05rem)}}
+a[href^="tel:"]{white-space:nowrap}
+@media(max-width:480px){.top{gap:.7rem}.who b,.top b{font-size:clamp(1rem,4.6vw,1.25rem)}}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -151,19 +167,10 @@ footer{background:var(--night);color:#d9d3ea;font-size:.925rem;padding:3rem 0 7r
 <a class="skip" href="#plan">Skip to the questions</a>
 
 <header class="hero" id="top">
- <div class="sun"></div>
- <svg class="sky" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <path fill="#6d3566" d="M0 238C160 208 300 226 460 214S760 198 920 214s320-12 520 8v90H0z"/>
-  <path fill="#2a1740" d="M120 170h46V292h-46zM172 140h38V292h-38zM216 186h54V292h-54zM280 120h40V292h-40zM380 150h50V292h-50zM436 178h36V292h-36zM700 132h44V292h-44zM820 104h52V292h-52zM878 150h40V292h-40zM986 170h46V292h-46zM1040 136h36V292h-36zM1084 186h60V292h-60zM1152 158h40V292h-40zM1200 196h70V292h-70zM1280 176h44V292h-44zM30 196h60V292h-60zM1340 204h70V292h-70zM328 292V96l22-26 22 26v196zM752 292V60l30-36 30 36v232zM926 292V118l8-18h34l8 18v174zM500 292v-46h30v-16h22v-12a38 42 0 0 1 76 0v12h22v16h30v46zM587 150h6v30h-6zM584 150a6 6 0 1 1 12 0z"/>
-  <path fill="#ffc97f" d="M136 180h4v6h-4zM156 180h4v6h-4zM146 194h4v6h-4zM126 208h4v6h-4zM146 208h4v6h-4zM156 208h4v6h-4zM146 222h4v6h-4zM156 222h4v6h-4zM136 250h4v6h-4zM156 250h4v6h-4zM126 264h4v6h-4zM136 264h4v6h-4zM178 150h4v6h-4zM198 164h4v6h-4zM178 178h4v6h-4zM188 178h4v6h-4zM188 206h4v6h-4zM188 220h4v6h-4zM178 248h4v6h-4zM198 248h4v6h-4zM198 262h4v6h-4zM188 276h4v6h-4zM242 224h4v6h-4zM242 238h4v6h-4zM222 252h4v6h-4zM242 252h4v6h-4zM252 252h4v6h-4zM262 252h4v6h-4zM232 266h4v6h-4zM242 266h4v6h-4zM286 130h4v6h-4zM286 158h4v6h-4zM306 172h4v6h-4zM286 186h4v6h-4zM296 186h4v6h-4zM306 186h4v6h-4zM306 200h4v6h-4zM286 214h4v6h-4zM286 256h4v6h-4zM396 160h4v6h-4zM416 160h4v6h-4zM386 174h4v6h-4zM396 174h4v6h-4zM406 174h4v6h-4zM386 188h4v6h-4zM396 188h4v6h-4zM406 188h4v6h-4zM416 188h4v6h-4zM396 202h4v6h-4zM386 216h4v6h-4zM396 216h4v6h-4zM386 230h4v6h-4zM396 244h4v6h-4zM406 244h4v6h-4zM386 258h4v6h-4zM406 258h4v6h-4zM416 258h4v6h-4zM406 272h4v6h-4zM442 188h4v6h-4zM462 202h4v6h-4zM452 216h4v6h-4zM442 244h4v6h-4zM452 272h4v6h-4zM716 142h4v6h-4zM726 142h4v6h-4zM736 142h4v6h-4zM706 156h4v6h-4zM706 184h4v6h-4zM716 184h4v6h-4zM726 184h4v6h-4zM736 184h4v6h-4zM726 212h4v6h-4zM706 240h4v6h-4zM716 268h4v6h-4zM726 268h4v6h-4zM736 268h4v6h-4zM846 114h4v6h-4zM826 142h4v6h-4zM836 142h4v6h-4zM836 170h4v6h-4zM846 170h4v6h-4zM856 170h4v6h-4zM826 184h4v6h-4zM846 184h4v6h-4zM826 198h4v6h-4zM856 226h4v6h-4zM836 240h4v6h-4zM846 240h4v6h-4zM826 254h4v6h-4zM884 160h4v6h-4zM904 160h4v6h-4zM884 174h4v6h-4zM884 258h4v6h-4zM894 272h4v6h-4zM904 272h4v6h-4zM1002 180h4v6h-4zM1012 180h4v6h-4zM1022 180h4v6h-4zM1022 194h4v6h-4zM1012 208h4v6h-4zM1002 222h4v6h-4zM1022 236h4v6h-4zM1022 250h4v6h-4zM1012 264h4v6h-4zM1056 146h4v6h-4zM1066 160h4v6h-4zM1046 188h4v6h-4zM1056 188h4v6h-4zM1066 188h4v6h-4zM1056 202h4v6h-4zM1066 202h4v6h-4zM1046 230h4v6h-4zM1056 230h4v6h-4zM1066 244h4v6h-4zM1046 258h4v6h-4zM1046 272h4v6h-4zM1100 196h4v6h-4zM1120 196h4v6h-4zM1130 210h4v6h-4zM1090 224h4v6h-4zM1110 224h4v6h-4zM1120 224h4v6h-4zM1130 224h4v6h-4zM1090 238h4v6h-4zM1100 238h4v6h-4zM1090 252h4v6h-4zM1110 252h4v6h-4zM1130 252h4v6h-4zM1090 266h4v6h-4zM1100 266h4v6h-4zM1130 266h4v6h-4zM1178 168h4v6h-4zM1178 238h4v6h-4zM1158 252h4v6h-4zM1168 252h4v6h-4zM1158 266h4v6h-4zM1168 266h4v6h-4zM1178 266h4v6h-4zM1236 206h4v6h-4zM1246 206h4v6h-4zM1256 206h4v6h-4zM1216 220h4v6h-4zM1236 220h4v6h-4zM1216 234h4v6h-4zM1256 234h4v6h-4zM1236 248h4v6h-4zM1256 248h4v6h-4zM1206 262h4v6h-4zM1216 262h4v6h-4zM1236 262h4v6h-4zM1246 262h4v6h-4zM1206 276h4v6h-4zM1286 200h4v6h-4zM1316 200h4v6h-4zM1296 228h4v6h-4zM1316 256h4v6h-4zM1286 270h4v6h-4zM1296 270h4v6h-4zM1316 270h4v6h-4zM46 220h4v6h-4zM56 234h4v6h-4zM76 234h4v6h-4zM36 248h4v6h-4zM46 248h4v6h-4zM66 248h4v6h-4zM66 276h4v6h-4zM76 276h4v6h-4zM1346 214h4v6h-4zM1386 214h4v6h-4zM1396 214h4v6h-4zM1346 228h4v6h-4zM1386 228h4v6h-4zM1366 242h4v6h-4zM1386 242h4v6h-4zM1356 256h4v6h-4zM1346 270h4v6h-4zM1356 270h4v6h-4zM1376 270h4v6h-4zM1396 270h4v6h-4zM340 134h4v6h-4zM350 162h4v6h-4zM340 190h4v6h-4zM350 190h4v6h-4zM350 218h4v6h-4zM350 246h4v6h-4zM340 274h4v6h-4zM784 84h4v6h-4zM774 112h4v6h-4zM784 112h4v6h-4zM794 112h4v6h-4zM774 126h4v6h-4zM794 126h4v6h-4zM764 140h4v6h-4zM784 140h4v6h-4zM764 182h4v6h-4zM774 196h4v6h-4zM784 196h4v6h-4zM764 210h4v6h-4zM794 210h4v6h-4zM784 224h4v6h-4zM794 238h4v6h-4zM764 252h4v6h-4zM774 252h4v6h-4zM764 266h4v6h-4zM938 136h4v6h-4zM948 136h4v6h-4zM958 136h4v6h-4zM948 150h4v6h-4zM958 150h4v6h-4zM938 164h4v6h-4zM938 206h4v6h-4zM948 206h4v6h-4zM938 220h4v6h-4zM948 234h4v6h-4zM958 234h4v6h-4zM938 248h4v6h-4zM938 276h4v6h-4zM948 276h4v6h-4z"/>
-  <path fill="#241338" d="M0 290h1440v70H0z"/>
-  <path fill="#ffb35e" opacity=".5" d="M600 322h240v3H600zM640 333h160v3H640zM676 344h88v3h-88z"/>
-  <path fill="#120a22" fill-rule="evenodd" d="M0 276h1440v44H0zM-50 320c0-44 100-44 100 0zM68 320c0-44 100-44 100 0zM186 320c0-44 100-44 100 0zM304 320c0-44 100-44 100 0zM422 320c0-44 100-44 100 0zM540 320c0-44 100-44 100 0zM658 320c0-44 100-44 100 0zM776 320c0-44 100-44 100 0zM894 320c0-44 100-44 100 0zM1012 320c0-44 100-44 100 0zM1130 320c0-44 100-44 100 0zM1248 320c0-44 100-44 100 0zM1366 320c0-44 100-44 100 0z"/>
- </svg>
- <canvas id="bats" aria-hidden="true"></canvas>
+ <picture style="display:contents"><source data-tall media="(max-aspect-ratio: 3/5)" type="image/avif" srcset="/assets/hd/dusk-tall.avif"><source type="image/avif" srcset="/assets/hd/dusk-960.avif 960w, /assets/hd/dusk-1600.avif 1600w, /assets/hd/dusk-2880.avif 2880w" sizes="100vw"><img class="hero-ph" src="/assets/hd/dusk-1600.webp" srcset="/assets/hd/dusk-960.webp 960w, /assets/hd/dusk-1600.webp 1600w, /assets/hd/dusk-2880.webp 2880w" sizes="100vw" width="1600" height="900" alt="" fetchpriority="high"></picture>
  <div class="wrap">
   <div class="top">
-   <div><b>Daniel Brewer, REALTOR®</b><span>Keller Williams Realty</span></div>
+   <a class="who" href="/"><b>Daniel Brewer, REALTOR®</b><span>Keller Williams Realty</span></a>
    <a class="tel" href="tel:+17372840666" aria-label="Call 737-284-0666">737-284-0666</a>
   </div>
   <div class="first">
@@ -237,7 +244,7 @@ footer{background:var(--night);color:#d9d3ea;font-size:.925rem;padding:3rem 0 7r
  </div></div></section>
 
 <section id="about" class="later"><div class="wrap me">
- <img src="https://brewerhouses.com/assets/img/portrait.webp" alt="Daniel Brewer" width="640" height="640" loading="lazy" decoding="async">
+ <img src="/assets/img/portrait.webp" alt="Daniel Brewer" width="640" height="640" loading="lazy" decoding="async">
  <div><h2>I read every request myself</h2>
   <p>I'm Daniel Brewer. I help people buy, sell, lease, and invest in Austin, in homes and in commercial property. You get straight answers and clear numbers, and I tell you what I would do in your place.</p>
   <p>Keller Williams Realty, 1801 S MoPac Expy, Austin. TREC license 667590.</p>
@@ -284,7 +291,7 @@ const OFFERS={
  invest:['invest','','Austin income property, with clear math'],
  commercial:['commercial','Commercial lease vs. buy analysis','Lease or buy your space? See the math']};
 OFFERS.value=OFFERS.worth; OFFERS.cre=OFFERS.commercial;
-const drive=id=>'https://drive.google.com/file/d/'+id+'/view';
+const drive=id=>'/guides/'+id+'.pdf';
 /* These skip the quiz. ask: a message is needed. guide: [button text, file] opens on the last screen. */
 const ask=(goal,note,h1)=>({goal,note,h1,ask:true}), guide=(goal,note,id)=>({goal,note,h1:note,guide:['Open the guide',drive(id)]});
 const DIRECT={
@@ -292,13 +299,13 @@ const DIRECT={
  pheasant:ask('commercial','Listing: 15303 Pheasant Ln','Ask about 15303 Pheasant Ln'),
  fortsumter:ask('buy','Listing: 8102 Fort Sumter Rd','Ask about 8102 Fort Sumter Rd'),
  willow:ask('commercial','Listing: 3615 Willow Springs Rd','Ask about 3615 Willow Springs Rd'),
- tax:guide('explore','Property tax protest checklist','17neZq8urgq84tg6mxEZNjeA_TXSykJjN'),
- movelist:guide('buy','Austin move checklist','1h5vTq2EYkfylhOOCit6K0RxX9XPX4gnL'),
- renewal:guide('commercial','Commercial lease renewal checklist','1E5-BEgiJrz4bEJTDDu3f5j9Mipbn7VGP'),
- leasebuy:guide('commercial','Lease vs. buy worksheet','10sjOAemHRk96812GK7ksQpHKAfuvtExF'),
- caprate:guide('invest','Cap rate worksheet','1DPfycsJuLGD7RLXltm3DE7xPWwBsy3Xs'),
- exchange:guide('invest','1031 exchange questions','1CWVtSysbouyAfUsQ_qZ70DXvL9GpfG25'),
- coast:guide('buy','Texas coast buyer checklist','1C4fTxvK0O7cs4yl66XtU1CQUY2qu9S5B')};
+ tax:guide('explore','Property tax protest checklist','tax-protest-prep-checklist'),
+ movelist:guide('buy','Austin move checklist','austin-move-checklist'),
+ renewal:guide('commercial','Commercial lease renewal checklist','commercial-lease-renewal-checklist'),
+ leasebuy:guide('commercial','Lease vs. buy worksheet','lease-vs-buy-worksheet'),
+ caprate:guide('invest','Cap rate worksheet','cap-rate-worksheet'),
+ exchange:guide('invest','1031 exchange questions','1031-exchange-question-list'),
+ coast:guide('buy','Texas coast buyer checklist','texas-coast-buyer-checklist')};
 const file=(k,t)=>[t,DIRECT[k].guide[1]], MOVE=file('movelist','Open the Austin move checklist');
 const GUIDE={buy:MOVE,both:MOVE,sell:file('tax','Open the tax protest checklist'),explore:MOVE,invest:file('caprate','Open the cap rate worksheet'),commercial:file('leasebuy','Open the lease or buy worksheet')};
 
@@ -421,7 +428,7 @@ function done(first,best){
 }
 
 /* ---- monthly cost ---- */
-const PARTS=[['Principal and interest, 30 years','#ffb35e'],['Property tax','#e8708a'],['Home insurance','#a99bff'],['Mortgage insurance','#6fd0c2']];
+const PARTS=[['Principal and interest, 30 years','#ffb98f'],['Property tax','#7fc4b4'],['Home insurance','#8fb4ff'],['Mortgage insurance','#e3d08a']];
 $('split').innerHTML=PARTS.map(p=>`<i style="background:${p[1]}"></i>`).join('');
 $('parts').innerHTML=PARTS.map(p=>`<li><i style="background:${p[1]}"></i>${p[0]}<b></b></li>`).join('');
 const bars=[...$('split').children], cells=[...$('parts').querySelectorAll('b')], usd=n=>'$'+Math.round(n).toLocaleString('en-US');
@@ -439,52 +446,7 @@ cost();
 /* ---- phone bar: shows only when the questions are off screen ---- */
 new IntersectionObserver(([e])=>$('dock').classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)).observe(form);
 
-/* ---- the bats: one static vertex buffer, all motion in the vertex shader, 2 draw calls a frame ---- */
 var scene={burst(){}};
-function startScene(){
- const cv=$('bats'),gl=cv.getContext('webgl',{alpha:true,antialias:true,powerPreference:'low-power'}); if(!gl) return;
- const BATS=520,EXTRA=180,STARS=90, VS=`
-attribute vec3 p;attribute vec4 s;uniform float t,b;uniform mediump float m;uniform vec2 r;uniform float g,q;varying float a;
-void main(){
- if(m>.5){vec2 c=vec2(s.x,s.y*.5)*r;a=(.35+.55*sin(t*(.6+s.z)+s.w*40.))*(1.-s.y);gl_PointSize=(1.+1.6*s.z)*q;gl_Position=vec4(c.x/r.x*2.-1.,1.-c.y/r.y*2.,0,1);return;}
- bool x=s.w>1.;float w=x?s.w-2.:s.w;float k=x?(b-s.y*1.3)/(3.2+s.x*2.):fract(t/(11.+7.*s.x)+s.y);
- if(k<0.||k>1.){gl_Position=vec4(2,2,2,1);a=0.;return;}
- float W=r.x,z=6.2832;
- float home=W*(.5+(s.z-.5)*min(.9,900./W)),stream=W*.5+sin(k*7.+w*z)*W*.07,far=W*(.5+(w-.5)*1.5);
- float cx=mix(mix(home,stream,smoothstep(0.,.3,k)),far,smoothstep(.25,1.,k));
- float cy=mix(g,-40.,pow(k,1.15))+sin(k*19.+s.x*z)*13.;
- float size=(4.5+7.*s.x)*mix(.55,1.35,k),flap=sin(t*(17.+9.*s.z)+s.y*z*9.);
- vec2 v=p.xy*size;v.x*=1.-.25*abs(flap)*p.z;v.y-=flap*p.z*size*.75;
- float n=sin(k*7.+w*z)*.35;v=mat2(cos(n),sin(n),-sin(n),cos(n))*v;
- a=smoothstep(0.,.05,k)*(1.-smoothstep(.86,1.,k))*mix(1.,.5,smoothstep(.2,.5,k));
- gl_Position=vec4((cx+v.x)/W*2.-1.,1.-(cy+v.y)/r.y*2.,0,1);}`,
- FS=`precision mediump float;uniform mediump float m;varying float a;void main(){if(m>.5){float d=1.-smoothstep(.2,.5,length(gl_PointCoord-.5));gl_FragColor=vec4(1,.95,.86,1)*max(a,0.)*d;}else gl_FragColor=vec4(.055,.03,.11,1)*a;}`;
- const sh=(k,c)=>{ const x=gl.createShader(k); gl.shaderSource(x,c); gl.compileShader(x); return x; };
- const pr=gl.createProgram(); gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS)); gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS)); gl.linkProgram(pr); if(!gl.getProgramParameter(pr,gl.LINK_STATUS)) return; gl.useProgram(pr);
- /* one bat = body + 2 wings of 2 triangles; third number is how much the point flaps */
- const half=[[0,-.2,0],[.75,-.45,.55],[.45,.2,.3],[.75,-.45,.55],[1.5,.05,1],[.45,.2,.3]],shape=[[-.16,-.42,0],[.16,-.42,0],[0,.5,0],...half,...half.map(([x,y,z])=>[-x,y,z])],V=shape.length;
- const R=Math.random,out=[]; for(let i=0;i<BATS+EXTRA;i++){ const s=[R(),R(),R(),R()+(i<BATS?0:2)]; for(const v of shape) out.push(...v,...s); } for(let i=0;i<STARS;i++) out.push(0,0,0,R(),R(),R(),R());
- gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(out),gl.STATIC_DRAW);
- ['p','s'].forEach((n,i)=>{ const l=gl.getAttribLocation(pr,n); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l,i?4:3,gl.FLOAT,false,28,i?12:0); });
- const U={}; for(const n of 'tbmrgq') U[n]=gl.getUniformLocation(pr,n);
- gl.enable(gl.BLEND); gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
- let q=Math.min(devicePixelRatio||1,2),count=innerWidth<700?230:420,raf=0,on=false,last=0,clock=20,hit=-99,slow=0,seen=0;
- function size(){ const w=cv.clientWidth,h=cv.clientHeight,sk=document.querySelector('.sky').clientHeight; cv.width=w*q; cv.height=h*q; gl.viewport(0,0,cv.width,cv.height); gl.uniform2f(U.r,w,h); gl.uniform1f(U.q,q); gl.uniform1f(U.g,h-Math.max(w/1440,sk/360)*66); draw(); }
- function draw(){ gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(U.t,clock); gl.uniform1f(U.b,clock-hit);
-  gl.uniform1f(U.m,1); gl.drawArrays(gl.POINTS,(BATS+EXTRA)*V,STARS); gl.uniform1f(U.m,0); gl.drawArrays(gl.TRIANGLES,(BATS-count)*V,(count+(clock-hit<8?EXTRA:0))*V); }
- function frame(now){ raf=requestAnimationFrame(frame); const dt=last?now-last:16; last=now; clock+=Math.min(dt,50)/1000;
-  /* slow device: lower the resolution first, then the number of bats */
-  seen++; if(dt>24) slow++; if(seen===90){ if(slow>40){ if(q>1) { q=1; size(); } else count=Math.max(110,count>>1); } seen=slow=0; }
-  draw(); }
- const run=()=>{ const go=on&&!document.hidden&&!calm; if(go&&!raf){ last=0; raf=requestAnimationFrame(frame); } else if(!go&&raf){ cancelAnimationFrame(raf); raf=0; } cv.dataset.running=!!raf; };
- cv.addEventListener('webglcontextlost',()=>{ cancelAnimationFrame(raf); raf=0; on=false; seer.disconnect(); cv.hidden=true; scene.burst=()=>{}; });
- new ResizeObserver(size).observe(cv);
- const seer=new IntersectionObserver(([e])=>{ on=e.intersectionRatio>0; run(); },{threshold:[0,.01]}); seer.observe(cv);
- document.addEventListener('visibilitychange',run);
- scene.burst=()=>{ if(!calm) hit=clock; };
-}
-const later=window.requestIdleCallback||(f=>setTimeout(f,200)); // first paint and first tap never wait for graphics
-addEventListener('load',()=>later(startScene));
 }
 </script>
 </body>

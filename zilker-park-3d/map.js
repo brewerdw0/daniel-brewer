@@ -402,7 +402,7 @@ function drawProfile(zline,xmark){const w=prof.width,h=prof.height;pg.setTransfo
   pg.fillStyle=ink;pg.globalAlpha=.12;pg.beginPath();pg.moveTo(0,h);pts.forEach((v,i)=>pg.lineTo(X(i),Y(v)));pg.lineTo(w,h);pg.fill();
   pg.globalAlpha=.5;pg.fillStyle="#3aa0ff";pts.forEach((v,i)=>{if(wet[i])pg.fillRect(X(i),Y(v)-2*dpr,w/n+1,4*dpr)});
   pg.globalAlpha=.9;pg.strokeStyle=ink;pg.lineWidth=1.2*dpr;pg.beginPath();pts.forEach((v,i)=>i?pg.lineTo(X(i),Y(v)):pg.moveTo(X(i),Y(v)));pg.stroke();
-  pg.globalAlpha=.7;pg.font=`${9*dpr}px Menlo,monospace`;pg.fillStyle=ink;pg.fillText("SECTION A—A′  W ⟶ E",4*dpr,11*dpr);pg.textAlign="right";pg.fillText(`${toFt(top)} FT`,w-4*dpr,11*dpr);pg.textAlign="left";
+  pg.globalAlpha=.7;pg.font=`${13*dpr}px Jost,sans-serif`;pg.globalAlpha=.9;pg.fillStyle=ink;pg.fillText("West to east here",2*dpr,14*dpr);pg.textAlign="right";pg.fillText(`${toFt(top)} ft`,w-2*dpr,14*dpr);pg.textAlign="left";
   if(xmark!=null){const i=(xmark+E)/(2*E)*n;pg.globalAlpha=1;pg.strokeStyle=acc;pg.lineWidth=1.5*dpr;pg.beginPath();pg.moveTo(X(i),12*dpr);pg.lineTo(X(i),h);pg.stroke();pg.fillStyle=acc;pg.beginPath();pg.arc(X(i),Y(pts[Math.round(clamp(i,0,n))]),3*dpr,0,7);pg.fill()}pg.globalAlpha=1}
 
 /* ---------- Frame ---------- */
@@ -928,7 +928,7 @@ function drawMini(dt){if(!nv.map||!mc.width)return;const w=mc.width,g=mg,c=S.cam
   const q=corner(4);g.fillStyle="rgba(255,255,255,.16)";g.strokeStyle=dark?"#ffb35c":"#d9480f";g.lineWidth=1.6*k;g.lineJoin="round";g.beginPath();q.forEach((p,i)=>i?g.lineTo(X(p[0]),X(p[1])):g.moveTo(X(p[0]),X(p[1])));g.closePath();g.fill();g.stroke();
   /* you are here: a dart that points where the camera looks */
   g.save();g.translate(X(c.tx),X(c.tz));g.rotate(-c.yaw);g.fillStyle="#fff";g.strokeStyle="#111";g.lineWidth=1.2*k;g.beginPath();g.moveTo(0,-7*k);g.lineTo(4.5*k,5*k);g.lineTo(0,2.5*k);g.lineTo(-4.5*k,5*k);g.closePath();g.fill();g.stroke();g.restore();
-  g.fillStyle=dark?"#dcecff":"#1d2a22";g.font=`600 ${9*k}px Menlo,monospace`;g.textAlign="right";g.fillText("N ↑",w-6*k,13*k);g.textAlign="left";
+  g.fillStyle=dark?"#dcecff":"#1d2a22";g.font=`600 ${13*k}px Jost,sans-serif`;g.textAlign="right";g.fillText("N ↑",w-6*k,13*k);g.textAlign="left";
   lbl.textContent=nv.hover?nv.hover.n:zn?(zn.track?"He is on the train line":"Search zone marked"):hunt()?(w<300?"Tap to jump":"Tap the map to jump"):"Map"}
 const mapPt=e=>{const r=mapEl.getBoundingClientRect();return [clamp((e.clientX-r.left)/r.width,0,1)*TX-E,clamp((e.clientY-r.top)/r.height,0,1)*TX-E]};
 const nearPlace=(x,z,R)=>{let b=null,bd=R;PLACES.forEach(p=>{const d=Math.hypot(p.x-x,p.z-z);if(d<bd){bd=d;b=p}});return b};

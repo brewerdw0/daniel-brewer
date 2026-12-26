@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="preload" href="zdata.js?v=2def48f59e" as="script">
-<meta name="theme-color" content="#06172c">
+<meta name="theme-color" content="#e9eeeb">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[
 {"@type":"ListItem","position":1,"name":"Home","item":"https://brewerhouses.com/"},
@@ -141,17 +141,24 @@ body.site:not(.embed) #playLink{display:inline-flex;align-items:center;gap:10px;
 #playLink:hover{background:#ffcb74}#playLink:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 html.poe-on #playLink{display:none!important}
 </style>
+<link rel="stylesheet" href="map.css?v=55cf247606">
 </head>
 <body class="bp">
 <header id="sbar">
   <a class="b" href="../index.html"><strong>Daniel Brewer, REALTOR®</strong><span>Keller Williams Realty</span></a>
-  <nav aria-label="Site">
-    <a class="hide-s" href="../areas/austin.html">Austin area facts</a>
-    <a class="hide-s" href="../index.html">Home</a>
-    <a class="call" href="tel:+17372840666">Call<span class="num"> 737-284-0666</span></a>
+  <nav aria-label="Main">
+    <a class="hide-s m" href="../services/buyer-representation.html">Buy</a>
+    <a class="hide-s m" href="../services/home-listing-and-sale.html">Sell</a>
+    <a class="hide-s m" href="../commercial/index.html">Commercial</a>
+    <a class="hide-s" href="../listings/index.html">Listings</a>
+    <a class="hide-s" href="../areas/austin.html">Austin facts</a>
+    <a class="hide-s" href="../games/index.html">Games</a>
+    <a class="s" href="../index.html">Home</a>
+    <a class="call" href="tel:+17372840666">Call<span class="num">&nbsp;737-284-0666</span></a>
+    <a class="cta" href="../home-value/index.html">Home value</a>
   </nav>
 </header>
-<footer id="sleg">Daniel Brewer, REALTOR®, Keller Williams Realty · TREC license 667590<span class="long"> · 1801 S. MoPac Expy, Suite 100, Austin, TX 78746</span> ·
+<footer id="sleg">Daniel Brewer, REALTOR®, Keller Williams Realty · TREC license 667590<span class="long"> · 1801 S MoPac Expy, Ste 101, Austin, TX 78746</span> ·
 <a href="https://brewerhouses.com/assets/docs/IABS-Keller-Williams-Realty-Daniel-Brewer.pdf" rel="noopener">TREC Information About Brokerage Services</a> ·
 <a href="https://www.trec.texas.gov/forms/consumer-protection-notice" rel="noopener">TREC Consumer Protection Notice</a> ·
 Equal Housing Opportunity · <span class="long">Terrain: USGS 3DEP lidar · </span>Map © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a><span class="long"> contributors</span> ·
@@ -159,8 +166,9 @@ Made with AI assistance<span class="long">. General information only. The game i
 <noscript><p style="position:fixed;top:70px;left:20px;right:20px;color:#fff">This 3D map of Zilker Park needs JavaScript and WebGL. See the <a href="../areas/austin.html" style="color:#c9a66b">Austin area facts</a> page.</p></noscript>
 
 <script>(function(q){if(window.SITE_PAGE)document.body.classList.add("site");if(/embed/.test(q))document.body.classList.add('embed');if(/clean/.test(q))document.body.classList.add('clean')})(location.search)</script>
+<script>(function(d){var f=d.getElementById("sleg");function s(){var h=d.getElementById("poeHud"),r=d.documentElement.style;r.setProperty("--foot",f.offsetHeight+"px");if(h&&h.offsetHeight)r.setProperty("--hud",h.getBoundingClientRect().bottom+"px")}s();new MutationObserver(function(){requestAnimationFrame(s);setTimeout(s,400)}).observe(d.documentElement,{attributes:true,attributeFilter:["class"]});addEventListener("resize",s);if(d.fonts)d.fonts.ready.then(s);addEventListener("load",s)})(document)</script>
 <div id="attr">Terrain: USGS 3DEP lidar · Map © OpenStreetMap contributors · Built with AI assistance</div>
-<div id="load">Surveying terrain…</div>
+<div id="load">Loading the park</div>
 <canvas id="gl"></canvas>
 <canvas id="ov"></canvas>
 <div id="pins"></div>
@@ -168,13 +176,13 @@ Made with AI assistance<span class="long">. General information only. The game i
 <div id="title" class="hud">
   <div class="k">Flow Studio · Terrain Study Nº 01</div>
   <h1>Zilker <i>Park</i></h1>
-  <div class="s">Austin, Texas · 30.267° N 97.773° W<br>About 350 acres on Barton Creek &amp; Lady Bird Lake (Colorado River)<br>USGS lidar terrain &amp; OpenStreetMap</div>
+  <div class="s">About 350 acres on Barton Creek and Lady Bird Lake, built from USGS laser-scan heights. Drag to turn it, scroll to zoom.</div>
   <a id="playLink" href="play/">Play the game: you are the dog</a>
 </div>
 
 <svg id="compass" class="hud" viewBox="-32 -32 64 64"><g id="cmp"><circle r="27" fill="none" stroke="currentColor" stroke-opacity=".35"/><circle r="20" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-dasharray="1 3"/><path d="M0-25 L5 0 L0 4 L-5 0Z" fill="var(--accent)"/><path d="M0 25 L5 0 L0-4 L-5 0Z" fill="currentColor" fill-opacity=".45"/><text y="-28.5" text-anchor="middle" font-size="7" fill="currentColor" font-family="Menlo">N</text></g></svg>
 
-<div id="legend" class="hud panel"><h3>Key plan</h3><div id="lgl"></div>
+<div id="legend" class="hud panel"><h3>Places</h3><div id="lgl"></div>
   <div id="plates"></div>
 </div>
 
@@ -188,7 +196,7 @@ Made with AI assistance<span class="long">. General information only. The game i
 </div>
 
 <div id="readout" class="hud panel">
-  <div class="row"><span>Probe</span><span id="rlat">—</span></div>
+  <div class="row"><span>Height here</span><span id="rlat">—</span></div>
   <div class="big" id="relev">—<small>ft</small></div>
   <div class="row"><span>Slope</span><span id="rslope">—</span></div>
   <div class="row"><span>Nearest</span><span id="rnear">—</span></div>
@@ -215,7 +223,7 @@ Made with AI assistance<span class="long">. General information only. The game i
 
 <script src="cast.js?v=3a6f586dad"></script>
 <script src="zdata.js?v=2def48f59e"></script>
-<script src="map.js?v=575b120408"></script>
+<script src="map.js?v=761da12664"></script>
 <script>/* cast.js decides whether the older hunt is offered. The code stays; only its button is switched off. */
 (function(c){if(!c||(c.enabled&&c.oldHunt))return;var b=document.getElementById("poeBtn");if(b){b.disabled=true;b.style.display="none"}
 if(!c.enabled)document.title="Zilker Park in 3D: interactive terrain map | Daniel Brewer, REALTOR®"})(window.CAST_CONFIG)</script>

@@ -102,24 +102,6 @@
     });
   }
 
-  /* Walk through the house: each room opens like a doorway. */
-  var walk = q('.walk');
-  if (walk && !calm) {
-    walk.classList.add('on');
-    var rooms = all('.walk-room'), R = rooms.length;
-    follow(walk, function (p) {
-      var x = p * (R - 1);
-      rooms.forEach(function (r, i) {
-        var im = r.firstElementChild, e = i ? smooth(span(x, i - 0.62, i - 0.06)) : 1, out = clamp(x - i), hid = e < 0.002 || out > 0.96;
-        if (x > i - 2.2 && !im.src) { im.decoding = 'async'; im.src = im.dataset.src; }
-        r.style.visibility = hid ? 'hidden' : 'visible'; if (hid) { return; }
-        r.style.clipPath = e > 0.998 ? 'none' : 'inset(' + (26 * (1 - e)).toFixed(2) + '% ' + (42 * (1 - e)).toFixed(2) + '% ' + (16 * (1 - e)).toFixed(2) + '%)';
-        im.style.transform = 'scale(' + (1.12 - e * 0.12 + out * out * 0.7).toFixed(4) + ')'; im.style.objectPosition = (32 + clamp((x - i + 0.6) / 1.2) * 36).toFixed(1) + '% 50%';
-        r.lastElementChild.style.opacity = (i ? span(e, 0.7, 1) : 1) * (1 - span(out, 0.28, 0.45));
-      });
-    });
-  }
-
   /* A photo that is also a link grows into the next page's main photo. */
   d.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]'), im = a && a.querySelector('img'); if (!im || a.origin !== location.origin) { return; }
@@ -130,3 +112,8 @@
   all('[data-zoom]').forEach(function (b) { var near = false; b.addEventListener('click', function () { var r = q('.tract .relief'); if (r.relief) { near = !near; r.relief.go(near ? b.dataset.zoom.split(',').map(Number).concat([0.42, +r.dataset.view.split(',')[4]]) : null); r.relief.hold(false); b.textContent = near ? 'Farther' : 'Closer'; } }); });
   all('[data-strip]').forEach(function (b) { b.addEventListener('click', function () { var s = q('.strip'); s.scrollBy({ left: +b.dataset.strip * innerWidth * 0.7, behavior: calm ? 'auto' : 'smooth' }); }); });
 })();
+
+/* Area map: road names stay quiet while you read about the land, then come forward with the roads. */
+(() => { const s = document.querySelector('[data-lay]'); if (!s || !window.IntersectionObserver) return;
+  const o = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) s.classList.toggle('is-land', x.target.dataset.at === 'land'); }), { rootMargin: '-55% 0px -40% 0px' });
+  s.querySelectorAll('[data-at]').forEach(c => o.observe(c)); })();
