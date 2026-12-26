@@ -1,0 +1,11 @@
+/* the menu, phone bar and footer of the other pages; made by build-both/tools/gamesmenu.py */
+.site-nav a { min-width: 44px; text-align: center; } .site-nav a[aria-current] { background-size: 100% 1px; } .site-nav a[href^="tel:"] { white-space: nowrap; font-variant-numeric: lining-nums; }
+.site-nav .nav-cta { display: inline-flex; align-items: center; align-self: center; min-height: 44px; padding: 0 1.15rem; border-radius: 2px; background: var(--rust); color: #fff; font-weight: 500; white-space: nowrap; transition: background .2s; } .site-nav .nav-cta:hover { background: #93340f; }
+@media (min-width: 62rem) and (max-width: 78rem) { .site-nav { gap: .75rem; } .site-nav a { font-size: .95rem; min-width: 0; } .site-nav .nav-cta { padding: 0 .8rem; } }
+@media (max-width: 23rem) { .brand-name { font-size: 1.05rem; } .brand-broker { font-size: .85rem; } .header-row { gap: .5rem; } .site-header .menu-btn { padding-inline: .7rem; } }
+.menu nav a { font-size: clamp(2rem, min(9.4vw, 6.4svh), 3.2rem); } .menu nav.menu-more { margin-top: 1.2rem; border-top: 1px solid rgb(255 255 255 / .35); padding-top: .8rem; grid-template-columns: 1fr 1fr; gap: 0 1.2rem; } .menu nav.menu-more a { font: 500 1.15rem/1.2 var(--sans); padding: .85rem 0; }
+.mobile-bar { grid-template-columns: auto auto auto 1fr; } .mobile-bar button { display: flex; align-items: center; justify-content: center; min-height: 3.5rem; border: 0; background: none; color: #fff; font: 500 1.05rem var(--sans); cursor: pointer; } .mobile-bar :is(a, button):not(.primary) { padding: 0 1rem; border-right: 1px solid rgb(255 255 255 / .28); } .mobile-bar .primary { padding: 0 .4rem; text-align: center; line-height: 1.15; }
+@media (max-width: 24.4rem) { .mobile-bar :is(a, button) { font-size: 1rem; } .mobile-bar :is(a, button):not(.primary) { padding: 0 .72rem; } }
+@media (min-width: 62rem) { .footer-grid { grid-template-columns: 1.35fr 1.35fr 1fr; } .footer-grid > :first-child { grid-column: 1 / -1; } .footer-grid > :nth-child(2) ul, .footer-grid > :nth-child(3) ul { columns: 2; column-gap: 2rem; } }
+@media (min-width: 40rem) and (max-width: 61.99rem) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-grid > :first-child { grid-column: 1 / -1; } }
+@media (max-width: 39.99rem) { .footer-grid > :nth-child(2) ul, .footer-grid > :nth-child(3) ul { columns: 2; column-gap: 1.2rem; } }

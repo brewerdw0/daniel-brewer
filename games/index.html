@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="games.css">
+<link rel="stylesheet" href="menu.css">
 <script>if(/(^|\.)brewerhouses\.com$/.test(location.hostname)){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-KGM379RLNE';document.head.append(g)}else{var f0=window.fetch;window.fetch=function(u,o){return/script\.google\.com/.test(u)?Promise.resolve(new Response(JSON.stringify({ok:false,error:'Preview only: nothing was sent.'}))):f0.call(window,u,o)}}</script>
 <script src="../assets/analytics.js" defer></script>
 </head>
@@ -23,13 +24,12 @@
       <span class="brand-broker">Keller Williams Realty</span>
     </a>
     <nav class="site-nav" aria-label="Main">
-      <a href="../index.html#services">Services</a>
-      <a href="../index.html#areas">Areas</a>
-      <a href="../listings/index.html">Listings</a>
-      <a href="../guides/index.html">Guides</a>
+      <a href="../services/buyer-representation.html">Buy</a>
+      <a href="../services/home-listing-and-sale.html">Sell</a>
       <a href="../commercial/index.html">Commercial</a>
+      <a href="../listings/index.html">Listings</a>
+      <a href="../areas/index.html">Areas</a>
       <a href="../index.html#about">About</a>
-      <a href="../contact/index.html">Contact</a>
       <a href="tel:+17372840666">737-284-0666</a><a class="nav-cta" data-lead href="../home-value/?offer=worth">Home value</a>
     </nav>
     <button class="menu-btn open-menu" type="button" popovertarget="menu">Menu</button>
@@ -38,14 +38,19 @@
 <div class="menu on-dark" id="menu" popover>
   <div class="menu-top"><button class="menu-btn" type="button" popovertarget="menu" popovertargetaction="hide">Close</button></div>
   <nav aria-label="Menu">
-      <a href="../index.html#services">Services</a>
-      <a href="../index.html#areas">Areas</a>
-      <a href="../listings/index.html">Listings</a>
-      <a href="../guides/index.html">Guides</a>
+      <a href="../services/buyer-representation.html">Buy</a>
+      <a href="../services/home-listing-and-sale.html">Sell</a>
       <a href="../commercial/index.html">Commercial</a>
+      <a href="../listings/index.html">Listings</a>
+      <a href="../areas/index.html">Areas</a>
       <a href="../index.html#about">About</a>
-      <a href="../contact/index.html">Contact</a>
       <a data-lead href="../home-value/?offer=worth">Home value</a>
+  </nav>
+  <nav class="menu-more" aria-label="More pages">
+      <a href="../guides/index.html">Free guides</a>
+      <a href="../market/index.html">Market update</a>
+      <a href="../faq/index.html">Questions and answers</a>
+      <a href="../contact/index.html">Contact</a>
   </nav>
   <p class="menu-foot">Daniel Brewer, REALTOR®, Keller Williams Realty<br><a href="tel:+17372840666">Call 737-284-0666</a></p>
 </div>
@@ -89,22 +94,8 @@
         <p>Office: 1801 S MoPac Expy, Ste 101, Austin, TX 78746</p>
         <p>Serving Greater Austin and the Hill Country, including Austin, Southwest and South Austin, West Lake Hills, Rollingwood, Lakeway, Bee Cave, the Lake Travis area, Dripping Springs, Kyle, and Buda.</p>
       </div>
-      <div>
-        <p class="footer-h">Explore</p>
-        <ul class="footer-links">
-          <li><a href="../index.html#services">Services</a></li>
-          <li><a href="../index.html#areas">Areas</a></li>
-          <li><a href="../listings/index.html">Listings</a></li>
-          <li><a href="../commercial/index.html">Commercial space</a></li>
-          <li><a href="../guides/index.html">Free guides</a></li>
-          <li><a href="../market/index.html">Market update</a></li>
-          <li><a href="../faq/index.html">Questions and answers</a></li><li><a href="../kids/">Kids’ corner</a></li>
-          <li><a href="../contact/index.html">Contact</a></li>
-          <li><a href="../privacy/index.html">Privacy policy</a></li>
-          <li><a data-lead href="../home-value/?offer=worth">Home value range</a></li>
-          <li><a href="https://brewerhouses.kw.com/" rel="noopener">Search homes for sale</a></li>
-        </ul>
-      </div>
+      <div><p class="footer-h">Get help with</p><ul class="footer-links"><li><a href="../services/buyer-representation.html">Buy a home</a></li><li><a href="../services/home-listing-and-sale.html">Sell a home</a></li><li><a href="../services/land-and-lot-sales.html">Land and lots</a></li><li><a href="../services/investment-property.html">Investment property</a></li><li><a href="../services/commercial-tenant-representation.html">Lease business space</a></li><li><a href="../services/commercial-property-sales.html">Commercial property</a></li><li><a data-lead href="../home-value/?offer=worth">Home value range</a></li><li><a href="https://brewerhouses.kw.com/" rel=noopener>Search homes for sale</a></li></ul></div>
+      <div><p class="footer-h">Look around</p><ul class="footer-links"><li><a href="../listings/index.html">Current listings</a></li><li><a href="../areas/index.html">Nine areas</a></li><li><a href="../guides/index.html">Free guides</a></li><li><a href="../market/index.html">Market update</a></li><li><a href="../faq/index.html">Questions and answers</a></li><li><a href="../kids/">Kids’ corner</a></li><li><a href="../contact/index.html">Contact</a></li><li><a href="../privacy/index.html">Privacy policy</a></li></ul></div>
       <div>
         <p class="footer-h">Follow</p>
         <ul class="footer-links social">
@@ -127,6 +118,8 @@
   </div>
 </footer>
 <nav class="mobile-bar" aria-label="Quick contact">
+  <button type="button" popovertarget="menu">Menu</button>
+  <a href="../listings/index.html">Listings</a>
   <a href="tel:+17372840666">Call</a>
   <a class="primary" data-lead href="../home-value/?offer=worth">Home value</a>
 </nav>

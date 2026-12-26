@@ -60,7 +60,8 @@ a:hover { color: var(--rust); }
 .menu nav { display: grid; margin-top: 1rem; }
 .menu nav a { font: 500 clamp(2.2rem, 10vw, 3.4rem)/1.05 var(--serif); color: #fff; text-decoration: none; padding: .55rem 0; }
 .menu .menu-foot { margin-top: 1.5rem; font-size: 1rem; }
-.menu .menu-foot a { color: #fff; }
+.menu .menu-foot a { color: #fff; display: inline-flex; align-items: center; min-height: 44px; }
+.menu nav a[aria-current] { text-decoration: underline; text-decoration-color: #f5a585; text-decoration-thickness: 2px; text-underline-offset: .16em; }
 
 /* Buttons */
 .btn-row { display: flex; flex-wrap: wrap; gap: .75rem; margin: 2rem 0 0; max-width: none; }
