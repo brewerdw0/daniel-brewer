@@ -21,6 +21,7 @@
 
 ## Area guides
 
+- [All nine areas](https://brewerhouses.com/areas/): One page with all nine areas and what to check first in each.
 - [Austin](https://brewerhouses.com/areas/austin.html): Property kinds, terrain, creek and floodplain checks, and main roads.
 - [West Lake Hills and Rollingwood](https://brewerhouses.com/areas/west-lake-hills-and-rollingwood.html): Two separate cities west of downtown. Hill lots and city rules to check.
 - [Lakeway](https://brewerhouses.com/areas/lakeway.html): Lake Travis shore, lake level and flood checks, MUD and HOA costs.

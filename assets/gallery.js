@@ -3,9 +3,9 @@
    Photos listed in data-deep have the camera's full 6048 px in tiles, and only the tiles in view are loaded. Without JavaScript the links open the photo file. */
 (function () {
   'use strict';
-  var links = Array.prototype.slice.call(document.querySelectorAll('[data-gallery] a'));
-  if (!links.length) { return; }
-  var deep = (document.querySelector('[data-gallery]').getAttribute('data-deep') || '').split(',');
+  var sets = Array.prototype.slice.call(document.querySelectorAll('[data-gallery]')).map(function (g) { return { deep: (g.getAttribute('data-deep') || '').split(','), links: Array.prototype.slice.call(g.querySelectorAll('a')) }; }).filter(function (g) { return g.links.length; });
+  if (!sets.length) { return; }
+  var links = sets[0].links, deep = sets[0].deep;
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var at = 0, box, img, view, tiles, count, cap, say, opener, S = 1, X = 0, Y = 0, touch = [], start = null, last = 0, drew = 0, sharp = false;
 
@@ -81,23 +81,23 @@
     if (n === 2) { start.d = 0; return; }
     var dx = e.clientX - start.x, dy = e.clientY - start.y;
     if (e.type === 'pointerup' && !start.two) {
-      if (S === 1 && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { show(at + (dx < 0 ? 1 : -1)); }
+      if (S === 1 && links.length > 1 && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { show(at + (dx < 0 ? 1 : -1)); }
       else if (start.far < 8 && start.on && start.on.closest('.lb-view')) { if (e.timeStamp - last < 330) { zoom(S > 1 ? 1 : Math.min(most(), 3), e.clientX, e.clientY, true); last = 0; } else { last = e.timeStamp; } }
       else if (start.far < 8 && start.on === box && S === 1) { close(); }
     }
     start = null;
   }
+  function full(a) { return !sharp ? a.href : a.getAttribute('data-full') || a.href.replace(/\/f\/(\d+)\.jpg$/, '/x/$1.avif'); } /* full size where the browser can show it */
   function show(i) {
     at = (i + links.length) % links.length;
-    var a = links[at], t = a.querySelector('img');
+    var a = links[at], t = a.querySelector('img') || { alt: a.getAttribute('data-alt') || '' };
     sharp = Array.prototype.some.call(document.images, function (i) { return /\.avif$/.test(i.currentSrc); });
     tiles.textContent = ''; S = 1; place(false);
-    img.src = sharp ? a.href.replace(/\/f\/(\d+)\.jpg$/, '/x/$1.avif') : a.href; /* full size where the browser can show it */
-    img.alt = t ? t.alt : '';
-    cap.textContent = t ? t.alt : '';
-    count.textContent = (at + 1) + ' of ' + links.length;
+    img.src = full(a);
+    img.alt = cap.textContent = t.alt;
+    count.textContent = links.length > 1 ? (at + 1) + ' of ' + links.length : ''; box.classList.toggle('one', links.length < 2);
     var next = links[(at + 1) % links.length];
-    if (next) { new Image().src = sharp ? next.href.replace(/\/f\/(\d+)\.jpg$/, '/x/$1.avif') : next.href; }
+    if (next && next !== a) { new Image().src = full(next); }
   }
   function open(i, from) {
     if (!box) { build(); }
@@ -112,14 +112,15 @@
     document.documentElement.classList.remove('lb-lock');
     if (opener) { opener.focus(); }
   }
-  links.forEach(function (a, i) {
-    a.addEventListener('click', function (e) { e.preventDefault(); open(i, a); });
-  });
+  sets.forEach(function (g) { g.links.forEach(function (a, i) {
+    a.addEventListener('click', function (e) { e.preventDefault(); links = g.links; deep = g.deep; open(i, a); });
+  }); });
   document.addEventListener('keydown', function (e) {
     if (!box || !box.classList.contains('open')) { return; }
     var pan = { ArrowRight: [-90, 0], ArrowLeft: [90, 0], ArrowUp: [0, 90], ArrowDown: [0, -90] }[e.key];
     if (e.key === 'Escape') { if (S > 1) { zoom(1, null, null, true); } else { close(); } }
     else if (pan && S > 1) { e.preventDefault(); X += pan[0]; Y += pan[1]; place(true); }
+    else if (links.length < 2 && /^Arrow/.test(e.key)) { return; }
     else if (e.key === 'ArrowRight') { show(at + 1); }
     else if (e.key === 'ArrowLeft') { show(at - 1); }
     else if ((e.key === '+' || e.key === '=') && !e.metaKey && !e.ctrlKey) { zoom(S * 1.5, null, null, true); }
@@ -131,5 +132,5 @@
     }
   });
   var all = document.querySelector('[data-gallery-open]');
-  if (all) { all.addEventListener('click', function (e) { e.preventDefault(); open(0, all); }); }
+  if (all) { all.addEventListener('click', function (e) { e.preventDefault(); var g = sets[sets.length - 1]; links = g.links; deep = g.deep; open(0, all); }); }
 })();

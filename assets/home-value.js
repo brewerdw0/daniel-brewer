@@ -46,6 +46,10 @@
     if (pre) { addr.value = pre.slice(0, 200); }
   } catch (e0) {}
 
+  /* The address typed on the home page. It stays in this browser and is used once. */
+  var typed = '';
+  try { typed = window.sessionStorage.getItem('hvAddress') || ''; window.sessionStorage.removeItem('hvAddress'); } catch (e5) {}
+
   $('hv-next').addEventListener('click', function () {
     if (addr.value.trim().length < 5) { say('Please enter the home address.', true); addr.focus(); return; }
     step(2);
@@ -55,6 +59,7 @@
     if (e.key === 'Enter') { e.preventDefault(); $('hv-next').click(); }
   });
   $('hv-back').addEventListener('click', function () { step(1); });
+  if (typed) { addr.value = typed.slice(0, 200); step(2); say('Address: ' + addr.value); }
 
   function fallback(maybeSaved) {
     status.textContent = '';
