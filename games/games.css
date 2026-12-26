@@ -14,5 +14,6 @@
 .games code{overflow-wrap:anywhere;font-size:.85em}
 .note{padding:1rem 1.25rem;background:var(--surface);border:1px solid var(--line);border-radius:2px}
 .cols{display:grid;gap:1.5rem 3rem}.cols{margin-bottom:1.5rem}.how{max-width:62rem}
+.ph,html[data-os-found=phone] .pc{display:none}html[data-os-found=phone] .ph{display:block}
 .flip{display:inline-block;transform:scaleX(-1)}
 @media(min-width:48rem){.two,.cols{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}}
