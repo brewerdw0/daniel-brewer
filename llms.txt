@@ -34,14 +34,13 @@
 
 ## More pages
 
-- [Current listings](https://brewerhouses.com/listings/)
+- [Blueprints](https://brewerhouses.com/3d/): the drawing of three real properties becoming their photos, and every 3D example on the site
 - [Free real estate plan](https://brewerhouses.com/plan/): four short questions, then a written plan
 - [Request a home value range](https://brewerhouses.com/home-value/): a written range from recent sales. It is not an appraisal.
 - [Austin housing market update](https://brewerhouses.com/market/): monthly numbers from the Unlock MLS report
 - [Questions and answers](https://brewerhouses.com/faq/): option period, buyer agreements, seller's disclosure, MUD taxes
 - [Commercial space](https://brewerhouses.com/commercial/)
-- [Walk around in 3D](https://brewerhouses.com/3d/): every 3D model on the site in one place
-- [How to read a warehouse](https://brewerhouses.com/commercial/warehouse/): six numbers, shown on a full size 3D example building
+- [How to read a warehouse](https://brewerhouses.com/commercial/warehouse/): six numbers to ask for and how to measure them
 - [About Daniel](https://brewerhouses.com/about/)
 - [Free guides](https://brewerhouses.com/guides/)
 - [Contact](https://brewerhouses.com/contact/)

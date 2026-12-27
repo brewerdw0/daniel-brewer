@@ -26,6 +26,4 @@
   $('doors').addEventListener('click', function () { doors(v.open > .5 ? 0 : 1); }); $('roof').addEventListener('click', function () { var on = $('roof').getAttribute('aria-pressed') !== 'true'; $('roof').setAttribute('aria-pressed', String(on)); v.roof(!on); label(); });
   $('hour').value = data.light.hour; $('hour').addEventListener('input', function (e) { v.light(+e.target.value); }); $('hour').addEventListener('change', function () { v.relight(); });
   $('weight').textContent = data.megabytes + ' MB download'; $('open').hidden = false;
-  /* computers start on their own once the page has settled; phones and slow lines wait to be asked */
-  var c = navigator.connection || {}; if (matchMedia('(hover: hover) and (pointer: fine) and (min-width: 62rem)').matches && !c.saveData && !/2g|3g/.test(c.effectiveType || '') && !/[?&]wait/.test(location.search)) { addEventListener('load', function () { setTimeout(boot, 500); }); }
 })();

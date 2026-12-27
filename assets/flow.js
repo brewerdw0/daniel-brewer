@@ -12,7 +12,7 @@
     function load() { if (v.src) { return; } var av = v.canPlayType('video/mp4; codecs="av01.0.08M.08"') === 'probably'; v.src = st.dataset.bp + (box.matches ? '-sq' : '-wide') + (av ? '.av1.mp4' : '.mp4'); v.preload = 'auto'; v.load(); }
     v.addEventListener('error', function () { if (/\.av1\.mp4$/.test(v.src)) { v.src = v.src.replace('.av1.mp4', '.mp4'); v.load(); if (!v.dataset.idle) { play(); } } else { bad = true; st.classList.remove('on', 'run', 'roll'); } });
     function state(s) { st.classList.toggle('run', s !== 'end'); st.classList.toggle('roll', s === 'play' || s === 'drag' || s === 'end'); st.classList.toggle('done', s === 'end'); b.textContent = s === 'play' ? 'Pause' : s === 'end' ? 'Play again' : 'Play'; }
-    function say() { var k = r.value / 1000; r.setAttribute('aria-valuetext', k < .02 ? 'Drawing' : k > .98 ? 'Building' : 'Drawing to building, ' + Math.round(k * 100) + ' percent'); }
+    function say() { var k = r.value / 1000; r.setAttribute('aria-valuetext', k < .02 ? 'Drawing' : k > .98 ? 'Photo' : 'Drawing to photo, ' + Math.round(k * 100) + ' percent'); }
     function tick() { raf = 0; if (v.paused || v.ended) { return; } r.value = v.currentTime / v.duration * 1000; raf = requestAnimationFrame(tick); }
     function play() { load(); delete v.dataset.idle; if (v.ended || r.value > 990) { v.currentTime = 0; r.value = 0; } var p = v.play(); if (p) { p.then(function () { state('play'); if (!raf) { tick(); } }, function () { if (!bad && v.paused) { v.dataset.idle = 1; state(r.value > 10 ? 'drag' : 'start'); } }); } }
     v.addEventListener('ended', function () { r.value = 1000; say(); state('end'); });
@@ -24,7 +24,7 @@
     r.addEventListener('change', function () { delete v.dataset.drag; });
     new IntersectionObserver(function (e) { if (!e[e.length - 1].isIntersecting && !v.paused) { v.pause(); } }).observe(st);
     if (calm) { return; }
-    new IntersectionObserver(function (e) { if (e[e.length - 1].isIntersecting && !save) { load(); } }, { rootMargin: '90% 0px' }).observe(st);
+    new IntersectionObserver(function (e) { if (e[e.length - 1].isIntersecting && !save) { load(); } }, { rootMargin: '30% 0px' }).observe(st);
     new IntersectionObserver(function (e) { var x = e[e.length - 1]; if (x.isIntersecting && !seen && !save) { seen = true; play(); } }, { threshold: .55 }).observe(st);
   });
 
