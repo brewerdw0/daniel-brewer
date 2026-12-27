@@ -3,13 +3,16 @@
    carries a camera or wears the photographer's shirt, so they never count as lookalikes. */
 import * as THREE from "three";
 import { F, world, rng, pip, lerp, LAKE_Y, POOL_Y, POOL_LAWN, LM } from "./data.js";
-import { mat } from "./common.js";
+import { mat, U } from "./common.js"; import { ITEMS } from "./items.js";
 import { DAY, treeUp } from "./clock.js";
 import { randomPerson, P, FLAG, LOOKS, bit } from "./people.js";
 const PI = Math.PI;
 /* ---------- things they bring ---------- */
-export class Bag { constructor() { this.p = []; this.n = []; this.c = []; this.i = []; }
-  add(g, col, part = 0) { const b = this.p.length / 3, P2 = g.attributes.position, N = g.attributes.normal; for (let i = 0; i < P2.count; i++) { this.p.push(P2.getX(i), P2.getY(i), P2.getZ(i)); this.n.push(N.getX(i), N.getY(i), N.getZ(i)); this.c.push(...(col || [-1, 0, 0]), part); } const I = g.index; for (let i = 0; i < I.count; i++) this.i.push(b + I.getX(i)); return this; }
+export class Bag { constructor() { this.p = []; this.n = []; this.c = []; this.i = []; this.t = []; this.layer = -1; this.uv = null; this.how = 0; }
+  /* the surface for what is added next: a square of items.webp, how a point finds its place on it, how it takes color. No arguments: plain color again */
+  tx(layer = -1, uv = null, how = 0) { this.layer = layer; this.uv = uv; this.how = how; return this; }
+  map(uv) { this.uv = uv; return this; }
+  add(g, col, part = 0) { const b = this.p.length / 3, P2 = g.attributes.position, N = g.attributes.normal; for (let i = 0; i < P2.count; i++) { this.p.push(P2.getX(i), P2.getY(i), P2.getZ(i)); this.n.push(N.getX(i), N.getY(i), N.getZ(i)); this.c.push(...(col || [-1, 0, 0]), part); const q = this.uv && this.uv(P2.getX(i), P2.getY(i), P2.getZ(i), N.getX(i), N.getY(i), N.getZ(i)); this.t.push(q ? q[0] : 0, q ? q[1] : 0, this.layer, this.how); } const I = g.index; for (let i = 0; i < I.count; i++) this.i.push(b + I.getX(i)); return this; }
   box(x, y, z, a, b, c, col, part, rx = 0, rz = 0) { return this.add(new THREE.BoxGeometry(a, b, c).rotateX(rx).rotateZ(rz).translate(x, y, z), col, part); }
   /* a tapering tube along a path in the yz plane: [y, z, half width, half thickness, x offset] */
   path(x, pts, seg, col, part) { if (this.sub > 1) { /* round the tube: more rings along it, more sides around it */ const o = [], S = this.sub, n = pts.length; for (let i = 0; i < n - 1; i++) { const a = pts[Math.max(0, i - 1)], b = pts[i], c = pts[i + 1], d = pts[Math.min(n - 1, i + 2)]; for (let k = 0; k < S; k++) { const t = k / S; o.push([0, 1, 2, 3, 4].map(j => { const A = a[j] || 0, B = b[j] || 0, C = c[j] || 0, D = d[j] || 0, q = .5 * (2 * B + (C - A) * t + (2 * A - 5 * B + 4 * C - D) * t * t + (3 * B - A - 3 * C + D) * t * t * t); return j === 2 || j === 3 ? Math.max(.002, q) : q; })); } } o.push(pts[n - 1].slice()); pts = o; seg = Math.round(seg * 1.6); }
@@ -55,11 +58,25 @@ void main(){vec3 p=position,n=normal;float part=aC.w,ph=iC.w;
  /* fur: the coat drawn again and again, each layer a little farther out and a little thinner */
  {float len=.015*furK*iA2.w*(1.-.55*smoothstep(.30,.05,position.y))*((part>5.5&&part<6.5)?mix(.5,.08,smoothstep(.36,.44,position.z)):1.)*(part>4.5&&part<5.5?1.5:1.);p+=n*uSh*len;p.y-=uSh*uSh*len*.45;p.z-=uSh*uSh*len*.5*smoothstep(.0,.6,iA2.x);}
 #endif
- float c=cos(iA.w),s=sin(iA.w);mat2 R=mat2(c,-s,s,c);p.xz=R*p.xz;n.xz=R*n.xz;vW=p+iA.xyz;vN=n;vL=vec3(position.yz,(aC.x<0.&&aC.x>-1.5)?1.:0.);
+ float c=cos(iA.w),s=sin(iA.w);mat2 R=mat2(c,-s,s,c);p.xz=R*p.xz;n.xz=R*n.xz;vW=p+iA.xyz;vN=n;
+#ifdef DRAPE
+ {/* cloth lies on the slope under it, not level over it */float g0=hAt(iA.xz),e=.25,gx=hAt(vW.xz+vec2(e,0.))-hAt(vW.xz-vec2(e,0.)),gz=hAt(vW.xz+vec2(0.,e))-hAt(vW.xz-vec2(0.,e));if(abs(g0-iA.y)<.3){vW.y+=hAt(vW.xz)-g0;vN=normalize(vN-vec3(gx,0.,gz)*(.5/e)*vN.y);}}
+#endif
+vL=vec3(position.yz,(aC.x<0.&&aC.x>-1.5)?1.:0.);
 #ifdef DOG
  vX=position.x;vB=bid;
 #endif
-vC=aC.x<0.?iC.rgb:aC.rgb;vA=sat(.55+position.y*.6);gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.);
+vC=aC.x<0.?iC.rgb:aC.rgb;
+#ifdef TEX
+ vT=aT;{float m=floor(aT.w),k;
+#ifdef DRAPE
+ k=fract(iA.x*.731+iA.z*.377);
+#else
+ k=fract(dot(iC.rgb,vec3(3.1,34.6,11.7)));
+#endif
+ if(m>1.5&&m<2.5)vT.z+=floor(k*3.999);else if(m>2.5)vT.z+=floor(k*1.999);}
+#endif
+vA=sat(.55+position.y*.6);gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.);
 #ifdef DOG
  if(aC.x<-1.5){float bi=floor(iA3.w/16.+.01);vC=bi<.5?vec3(.55,.05,.04):bi<1.5?vec3(.04,.14,.50):bi<2.5?vec3(.05,.32,.10):bi<3.5?vec3(.62,.42,.03):bi<4.5?vec3(.60,.10,.30):vec3(.03,.03,.035);if(bi>5.5)gl_Position=vec4(2.,2.,2.,1.);}
 #endif
@@ -71,40 +88,46 @@ const FS = `varying vec3 vW,vN,vC,vL;varying float vA;void main(){
 #ifdef SHADOW
 gl_FragColor=vec4(1.);
 #else
-if(vW.y<uClipY)discard;vec3 n=normalize(vN);vec3 I=normalize(vW-cameraPosition);if(dot(n,I)>0.)n=-n;vec3 a=vC;
+if(vW.y<uClipY)discard;vec3 n=normalize(vN);vec3 I=normalize(vW-cameraPosition);if(dot(n,I)>0.)n=-n;vec3 a=vC;float gl=0.;
+#ifdef TEX
+{/* the real surface: its color, and small relief read from its light and dark */vec3 t=texture(tItem,vec3(vT.xy,floor(max(vT.z,0.)+.5))).rgb;float hh=dot(t,vec3(.333)),m=floor(vT.w);gl=fract(vT.w);vec3 dx=dFdx(vW),dy=dFdy(vW),r1=cross(dy,n),r2=cross(n,dx);float det=dot(dx,r1),hx=dFdx(hh),hy=dFdy(hh),nr=1.-smoothstep(4.,16.,distance(vW,cameraPosition));
+if(vT.z>-.5){float wh=min(t.r,min(t.g,t.b))/max(max(t.r,max(t.g,t.b)),.01);a=m>.5&&m<1.5?mix(vC*hh*2.6,t*.8,smoothstep(.45,.8,wh)):t*vC*.88;vec3 b=abs(det)*n-sign(det)*(hx*r1+hy*r2)*.006*nr*(m>1.5?.5:1.);if(dot(b,b)>0.)n=normalize(b);}}
+#endif
 #ifdef SHELL
  {vec2 fu=vec2(vL.y+vX*.37,vL.x+vX*.71)*9.;float st=texture(tNoise,fu).r*.55+texture(tNoise,fu*2.7+.4).g*.45;if(st<.26+uSh*.46)discard;a*=.70+.42*uSh;}
-#endif
-#ifdef CLOTH
-vec2 q=abs(fract(vW.xz*2.2)-.5);a*=mix(1.,.55,step(.25,q.x)*.5+step(.25,q.y)*.5);
 #endif
 #ifdef DOG
 if(vL.z>.5){{/* markings by breed */float pb=floor(vB+.5),py=vL.x,pz=vL.y;vec3 wh=vec3(.60,.58,.54),bk=vec3(.035,.03,.03);if(pb==4.){float sp=smoothstep(.66,.70,texture(tNoise,vec2(pz+vX*.8,py)*2.6).r)+smoothstep(.70,.74,texture(tNoise,vec2(pz*1.3-vX,py+.3)*4.3).g);a=mix(wh,a,sat(sp));}else if(pb==1.||pb==5.){float w=smoothstep(.20,.12,py)+smoothstep(.12,.22,pz)*smoothstep(.56,.44,py)+smoothstep(.040,.018,abs(vX))*smoothstep(.40,.47,pz)+smoothstep(.70,.76,py)*step(pz,-.3);a=mix(a,wh,sat(w));}else if(pb==3.){float w=smoothstep(.50,.40,py)+smoothstep(.44,.50,pz)*smoothstep(.79,.72,py)+smoothstep(.030,.012,abs(vX))*smoothstep(.40,.46,pz);a=mix(a,wh,sat(w));}else if(pb==6.){float sd=smoothstep(.42,.50,py)*smoothstep(.26,.12,pz)+smoothstep(.50,.56,pz)*smoothstep(.72,.64,py)*.8;a=mix(a,bk,sat(sd)*.9);}}/* coat: strands, a paler chest and muzzle, darker ears and back */float f=texture(tNoise,vL.yx*vec2(1.6,4.5)).b*.55+texture(tNoise,vL.yx*vec2(.9,2.6)).g*.9;a*=.36+.92*f;a*=.90+.22*texture(tNoise,vL.yx*vec2(7.,19.)).r;a=mix(a,min(a*1.7+.02,vec3(.62)),smoothstep(.44,.36,vL.x)*.45+smoothstep(.50,.56,vL.y)*.35);a*=1.-.22*smoothstep(.50,.58,vL.x)*step(vL.y,.24);n=normalize(n+(f-.7)*vec3(.35,.2,.35));}
 #endif
-float k,sv=liveShadow(vW+n*.03+uSun*.03,gl_FragCoord.xy,k);sv=mix(bakedSun(vW),sv,k);vec3 c=a*(uSunCol*sat(dot(n,uSun)*.9+.1)*sv+ambient(n,skyOcc(vW)*vA));vec3 H=normalize(uSun-I);c+=uSunCol*pow(max(dot(n,H),0.),50.)*.12*sv;
+float k,sv=liveShadow(vW+n*.03+uSun*.03,gl_FragCoord.xy,k);sv=mix(bakedSun(vW),sv,k);vec3 c=a*(uSunCol*sat(dot(n,uSun)*.9+.1)*sv+ambient(n,skyOcc(vW)*vA));vec3 H=normalize(uSun-I);c+=uSunCol*pow(max(dot(n,H),0.),50.)*.12*sv;if(gl>0.){float F=.04+.96*pow(1.-max(dot(n,-I),0.),5.);vec3 rr=reflect(I,n);rr.y=abs(rr.y);c+=gl*(uSunCol*pow(max(dot(n,H),0.),160.)*.55*sv+skyGrad(rr)*F*.8*skyOcc(vW));}
 {/* edge light: sky on every rim, sun through the fur when it is behind */float fr=pow(1.-max(dot(n,-I),0.),3.);c+=fr*(ambient(n,1.)*.6+uSunCol*(.04+.42*pow(sat(dot(I,uSun)),3.))*sv)*(a*2.6+.05);}
 #ifdef LOOT
 {float lf=sat((distance(vW,cameraPosition)-9.)/30.);c=max(c,a*mix(.40,1.1,lf))+a*mix(.05,.35,lf);}
+#endif
+#ifdef SHEER
+/* thin nylon: the sun glows through from the other side */c+=a*(uSunCol*(.16+.42*abs(dot(n,uSun)))+uSkyAmb*.35)*sv;
 #endif
 gl_FragColor=vec4(haze(c,vW),1.);
 #endif
 }`;
 export function makeThing(kind, MAX) {
-  const b = MODELS[kind](), g = new THREE.InstancedBufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(b.p, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(b.n, 3)); g.setAttribute("aC", new THREE.Float32BufferAttribute(b.c, 4)); g.setIndex(b.i); const dog = kind === "dog", fur = dog ? makeThing.fur | 0 : 0, at = dog ? ["iA", "iC", "iA2", "iA3"] : ["iA", "iC"]; at.forEach(n => g.setAttribute(n, new THREE.InstancedBufferAttribute(new Float32Array(MAX * 4), 4).setUsage(THREE.DynamicDrawUsage))); g.instanceCount = 0;
-  const defs = dog ? "#define DOG\n" : kind === "blanket" ? "#define CLOTH\n" : /bird|goose|bat/.test(kind) ? "#define BIRD\n" : /taco|hotdog|melon|disc/.test(kind) ? "#define LOOT\n" : "", vs = (dog ? "attribute vec4 iA2;attribute vec4 iA3;varying float vX,vB;" : "") + VS, fs0 = (dog ? "varying float vX,vB;" : "") + FS, m = new THREE.Mesh(g, mat({ defs, vs, fs: fs0, side: THREE.DoubleSide })); m.userData.depth = mat({ defs: defs + "#define SHADOW\n", vs, fs: fs0, side: THREE.DoubleSide }); m.frustumCulled = false; m.layers.enable(2); if (!/blanket|towel/.test(kind)) m.layers.enable(1); m.name = kind; for (let i = 1; i <= fur; i++) { const s = new THREE.Mesh(g, mat({ defs: defs + "#define SHELL\n", vs: "uniform float uSh;" + vs, fs: "uniform float uSh;" + fs0, uniforms: { uSh: { value: i / fur } } })); s.frustumCulled = false; s.renderOrder = 1; m.add(s); }
+  const b = (ITEMS[kind] || MODELS[kind])(), g = new THREE.InstancedBufferGeometry(), tex = !!ITEMS[kind]; if (tex) g.setAttribute("aT", new THREE.Float32BufferAttribute(b.t, 4)); g.setAttribute("position", new THREE.Float32BufferAttribute(b.p, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(b.n, 3)); g.setAttribute("aC", new THREE.Float32BufferAttribute(b.c, 4)); g.setIndex(b.i); const dog = kind === "dog", fur = dog ? makeThing.fur | 0 : 0, at = dog ? ["iA", "iC", "iA2", "iA3"] : ["iA", "iC"]; at.forEach(n => g.setAttribute(n, new THREE.InstancedBufferAttribute(new Float32Array(MAX * 4), 4).setUsage(THREE.DynamicDrawUsage))); g.instanceCount = 0;
+  const defs = dog ? "#define DOG\n" : /bird|goose|bat/.test(kind) ? "#define BIRD\n" : (/taco|hotdog|melon|disc/.test(kind) ? "#define LOOT\n" : "") + (tex ? "#define TEX\n" : "") + (/blanket|towel/.test(kind) ? "#define DRAPE\n" : "") + (/kite/.test(kind) ? "#define SHEER\n" : ""), vs = (dog ? "attribute vec4 iA2;attribute vec4 iA3;varying float vX,vB;" : tex ? "attribute vec4 aT;varying vec4 vT;" : "") + VS, fs0 = (dog ? "varying float vX,vB;" : tex ? "uniform mediump sampler2DArray tItem;varying vec4 vT;" : "") + FS, m = new THREE.Mesh(g, mat({ defs, vs, fs: fs0, side: THREE.DoubleSide })); m.userData.depth = mat({ defs: defs + "#define SHADOW\n", vs, fs: fs0, side: THREE.DoubleSide }); m.frustumCulled = false; m.layers.enable(2); if (!/blanket|towel/.test(kind)) m.layers.enable(1); m.name = kind; for (let i = 1; i <= fur; i++) { const s = new THREE.Mesh(g, mat({ defs: defs + "#define SHELL\n", vs: "uniform float uSh;" + vs, fs: "uniform float uSh;" + fs0, uniforms: { uSh: { value: i / fur } } })); s.frustumCulled = false; s.renderOrder = 1; m.add(s); }
   return { m, list: [], MAX, fill(cam, fw, R) { let n = 0; const A = g.attributes.iA.array, C = g.attributes.iC.array, D = dog && g.attributes.iA2.array; for (const t of this.list) { if (n >= MAX || t.hide) continue; const dx = t.x - cam.position.x, dz = t.z - cam.position.z, d = Math.hypot(dx, dz); if (d > R || (d > 12 && dx * fw.x + dz * fw.z < d * .3)) continue; const o = n++ * 4; A[o] = t.x; A[o + 1] = t.y; A[o + 2] = t.z; A[o + 3] = t.yaw; C[o] = t.c[0]; C[o + 1] = t.c[1]; C[o + 2] = t.c[2]; C[o + 3] = t.phase || 0; if (D) { D[o] = t.move || 0; D[o + 1] = t.sit || 0; D[o + 2] = t.sniff || 0; D[o + 3] = (t.scale || 1) * (t.size || 1); const D3 = g.attributes.iA3.array; D3[o] = t.lean || 0; D3[o + 1] = t.air || 0; D3[o + 2] = t.sq || 0; D3[o + 3] = (t.breed | 0) + 16 * (t.band | 0); } } g.instanceCount = n; m.visible = n > 0; at.forEach(k => { g.attributes[k].needsUpdate = true; }); } };
 }
+/* one of these on its own, moved like any other object */
+export function soloThing(kind, col) { const t = makeThing(kind, 1), g = t.m.geometry; g.attributes.iA.array.set([0, 0, 0, 0]); g.attributes.iC.array.set([...col, 0]); g.instanceCount = 1; const mv = m => { m.vertexShader = m.vertexShader.replace("vW=p+iA.xyz;vN=n;", "vW=(modelMatrix*vec4(p,1.)).xyz;vN=mat3(modelMatrix)*n;"); }; mv(t.m.material); mv(t.m.userData.depth); return t.m; }
 const CLOTHC = [[.45, .06, .05], [.06, .16, .34], [.10, .28, .20], [.55, .42, .14], [.42, .40, .36], [.35, .10, .26]], GEARC = [[.62, .16, .03], [.04, .30, .34], [.60, .42, .03], [.45, .05, .06], [.10, .26, .08], [.66, .64, .58]], COAT = [[.30, .17, .07], [.045, .04, .04], [.50, .36, .18], [.55, .52, .46], [.18, .10, .06], [.22, .21, .20]];
 /* a way to follow: points with running length */
 const way = (P2, w, o) => { const L = [0]; for (let i = 1; i < P2.length; i++) L.push(L[i - 1] + Math.hypot(P2[i][0] - P2[i - 1][0], P2[i][1] - P2[i - 1][1])); return { P: P2, L, len: L[L.length - 1], w, o }; };
 function at(W, u, out) { const L = W.L; let a = 0, b = L.length - 1; while (b - a > 1) { const m = (a + b) >> 1; L[m] <= u ? a = m : b = m; } const k = (u - L[a]) / (L[b] - L[a] || 1), p = W.P[a], q = W.P[b], l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; out.x = lerp(p[0], q[0], k); out.z = lerp(p[1], q[1], k); out.dx = (q[0] - p[0]) / l; out.dz = (q[1] - p[1]) / l; return out; }
 export class Life {
   constructor(engine) {
-    this.e = engine; const k = this.k = { low: .72, mid: .85, high: 1 }[engine.q.name]; this.group = new THREE.Group(); this.things = {}; makeThing.fur = { low: 0, mid: 7, high: 14 }[engine.q.name]; for (const [n, m] of [["bike", 26], ["kayak", 26], ["sup", 16], ["dog", 41], ["blanket", 70], ["towel", 50], ["cooler", 50], ["disc", 12]]) { const t = this.things[n] = makeThing(n, m); this.group.add(t.m); } this.people = []; this.fly = []; this.dogs = []; this.pt = {};
+    this.e = engine; const k = this.k = { low: .72, mid: .85, high: 1 }[engine.q.name]; this.group = new THREE.Group(); this.things = {}; makeThing.fur = { low: 0, mid: 7, high: 14 }[engine.q.name]; for (const [n, m] of [["bike", 26], ["kayak", 26], ["sup", 16], ["dog", 41], ["blanket", 70], ["towel", 50], ["cooler", 50], ["disc", 12], ["bench", Math.max(1, (world.benches || []).length)], ["table", Math.max(1, (world.tables || []).length)]]) { const t = this.things[n] = makeThing(n, m); this.group.add(t.m); } this.people = []; this.fly = []; this.dogs = []; this.pt = {};
   }
   /* free(x,z,pad) says whether ground is open. avoid: the hiding place, kept clear so his photo and the search stay fair */
   build(r, free, avoid, near) {
-    const T = this.things; Object.values(T).forEach(t => { t.list.length = 0; }); this.people = []; this.fly = []; this.dogs = []; const out = this.people, pick = a => a[r() * a.length | 0], dark = DAY.night > .5, N = n => Math.max(1, Math.round(n * (this.fixK || this.k) * (dark ? .42 : 1))), clear = (x, z, d = 17) => !avoid || Math.hypot(x - avoid.x, z - avoid.z) > d;
+    const T = this.things; Object.values(T).forEach(t => { t.list.length = 0; }); T.bench.list.push(...(world.benches || [])); T.table.list.push(...(world.tables || [])); this.people = []; this.fly = []; this.dogs = []; const out = this.people, pick = a => a[r() * a.length | 0], dark = DAY.night > .5, N = n => Math.max(1, Math.round(n * (this.fixK || this.k) * (dark ? .42 : 1))), clear = (x, z, d = 17) => !avoid || Math.hypot(x - avoid.x, z - avoid.z) > d;
     const man = (x, z, pose, yaw, y) => { const p = randomPerson(r); p.x = x; p.z = z; p.y = y === undefined ? world.h(x, z) : y; p.pose = pose; p.yaw = yaw; p.life = 1; out.push(p); return p; };
     const find = (test, x0, x1, z0, z1, pad = 1.2) => { for (let i = 0; i < 60; i++) { const x = lerp(x0, x1, r()), z = lerp(z0, z1, r()); if (test(x, z) && clear(x, z) && free(x, z, pad)) return [x, z]; } return null; };
     const lawn = F.lawn[0], onLawn = (x, z) => pip(lawn, x, z), swim = p => { p.bits &= ~((1 << P.PACK) | (1 << P.TOTE) | (1 << P.SKIRT) | (1 << P.BEARD) | FLAG.LONGSLEEVE); p.bits |= FLAG.SHORTS; if (r() < .55) p.shirt = p.skin; p.pants = pick(GEARC); return p; };
@@ -165,6 +188,8 @@ export class Life {
     else { d.sit = 1; return; }
     d.y = world.gh(d.x, d.z, d.y + .5);
   }
-  sync(cam, fw) { const R = { low: 200, mid: 280, high: 380 }[this.e.q.name]; for (const [n, t] of Object.entries(this.things)) t.fill(cam, fw, n === "disc" ? 120 : R); }
+  sync(cam, fw) { const R = { low: 200, mid: 280, high: 380 }[this.e.q.name]; for (const [n, t] of Object.entries(this.things)) t.fill(cam, fw, n === "disc" ? 120 : R); this.press(cam.position); }
+  /* cloth on the ground presses the grass flat: tell the grass where the nearest pieces lie */
+  press(e) { const N = [], M = U.uMat.value, S = U.uMatS.value; for (const [n, w, d] of [["blanket", 1.03, .83], ["towel", .40, .93], ["cooler", .30, .19]]) for (const b of this.things[n].list) { if (b.hide) continue; const q = Math.hypot(b.x - e.x, b.z - e.z); if (q < 26) N.push([q, b, w, d]); } N.sort((a, b) => a[0] - b[0]); const n = U.uMatN.value = Math.min(M.length, N.length); for (let i = 0; i < n; i++) { const [, b, w, d] = N[i]; M[i].set(b.x, b.z, Math.cos(b.yaw), Math.sin(b.yaw)); S[i].set(1 / w, 1 / d); } }
 }
 const LM_PLAY = [-43, 234]; void bit; void LOOKS;

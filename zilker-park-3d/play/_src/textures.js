@@ -34,8 +34,8 @@ export function leafTex(S = 1024) {
 }
 
 /* Photo-scanned surfaces (Poly Haven, CC0): six 1024 squares stacked in one picture, loaded into one layered texture. If the file does not arrive, flat stand-ins keep every shader working. */
-export async function loadSurf(url, size, srgb, flat) {
-  const N = 6; let S = 1, data = new Uint8Array(N * 4); for (let i = 0; i < N; i++) data.set(flat, i * 4);
+export async function loadSurf(url, size, srgb, flat, N = 6, wrap = THREE.RepeatWrapping) {
+  let S = 1, data = new Uint8Array(N * 4); for (let i = 0; i < N; i++) data.set(flat, i * 4);
   try { const img = new Image(); img.src = url; await img.decode(); const c = document.createElement("canvas"); c.width = size; c.height = size * N; const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(img, 0, 0, size, size * N); data = new Uint8Array(g.getImageData(0, 0, size, size * N).data.buffer); S = size; } catch (e) { console.warn("surface textures missing", url); }
-  const t = new THREE.DataArrayTexture(data, S, S, N); t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = S > 1 ? THREE.LinearMipmapLinearFilter : THREE.NearestFilter; t.magFilter = S > 1 ? THREE.LinearFilter : THREE.NearestFilter; t.generateMipmaps = S > 1; t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t;
+  const t = new THREE.DataArrayTexture(data, S, S, N); t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType; t.wrapS = t.wrapT = wrap; t.minFilter = S > 1 ? THREE.LinearMipmapLinearFilter : THREE.NearestFilter; t.magFilter = S > 1 ? THREE.LinearFilter : THREE.NearestFilter; t.generateMipmaps = S > 1; t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t;
 }

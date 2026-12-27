@@ -9,7 +9,7 @@ import { makeWater } from "./water.js";
 import { makeSky, loadClouds } from "./sky.js";
 import { makeProps } from "./props.js";
 import { makePeople } from "./people.js";
-import { Life } from "./life.js";
+import { Life } from "./life.js"; import { LAYERS } from "./items.js";
 import { makeMotes, makeLeaves, makeFlies } from "./motes.js";
 import { loadPhoto } from "./photo.js";
 import { Post } from "./post.js";
@@ -24,7 +24,7 @@ export class Engine {
   async load(cloudUrl, progress) {
     const q = this.q, step = async (p, m) => { progress(p, m); await yieldUI(); };
     await step(.05, "Reading the terrain"); await Promise.all([buildWorld(), loadClouds(cloudUrl), loadPhoto(window.AERIAL || "aerial.webp")]);
-    await step(.35, "Mixing paint"); { const s = q.name === "low" ? 512 : 1024, [d, n] = await Promise.all([loadSurf(window.TEXD || "tex_d.webp", s, true, [128, 128, 128, 255]), loadSurf(window.TEXN || "tex_n.webp", s, false, [128, 128, 255, 255])]); U.tSurfD.value = d; U.tSurfN.value = n; } U.tNoise.value = noiseTex(8); U.tGrass.value = grassTex(8, q.name === 'low' ? 512 : 1024); heightTextures(); const leaf = leafTex(q.atlas > 256 ? 1024 : 512);
+    await step(.35, "Mixing paint"); { const s = q.name === "low" ? 512 : 1024, [d, n] = await Promise.all([loadSurf(window.TEXD || "tex_d.webp", s, true, [128, 128, 128, 255]), loadSurf(window.TEXN || "tex_n.webp", s, false, [128, 128, 255, 255]), loadSurf(window.ITEMS || "items.webp", q.name === "low" ? 256 : 512, true, [190, 180, 165, 255], LAYERS, THREE.MirroredRepeatWrapping).then(t => { U.tItem.value = t; })]); U.tSurfD.value = d; U.tSurfN.value = n; } U.tNoise.value = noiseTex(8); U.tGrass.value = grassTex(8, q.name === 'low' ? 512 : 1024); heightTextures(); const leaf = leafTex(q.atlas > 256 ? 1024 : 512);
     await step(.45, "Planting trees"); this.treeList = placeTrees(q); world.trees = this.treeList; this.treeGrid = grid(this.treeList);
     await step(.55, "Waiting for the light"); this.lamps = lampList(); this.relight();
     await step(.65, "Growing leaves"); this.trees = makeTrees(this.r, leaf, this.treeList, q); this.scene.add(this.trees.group);

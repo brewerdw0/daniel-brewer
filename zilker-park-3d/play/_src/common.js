@@ -8,6 +8,7 @@ export const U = {
   uTime: { value: 0 }, uSun: { value: SUN }, uSunCol: { value: c(6.6, 3.75, 1.75) }, uSunSky: { value: SUN.clone() }, uSky: { value: Array.from({ length: 14 }, () => c(1, 1, 1)) }, uNight: { value: 0 }, uUnder: { value: 0 }, uFlash: { value: new THREE.Vector4(0, 0, 0, 0) }, uSkyAmb: { value: c(.40, .53, .86) }, uGndAmb: { value: c(.24, .19, .12) },
   uHaze: { value: 1 }, uClipY: { value: -1e4 }, uPlayer: { value: new THREE.Vector4(0, 0, 0, 0) }, uEye: { value: c(0, 0, 0) }, uWind: { value: 1 }, uWake: { value: 0 },
   tBake: { value: null }, tNoise: { value: null }, tSurfD: { value: null }, tSurfN: { value: null }, tCloud: { value: null }, tMask: { value: null }, tGrass: { value: null }, tHeight: { value: null }, tGround: { value: null }, tPhoto: { value: null },
+  tItem: { value: null }, uMat: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) }, uMatS: { value: Array.from({ length: 8 }, () => new THREE.Vector2(1, 1)) }, uMatN: { value: 0 },
   tShadow: { value: null }, uShM: { value: new THREE.Matrix4() }, uShC: { value: new THREE.Vector4(0, 0, 0, 0) }, uShTexel: { value: 1 / 2048 },
 };
 export const GLSL = /* glsl */`

@@ -9,7 +9,7 @@ export function makeGrass(q) {
   g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("aB", new THREE.Float32BufferAttribute(dat, 4)); g.setIndex(ix);
   const ins = new Float32Array(n * 4); for (let i = 0; i < n; i++) { /* three rings around the viewer: a thick carpet at the feet, a middle band, a thin far band. Mixed through the list so thinning it thins all three */ const k = i % 20, ring = k < 9 ? 0 : k < 16 ? 1 : 2; ins[i * 4] = r(); ins[i * 4 + 1] = r(); ins[i * 4 + 2] = ring; ins[i * 4 + 3] = r(); } g.setAttribute("iG", new THREE.InstancedBufferAttribute(ins, 4)); g.instanceCount = n;
   const m = mat({ side: THREE.DoubleSide, uniforms: { uR: { value: new THREE.Vector3(q.grassR * .36, q.grassR, q.grassR * .15) } },
-    vs: `attribute vec4 aB,iG;uniform vec3 uR;varying vec3 vW,vC,vN;varying vec3 vT;
+    vs: `attribute vec4 aB,iG;uniform vec3 uR;uniform vec4 uMat[8];uniform vec2 uMatS[8];uniform int uMatN;varying vec3 vW,vC,vN;varying vec3 vT;
     void main(){float R=iG.z>1.5?uR.y:iG.z>.5?uR.x:uR.z;float S=R*2.;vec2 c=uEye.xz;vec2 p=(iG.xy*S)-c;p=mod(p,S)-R;vec2 o=p;float rd=length(o)/R;vec2 xz=c+p;
       float a0=iG.w*6.283;vec2 q=mat2(cos(a0),-sin(a0),sin(a0),cos(a0))*position.xz;float sc=iG.z>1.5?1.9:iG.z>.5?1.35:1.;vec2 rt=xz;
       vec4 mk=coverAt(rt);vec4 bk=texture(tBake,wuv(rt));vec4 n0=texture(tNoise,rt*.021),n1=texture(tNoise,rt*.17);
@@ -18,6 +18,7 @@ export function makeGrass(q) {
       float tall=mix(smoothstep(.35,.75,n0.r)*.30+.17,.125+.075*n1.r,smoothstep(.45,.8,mk.b));tall*=mix(1.,.55,litter);
       float keep=step(max(bare,litter*.72),iG.w*.96+.02)*step(bare,.9);float edge=1.-smoothstep(.72,1.,rd);if(iG.z>1.5)edge*=smoothstep(uR.x*.62/uR.y,uR.x/uR.y,rd);else if(iG.z>.5)edge*=smoothstep(uR.z*.62/uR.x,uR.z/uR.x,rd);
       float h=tall*aB.z*keep*edge*(iG.z>1.5?1.2:iG.z>.5?1.1:1.);vec3 w=vec3(xz.x+q.x*sc,0.,xz.y+q.y*sc);float gy=hAt(w.xz);w.y=gy;vec4 gd=groundAt(w.xz);if(gd.w>-.7||gd.z+(n1.g-.5)*.5>.42||length(gd.xy)>.52)h=0.;
+      for(int i=0;i<8;i++){if(i>=uMatN)break;vec2 d=w.xz-uMat[i].xy;vec2 l=abs(vec2(uMat[i].z*d.x-uMat[i].w*d.y,uMat[i].w*d.x+uMat[i].z*d.y))*uMatS[i];float e=max(l.x,l.y);if(e<1.)h=0.;else h*=mix(.45,1.,smoothstep(1.,1.22,e));}
       float t=position.y;float wd=(.0095+.012*tall)*sc*(1.-t*.6)*(iG.z>1.5?1.7:iG.z>.5?1.3:1.);float fa=aB.y+a0;vec3 side=vec3(cos(fa),0.,sin(fa)),lean=vec3(-side.z,0.,side.x);
       w+=side*aB.x*wd*step(.001,h);w.y+=h*t-.01;w+=lean*h*t*(.45+.75*aB.w);w+=windAt(w,h*t*t*.95);
       vec2 dp=w.xz-uPlayer.xz;float pd=length(dp);w.xz+=normalize(dp+.001)*(1.-smoothstep(.15,.62,pd))*t*.22*uPlayer.w;w.y-=(1.-smoothstep(.1,.5,pd))*h*t*.7*uPlayer.w;
