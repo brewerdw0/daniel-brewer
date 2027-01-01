@@ -55,7 +55,7 @@
     var cp = el('p', { 'class': 'lf-consent' });
     var consent = el('input', { id: id + 'ok', name: 'consent', type: 'checkbox' });
     cp.appendChild(consent);
-    cp.appendChild(el('label', { 'for': id + 'ok' }, 'I agree that Daniel Brewer, a Keller Williams Realty agent, may call, text, or email me about my request at the number and email I gave. Consent is not a condition of any purchase. Msg & data rates may apply. Reply STOP to opt out.'));
+    cp.appendChild(el('label', { 'for': id + 'ok' }, 'I agree that Daniel Brewer, a Keller Williams Realty agent, may call or email me about my request at the number and email I gave. Consent is not a condition of any purchase.'));
     form.appendChild(cp);
 
     var status = el('p', { 'class': 'lf-status', role: 'status', 'aria-live': 'polite' });
